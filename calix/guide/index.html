@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0b111e">
-  <meta name="description" content="Calix Aurora 1.9.1 설치, Canvas 일정, 집중 타이머, Vesper 연동 사용 방법.">
+  <meta name="description" content="Calix Aurora 설치와 사용 방법.">
   <link rel="canonical" href="https://luttechan.github.io/calix/guide/">
   <link rel="icon" href="../assets/calix.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../calix.css?v=20261121">
@@ -23,7 +23,6 @@
     <div class="guide-hero">
       <p class="eyebrow">Calix Aurora</p>
       <h1>사용 설명서</h1>
-      <p>설치, Canvas 동기화, 일정 관리</p>
     </div>
     <div class="guide-grid">
       <nav class="contents" aria-label="목차">
@@ -45,11 +44,7 @@
       <div class="chapters">
         <section id="setup">
           <h2>설치</h2>
-          <ol>
-            <li><a href="https://github.com/luttechan/Calix/releases/download/v1.9.1/Calix-1.9.1-Setup-x64.exe">Windows 설치 파일</a>을 실행합니다.</li>
-            <li>이전 버전이 있으면 설치 화면에서 데이터 유지, 새로 설치, 이전 버전 보관 중 하나를 선택합니다.</li>
-            <li>첫 실행에서 닉네임과 테마를 지정합니다.</li>
-          </ol>
+          <p><a href="https://github.com/luttechan/Calix/releases/download/v1.9.1/Calix-1.9.1-Setup-x64.exe">Windows 설치 파일</a>을 실행합니다. 업데이트할 때 자료를 보존하려면 <strong>데이터 유지</strong>를 선택합니다.</p>
         </section>
 
         <section id="aurora-themes">
@@ -64,11 +59,7 @@
 
         <section id="home">
           <h2>로그인과 동기화</h2>
-          <ol>
-            <li>상단에서 <strong>로그인</strong>을 누릅니다.</li>
-            <li>학교 계정으로 로그인한 뒤 <strong>로그인 완료</strong>를 누르면 자동으로 동기화합니다.</li>
-            <li>일정을 갱신하거나 진행 중인 동기화를 중단하려면 상단의 동기화 버튼을 누릅니다.</li>
-          </ol>
+          <p><strong>로그인 → 학교 계정 → 로그인 완료</strong> 순서로 진행하면 자동으로 동기화합니다. 다시 불러오거나 중단할 때는 상단의 동기화 버튼을 누릅니다.</p>
         </section>
 
         <section id="detail">
@@ -86,43 +77,39 @@
             </div>
             <figcaption>달력, 예시 데이터</figcaption>
           </figure>
-          <ol>
-            <li><strong>일정 추가</strong>에서 개인 일정을 등록합니다.</li>
-            <li>상단 필터에서 <strong>전체</strong>, <strong>과제</strong>, <strong>영상</strong>을 선택합니다.</li>
-            <li>일정을 누르면 이름, 유형, 메모를 편집하거나 체크리스트에 추가할 수 있습니다.</li>
-            <li>달력에서 휠을 올리면 이전 달, 내리면 다음 달로 이동합니다. 연도와 월을 직접 고를 수도 있습니다.</li>
-          </ol>
+          <ul>
+            <li>상단에서 연도와 월을 고르거나 화살표로 이동합니다.</li>
+            <li><strong>일정 추가</strong>를 누르거나 날짜 범위를 끌어 개인 일정을 등록합니다.</li>
+            <li>일정을 누르면 이름, 유형, 메모를 수정하거나 체크리스트에 추가할 수 있습니다.</li>
+            <li><a href="https://github.com/luttechan/Calix/releases/tag/v1.9.2-beta.4">Beta 4</a>에서는 우클릭으로 일정을 추가하거나 숨길 수 있습니다. <strong>숨긴 일정</strong>에서 복원합니다.</li>
+          </ul>
           <div class="subsection" id="event-filters">
             <h3>과제와 영상</h3>
-            <p>사이드바의 과제, 영상에서는 전체, 미완료, 완료, 기한 경과로 나누거나 강의별로 묶어 볼 수 있습니다. 기한 경과에는 마감이 지난 미완료 항목을 표시합니다.</p>
+            <p><strong>과제</strong>와 <strong>영상</strong>에서 상태별로 보거나 과목별로 묶습니다. Beta 4부터 상세 창에서 제출과 시청을 수동 표시할 수 있습니다.</p>
           </div>
           <div class="subsection" id="planning">
             <h3>마감 보드</h3>
-            <p>미완료 일정을 기한순으로 확인합니다. <strong>학습 계획</strong>에서는 오늘 공부할 시간과 항목당 예상 시간을 지정합니다.</p>
+            <p>미완료 일정이 기한순으로 표시됩니다. <strong>학습 계획</strong>에서 오늘 공부할 시간을 정합니다.</p>
           </div>
         </section>
 
         <section id="checklist">
           <h2>체크리스트</h2>
-          <ul>
-            <li>개별 일정은 달력의 상세 창에서 <strong>체크리스트에 추가</strong>를 선택합니다. 여러 건은 체크리스트의 <strong>일괄 가져오기</strong>를 사용합니다.</li>
-            <li>기한은 해당 칸의 달력에서 날짜와 시각을 선택합니다. 분류, 역할, 교수, 상태, 비고도 각 칸에서 수정합니다. 열 제목을 눌러 정렬하고, 제목 오른쪽 경계를 끌어 열 너비를 바꿉니다.</li>
-            <li>직접 만든 할 일은 행 오른쪽의 삭제 아이콘으로 삭제합니다.</li>
-          </ul>
+          <p>일정 상세에서 <strong>체크리스트에 추가</strong>, 여러 건은 체크리스트에서 <strong>일괄 가져오기</strong>를 선택합니다. 열 제목을 눌러 정렬하고 경계를 끌어 너비를 조정합니다.</p>
         </section>
 
         <section id="timetable">
           <h2>시간표</h2>
           <div class="subsection" id="semester">
             <h3>학기 설정</h3>
-            <p>홈의 <strong>메인 학기</strong>에서 학기를 고르고 <strong>변경</strong>을 누릅니다. 이후 시작한 동기화에서 새 Canvas 과목은 선택한 학기에 추가됩니다.</p>
-            <p><strong>설정 → 학기</strong>에서 학기를 추가하거나 기존 Canvas 과목을 다른 학기로 옮깁니다.</p>
+            <p>홈에서 <strong>메인 학기</strong>를 바꾸면 다음 동기화부터 새 과목이 그 학기에 들어갑니다.</p>
+            <p>학기 추가와 기존 과목 이동은 <strong>설정 → 학기</strong>에서 합니다.</p>
           </div>
           <div class="subsection" id="timetable-edit">
             <h3>수업 편집</h3>
-            <p><strong>편집 모드</strong>에서 Canvas 과목을 연결하거나 수업을 직접 입력합니다. 수업명, 교수명, 강의실, 색상을 바꿀 수 있습니다.</p>
-            <p id="timetable-times">같은 수업을 여러 요일에 배치하려면 <strong>시간 추가</strong>를 누릅니다. <strong>비대면 수업</strong>은 시간표 하단에 표시됩니다.</p>
-            <p>시계 버튼으로 시간을 고릅니다. 시간 칸에 <strong>오후 2:30</strong>을 입력하고 <kbd>Tab</kbd>을 누르면 다음 칸으로 이동합니다. <strong>오후</strong>만 입력하면 시와 분을 유지합니다.</p>
+            <p><strong>편집 모드</strong>에서 Canvas 과목을 연결하거나 수업을 직접 추가합니다.</p>
+            <p id="timetable-times">같은 수업을 여러 요일에 넣으려면 <strong>시간 추가</strong>를 누릅니다.</p>
+            <p>시간은 시계 버튼으로 고르거나 <strong>오후 2:30</strong>처럼 입력합니다.</p>
             <figure class="guide-figure clock-figure">
               <div class="screen"><img src="./assets/time-picker-172.png" alt="시간 선택창에서 오전, 07시, 37분이 선택된 화면" width="254" height="299" loading="lazy"></div>
               <figcaption>시간표 시간 선택</figcaption>
@@ -130,14 +117,13 @@
           </div>
           <div class="subsection" id="timetable-view">
             <h3>수업 열람</h3>
-            <p>열람 모드에서 수업을 누르면 교수명, 시간, 강의실과 과제, 영상 목록을 확인할 수 있습니다. 미완료, 전체, 완료로 필터링할 수 있습니다.</p>
-            <p id="timetable-layout">시간표가 좁으면 상단의 <strong>시간 간격</strong>을 조정합니다.</p>
-            <p><strong>시간표 테마</strong>는 학기별로 고릅니다. <strong>추천 색상 적용</strong>을 누르면 화면 테마에 어울리는 수업 색을 적용합니다. 직접 정한 색은 <strong>시간표 색상 → 테마로 저장</strong>에서 저장합니다.</p>
+            <p><strong>열람 모드</strong>에서 수업을 누르면 강의 정보와 과제와 영상 목록이 열립니다.</p>
+            <p id="timetable-layout">크기는 <strong>시간 간격</strong>이나 <strong>시간표 최대화</strong>로 조절합니다. 최대화 해제는 <kbd>Esc</kbd>입니다.</p>
+            <p><strong>시간표 테마</strong>는 학기별로 고릅니다. 직접 설정한 색은 <strong>시간표 색상 → 테마로 저장</strong>에서 보관합니다.</p>
             <figure class="guide-figure">
               <div class="screen"><img src="./assets/aurora-timetable-180.webp" width="1200" height="760" loading="lazy" alt="Calix Aurora 시간표 상단의 도구 모음과 시간표 테마 이름표"></div>
               <figcaption>시간표 도구 모음</figcaption>
             </figure>
-            <p>상단 아이콘에 마우스를 올리면 기능 이름이 표시됩니다. <strong>시간표 최대화</strong>는 <kbd>Esc</kbd>로 해제합니다.</p>
           </div>
         </section>
 
@@ -157,22 +143,17 @@
             </div>
             <figcaption>출결 현황, 예시 데이터</figcaption>
           </figure>
-          <ol>
-            <li>조회할 과목을 선택합니다.</li>
-            <li><strong>Canvas 기준</strong>이 기본입니다. 수업별, 활동별 보기로 전환할 수 있습니다.</li>
-            <li>일자, 주차, 차시순으로 정렬합니다.</li>
-            <li><strong>공결</strong>은 초록색으로 표시됩니다.</li>
-          </ol>
+          <p>과목을 고른 뒤 <strong>Canvas 기준</strong>, 수업별, 활동별 중에서 선택합니다.</p>
           <div class="subsection" id="submission-feedback">
             <h3>과제 평가</h3>
-            <p>과제 목록에서 미제출, 제출 완료, 지각 제출, 채점 완료를 확인합니다. 교수 코멘트는 제출한 과제의 상세 창에서 확인할 수 있습니다.</p>
+            <p>교수 코멘트는 제출한 과제의 <strong>상세 일정</strong>에서 확인합니다.</p>
           </div>
         </section>
 
         <section id="grades">
           <h2>학점 계산</h2>
-          <p>Canvas에서 수집한 과목이 학기에 자동으로 추가됩니다. 빠진 과목은 <strong>과목 일괄 가져오기</strong>에서 선택합니다. 학점 메뉴 잠금은 <strong>설정 → 비밀번호와 잠금</strong>에서 켤 수 있습니다.</p>
-          <p>과목별 학점과 성적을 입력하고 <strong>전체 저장</strong>을 누릅니다. 입력한 기록은 <strong>학기 초기화</strong> 또는 <strong>전체 초기화</strong>로 지울 수 있습니다.</p>
+          <p>누락된 Canvas 과목은 <strong>과목 일괄 가져오기</strong>에서 선택합니다.</p>
+          <p>학점과 성적을 입력한 뒤 <strong>전체 저장</strong>을 누릅니다.</p>
         </section>
 
         <section id="focus">
@@ -188,45 +169,41 @@
               </svg>
             </div>
           </figure>
-          <ol>
-            <li><strong>오늘의 집중 목표</strong>에서 목표 시간을 입력하고 초, 분, 시간 중 단위를 고릅니다. <strong>과목 선택</strong>에서 Canvas 과목을 고르거나 <strong>과목 추가</strong>에서 이름을 입력합니다. 과제나 시험 이름은 필요한 경우에 덧붙입니다.</li>
-            <li><strong>뽀모도로</strong>는 집중을 한 번 마치면 짧게, 네 번 마치면 길게 쉽니다. <strong>자유 집중</strong>은 시간을 재면서 공부합니다.</li>
-            <li><strong>나의 성취</strong>에서 누적 집중 시간, 공부한 날, 하루 최고 기록을 확인합니다. 날짜별 내역은 <strong>학습 기록 보기</strong>에서 엽니다.</li>
-          </ol>
-          <p>집중 10분마다 1포인트와 성장 1점을 받습니다. 먹이는 1포인트로 성장 2점을 올리며, 무료 먹이 포인트는 한국 시간 자정에 매일 1개씩 갱신됩니다. 토마토에게 먹이를 줄 때 1% 확률로 포도로 바뀝니다.</p>
-          <p>하루 30분 이상 집중하면 그날의 집중 성장에 25%가 더해집니다. 10분 이상 집중한 날이 이어지면 둘째 날부터 하루마다 5%p씩 늘고, 최대 50%까지 적용됩니다. Lv. 8 소요산은 730점에 열립니다. 무료 먹이만 주면 365회입니다.</p>
+          <ul>
+            <li><strong>뽀모도로</strong>는 집중과 휴식을 반복합니다. <strong>자유 집중</strong>은 경과 시간을 잽니다.</li>
+            <li>과목과 목표 시간을 정하고 <strong>집중 시작</strong>을 누릅니다. 지난 기록은 <strong>학습 기록 보기</strong>에서 엽니다.</li>
+            <li>집중하거나 먹이를 주면 성장합니다. 무료 먹이는 매일 갱신됩니다.</li>
+          </ul>
           <div class="subsection" id="anki">
             <h3>Anki</h3>
-            <p>같은 PC에서 <a href="https://ankiweb.net/shared/info/2055492159">AnkiConnect</a>를 설치한 Anki를 실행합니다. Calix의 <strong>설정 → 앱 관리 → Anki 동기화</strong>를 켜면 <strong>학습</strong>에 덱별 카드 수가 표시됩니다.</p>
-            <p>같은 PC에서 ANV 2.1을 실행하면 <strong>학습 → ANV</strong>에서 연결 상태와 최근 동기화 시간을 확인할 수 있습니다.</p>
+            <p>같은 PC에서 <a href="https://ankiweb.net/shared/info/2055492159">AnkiConnect</a>를 설치한 Anki를 실행하고, Calix의 <strong>설정 → 앱 관리 → Anki 동기화</strong>를 켭니다.</p>
+            <p>ANV는 같은 PC에서 실행한 뒤 <strong>학습 → ANV</strong>에서 확인합니다.</p>
           </div>
         </section>
 
         <section id="reminders">
           <h2>알림과 소리</h2>
-          <p><strong>설정 → 알림과 소리</strong>에서 실행 시, 동기화 후, 일반 및 긴급 마감 알림을 지정합니다. 과제와 영상은 따로 선택할 수 있습니다.</p>
-          <p><strong>긴급 마감</strong>의 알림 기준은 분 또는 시간으로 설정합니다. 긴급 알림에는 가장 가까운 마감까지 남은 시간이 표시됩니다.</p>
-          <p>알림 창에서 <strong>오늘 일반 마감 알림 보지 않기</strong> 또는 <strong>오늘 긴급 마감 알림 보지 않기</strong>를 선택하면 해당 알림만 한국 시간 자정까지 꺼집니다.</p>
+          <p><strong>설정 → 알림과 소리</strong>에서 알림 시점과 과제와 영상 대상을 고릅니다.</p>
+          <p>긴급 마감은 분 또는 시간으로 지정합니다.</p>
+          <p>알림 창의 <strong>오늘 알림 보지 않기</strong>는 해당 유형에만 자정까지 적용됩니다.</p>
           <div class="subsection" id="alarm-sounds">
             <h3>알림음</h3>
-            <p id="sync-notification"><strong>소리</strong> 탭에서 일반 마감 알람, 동기화 완료음, 음량을 조정합니다. 동기화 기본음은 Notification 1입니다. 소리를 꺼도 알림 조건에 맞으면 창이 표시됩니다.</p>
+            <p id="sync-notification"><strong>소리</strong> 탭에서 알림음과 음량을 바꿉니다.</p>
           </div>
         </section>
 
         <section id="privacy">
           <h2>비밀번호와 잠금</h2>
-          <p><strong>설정 → 비밀번호와 잠금</strong>에서 4자리 PIN, 6자리 PIN, 6자 이상 비밀번호를 설정합니다. PIN은 키보드와 화면 키패드 모두 지원하며 마지막 숫자를 입력하면 확인합니다.</p>
-          <p>PIN 변경은 <strong>현재 PIN → 새 PIN → PIN 확인</strong> 순서입니다.</p>
-          <p>잠금 화면에서는 비밀번호 입력 없이 <strong>종료</strong>할 수 있습니다.</p>
+          <p><strong>설정 → 비밀번호와 잠금</strong>에서 PIN이나 비밀번호를 설정하고 잠글 화면을 고릅니다.</p>
+          <p>Beta 4의 <strong>복구 질문 설정</strong>에서 질문을 등록하면 같은 Windows 계정에서 PIN이나 비밀번호를 재설정할 수 있습니다.</p>
           <div class="subsection" id="diary">
             <h3>일기장</h3>
-            <p>비밀 일기는 Calix PIN이나 비밀번호로 엽니다. 이전 버전에서 비밀 일기용 암호를 설정했다면 업데이트 후 첫 실행에서 기존 암호를 입력해 옮깁니다.</p>
+            <p>비밀 일기는 Calix PIN이나 비밀번호로 엽니다. 기존 비밀 일기를 옮길 때는 이전 암호를 입력합니다.</p>
           </div>
           <div class="subsection" id="profile">
             <h3>프로필</h3>
-            <p>홈에서 프로필 사진에 마우스를 올리면 <strong>크게 보기</strong>와 <strong>변경</strong>이 표시됩니다.</p>
+            <p>홈에서 프로필 사진에 마우스를 올리고 <strong>변경</strong>을 누릅니다.</p>
             <p><strong>설정 → 일반 설정</strong>에서 언어와 날짜 표기를 바꿉니다.</p>
-            <p>화면 전환 효과는 <strong>설정 → 화면 → 모션 줄이기</strong>에서 줄일 수 있습니다.</p>
           </div>
         </section>
 
@@ -252,14 +229,14 @@
         <section id="management">
           <h2>백업과 업데이트</h2>
           <ul>
-            <li>실행할 때 새 버전을 확인합니다. <strong>설정 → 앱 관리</strong>에서도 업데이트를 확인하고 백업을 내보내거나 복원할 수 있습니다.</li>
-            <li id="reset">데이터 초기화는 저장한 자료와 로그인 정보를 삭제합니다. 잠금 화면에서 초기화할 때는 확인란에 <strong>초기화</strong>를 입력합니다.</li>
+            <li>업데이트 확인과 백업과 복원은 <strong>설정 → 앱 관리</strong>에서 합니다.</li>
+            <li id="reset"><strong>데이터 초기화</strong>는 저장 자료와 로그인 정보를 삭제합니다. 복구할 수 없습니다.</li>
           </ul>
           <div class="subsection" id="shortcuts">
             <h3>단축키</h3>
             <dl class="shortcut-list">
               <div><dt>일정 검색</dt><dd><kbd>Ctrl</kbd> + <kbd>K</kbd></dd></div>
-              <div><dt>잠금</dt><dd><kbd>Ctrl</kbd> + <kbd>L</kbd></dd></div>
+              <div><dt>잠금</dt><dd><kbd>Alt</kbd> + <kbd>L</kbd></dd></div>
               <div><dt>학점 전체 저장</dt><dd><kbd>Ctrl</kbd> + <kbd>S</kbd></dd></div>
             </dl>
           </div>
