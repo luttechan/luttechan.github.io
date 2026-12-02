@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0b111e">
-  <meta name="description" content="Calix 1.8.0 설치, Canvas 동기화, 일정 관리, Vesper 준비용 QR 사용 방법.">
+  <meta name="description" content="Calix Aurora 1.9.0 설치, Canvas 일정, 집중 타이머, Vesper 연동 사용 방법.">
   <link rel="canonical" href="https://luttechan.github.io/calix/guide/">
   <link rel="icon" href="../assets/calix.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../calix.css?v=20261121">
@@ -35,7 +35,8 @@
         <a href="#checklist">체크리스트</a>
         <a href="#timetable">시간표</a>
         <a href="#attendance">출결과 제출 내역</a>
-        <a href="#grades">학점 계산과 학습</a>
+        <a href="#grades">학점 계산</a>
+        <a href="#focus">집중 타이머와 학습 기록</a>
         <a href="#reminders">알림과 소리</a>
         <a href="#privacy">비밀번호와 잠금</a>
         <a href="#vesper-pairing">Vesper 기기 연동</a>
@@ -45,7 +46,7 @@
         <section id="setup">
           <h2>설치</h2>
           <ol>
-            <li><a href="https://github.com/luttechan/Calix/releases/download/v1.8.0/Calix-1.8.0-Setup-x64.exe">Windows 설치 파일</a>을 실행합니다.</li>
+            <li><a href="https://github.com/luttechan/Calix/releases/download/v1.9.0/Calix-1.9.0-Setup-x64.exe">Windows 설치 파일</a>을 실행합니다.</li>
             <li>이전 버전이 있으면 설치 화면에서 데이터 유지, 새로 설치, 이전 버전 보관 중 하나를 선택합니다.</li>
             <li>첫 실행에서 닉네임과 테마를 지정합니다.</li>
           </ol>
@@ -89,7 +90,7 @@
             <li><strong>일정 추가</strong>에서 개인 일정을 등록합니다.</li>
             <li>상단 필터에서 <strong>전체</strong>, <strong>과제</strong>, <strong>영상</strong>을 선택합니다.</li>
             <li>일정을 누르면 이름, 유형, 메모를 편집하거나 체크리스트에 추가할 수 있습니다.</li>
-            <li>달력 우측 상단의 연도 또는 월을 눌러 원하는 달로 이동합니다.</li>
+            <li>달력에서 휠을 올리면 이전 달, 내리면 다음 달로 이동합니다. 연도와 월을 직접 고를 수도 있습니다.</li>
           </ol>
           <div class="subsection" id="event-filters">
             <h3>과제와 영상</h3>
@@ -169,13 +170,29 @@
         </section>
 
         <section id="grades">
-          <h2>학점 계산과 학습</h2>
-          <p>학점 메뉴는 비밀번호 설정 후 열립니다. Canvas에서 수집한 과목이 학기에 자동으로 추가됩니다. 빠진 과목은 <strong>과목 일괄 가져오기</strong>에서 선택합니다.</p>
+          <h2>학점 계산</h2>
+          <p>Canvas에서 수집한 과목이 학기에 자동으로 추가됩니다. 빠진 과목은 <strong>과목 일괄 가져오기</strong>에서 선택합니다. 학점 메뉴 잠금은 <strong>설정 → 비밀번호와 잠금</strong>에서 켤 수 있습니다.</p>
           <p>과목별 학점과 성적을 입력하고 <strong>전체 저장</strong>을 누릅니다. 입력한 기록은 <strong>학기 초기화</strong> 또는 <strong>전체 초기화</strong>로 지울 수 있습니다.</p>
-          <div class="subsection" id="focus">
-            <h3>집중 모드와 학습 통계</h3>
-            <p><strong>학습</strong>에서 주간 수강률, 제출률, 집중 시간을 확인합니다. 뽀모도로 또는 자유 집중을 시작하면 우측 하단에 타이머가 표시됩니다. 집중 문구는 타이머 카드의 설정에서 바꿀 수 있습니다.</p>
-          </div>
+        </section>
+
+        <section id="focus">
+          <h2>집중 타이머와 학습 기록</h2>
+          <figure class="guide-figure">
+            <div class="screen">
+              <img src="assets/focus-190.png" width="1134" height="859" alt="1은 학습 항목, 2는 먹이 주기, 3은 날짜별 학습 기록." loading="lazy">
+              <svg viewBox="0 0 1134 859" aria-hidden="true">
+                <defs><marker id="arrow-focus" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 10 5 0 10Z"/></marker></defs>
+                <path d="M449 626l-26 33" marker-end="url(#arrow-focus)"/><circle cx="462" cy="609" r="21"/><text x="462" y="609">1</text>
+                <path d="M346 371h-44" marker-end="url(#arrow-focus)"/><circle cx="367" cy="371" r="21"/><text x="367" y="371">2</text>
+                <path d="M709 380h-86" marker-end="url(#arrow-focus)"/><circle cx="730" cy="380" r="21"/><text x="730" y="380">3</text>
+              </svg>
+            </div>
+          </figure>
+          <ol>
+            <li><strong>학습</strong>에서 뽀모도로 또는 자유 집중을 고릅니다. 일정을 선택하거나 시험·복습 이름을 입력한 뒤 <strong>집중 시작</strong>을 누릅니다.</li>
+            <li>집중 10분마다 1포인트를 받습니다. 먹이는 1포인트이며, 매일 한국 시간 자정에 무료 포인트 1개가 생깁니다. 토마토에게 먹이를 줄 때 1% 확률로 포도로 바뀝니다.</li>
+            <li><strong>학습 기록</strong>에서 날짜별 집중 시간과 학습 항목을 확인합니다. 10분 이상 복습한 날이 3일 쌓이면 캐릭터 옆에 불꽃이 표시됩니다.</li>
+          </ol>
           <div class="subsection" id="anki">
             <h3>Anki</h3>
             <p>같은 PC에서 <a href="https://ankiweb.net/shared/info/2055492159">AnkiConnect</a>를 설치한 Anki를 실행합니다. Calix의 <strong>설정 → 앱 관리 → Anki 동기화</strong>를 켜면 <strong>학습</strong>에 덱별 카드 수가 표시됩니다.</p>
@@ -223,10 +240,10 @@
             </div>
           </figure>
           <ol>
-            <li><strong>설정 → 기기 연동</strong>을 엽니다.</li>
-            <li><strong>QR 생성</strong>으로 준비용 코드를 표시합니다. QR은 5분 후 닫힙니다.</li>
+            <li>PC와 iPhone을 같은 Wi-Fi에 연결합니다.</li>
+            <li>Aurora의 <strong>설정 → 기기 연동 → QR 생성</strong>을 누르고 Vesper에서 QR을 스캔합니다.</li>
+            <li>두 화면의 확인 코드가 같으면 Aurora에서 <strong>연동 승인</strong>을 누릅니다.</li>
           </ol>
-          <p>Vesper의 기기 등록과 데이터 동기화는 준비 중입니다.</p>
         </section>
 
         <section id="management">
