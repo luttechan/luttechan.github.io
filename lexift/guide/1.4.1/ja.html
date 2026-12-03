@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Lexift 1.4.1 — ユーザーガイド</title>
+  <link rel="icon" href="../../assets/lexift-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../system.css?v=116">
+  <link rel="stylesheet" href="guide.css?v=116">
+  <script src="guide.js?v=113" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">本文へ移動</a>
+  <header class="guide-top">
+    <div class="wrap guide-bar">
+      <a class="brand" href="../../"><img src="../../assets/lexift-mark.svg" alt="" width="26" height="26">Lexift</a>
+      <nav class="language-picker" aria-label="Language">
+        <a href="ko.html" lang="ko">한국어</a>
+        <a href="en.html" lang="en">English</a>
+        <a href="ja.html" lang="ja" aria-current="page">日本語</a>
+        <a href="zh_CN.html" lang="zh-Hans">简体中文</a>
+        <a href="zh_TW.html" lang="zh-Hant">繁體中文</a>
+      </nav>
+    </div>
+  </header>
+  <div class="guide-cover">
+    <div class="wrap">
+      <p class="index-label">LEXIFT / 1.4.1</p>
+      <h1>ユーザーガイド</h1>
+    </div>
+  </div>
+  <div class="wrap guide-layout">
+    <aside class="guide-side">
+      <details class="contents" open>
+        <summary>目次</summary>
+        <div class="guide-search" hidden>
+          <input type="search" placeholder="ガイドを検索" aria-label="ガイドを検索" aria-controls="guide-results">
+          <div id="guide-results" class="search-results" hidden></div>
+          <p class="search-empty" role="status" hidden>該当する項目はありません。</p>
+        </div>
+        <nav class="chapter-nav" aria-label="目次">
+        <p class="toc-group">はじめに</p>
+          <a href="#overview">概要</a>
+          <a href="#install">インストール</a>
+        <p class="toc-group">入力と変換</p>
+          <a href="#switch">入力言語の切り替え</a>
+          <a href="#japanese">日本語入力</a>
+          <a href="#simplified">簡体字入力</a>
+          <a href="#traditional">繁体字と注音符号</a>
+          <a href="#russian">ロシア語入力</a>
+          <a href="#tones">ピンイン声調</a>
+        <p class="toc-group">設定とトラブル対処</p>
+          <a href="#settings">設定</a>
+          <a href="#dictionary">ユーザー辞書</a>
+          <a href="#help">問題と対処</a>
+        </nav>
+      </details>
+    </aside>
+    <main id="main">
+      <section class="chapter" id="overview">
+        <div class="chapter-heading"><h2>概要</h2></div>
+        <div class="chapter-body">
+          <p class="lead">言語を切り替え、日本語や中国語をハングルで入力。</p>
+          <p>Windows 10/11、64ビット。</p>
+          <a class="download" href="https://github.com/luttechan/Lexift/releases/download/v1.4.1/Lexift-1.4.1-Setup-x64.exe">ダウンロード 1.4.1 ↗</a>
+
+        <figure class="figure"><img src="assets/home-ja.png" alt="Lexift" width="1120" height="820" loading="lazy"></figure>
+        </div>
+      </section>
+      <section class="chapter" id="install">
+        <div class="chapter-heading"><h2>インストール</h2></div>
+        <div class="chapter-body">
+          <p>アプリ情報から更新を確認すると、新しいバージョンをダウンロードしてインストールします。</p>
+          <p>設定やユーザー辞書を消去するには、インストーラーを開き、クリーンインストールを選びます。</p>
+        </div>
+      </section>
+      <section class="chapter" id="switch">
+        <div class="chapter-heading"><h2>入力言語の切り替え</h2></div>
+        <div class="chapter-body">
+          <div class="key-row">
+          <kbd>Caps Lock</kbd>
+          <span>+</span>
+          <kbd>Q</kbd>
+          </div>
+          <p>方向キーと Enter、または番号で選択します。</p>
+
+        </div>
+      </section>
+      <section class="chapter" id="japanese">
+        <div class="chapter-heading"><h2>日本語入力</h2></div>
+        <div class="chapter-body">
+          <div class="key-row">
+          <kbd>Caps Lock</kbd>
+          <span>+</span>
+          <kbd>J</kbd>
+          </div>
+          <p>日本語の読みをハングルで入力します。와타시 → 私。もう一度押すとオフ。</p>
+          <p class="note">↑↓ 移動 / Space または Enter で確定 / 1～9、0 で選択 / Esc で閉じる。</p>
+          <p>変換をオンにするとハングル入力に切り替わります。</p>
+
+        </div>
+      </section>
+      <section class="chapter" id="simplified">
+        <div class="chapter-heading"><h2>簡体字入力</h2></div>
+        <div class="chapter-body">
+          <div class="key-row">
+          <kbd>Caps Lock</kbd>
+          <span>+</span>
+          <kbd>C</kbd>
+          </div>
+          <p>中国語の読みをハングルで入力します。니하오 → 你好。もう一度押すとオフ。</p>
+
+        </div>
+      </section>
+      <section class="chapter" id="traditional">
+        <div class="chapter-heading"><h2>繁体字と注音符号</h2></div>
+        <div class="chapter-body">
+          <div class="key-row">
+          <kbd>Caps Lock</kbd>
+          <span>+</span>
+          <kbd>T</kbd>
+          </div>
+          <p>繁体字 → 注音符号 → オフの順に切り替えます。중궈 → 中國 / 니하오 → ㄋㄧ ㄏㄠ。注音には声調を付けません。</p>
+
+
+        </div>
+      </section>
+      <section class="chapter" id="russian">
+        <div class="chapter-heading"><h2>ロシア語入力</h2></div>
+        <div class="chapter-body">
+          <div class="key-row"><kbd>Caps Lock</kbd><span>+</span><kbd>R</kbd></div>
+          <p>Caps + R を押すたびに、ハングル発音、ローマ字発音、オフの順で切り替わります。例：프리벳 → привет、vse → все / всё。</p>
+          <p>候補は Space または Enter で確定します。</p>
+        </div>
+      </section>
+      <section class="chapter" id="tones">
+        <div class="chapter-heading"><h2>ピンイン声調</h2></div>
+        <div class="chapter-body">
+          <div class="key-row">
+          <kbd>Caps Lock</kbd>
+          <span>+</span>
+          <kbd>1 / 2 / 3 / 4 / 0</kbd>
+          </div>
+          <p>ショートカット画面でピンインの声調を有効にします。英字入力で ke と入力し、Caps + 3 を押すと kě になります。</p>
+          <div class="tone-example">mā &nbsp; má &nbsp; mǎ &nbsp; mà &nbsp; ma</div>
+          <p>1～4：声調を指定 / 0：声調を削除。Num Lock の状態に関係なくテンキーも使えます。候補表示中は番号選択が優先されます。</p>
+
+        </div>
+      </section>
+      <section class="chapter" id="settings">
+        <div class="chapter-heading"><h2>設定</h2></div>
+        <div class="chapter-body">
+          <p>チェックで機能を有効にします。キーを変更したら「適用」で保存。同じキーは重複して登録できません。</p>
+          <p class="note">「初期設定」で設定とユーザー辞書をリセットします。</p>
+
+        </div>
+      </section>
+      <section class="chapter" id="dictionary">
+        <div class="chapter-heading"><h2>ユーザー辞書</h2></div>
+        <div class="chapter-body">
+          <p>候補にない単語を登録します。キーワード、置換テキスト、言語を入力して保存。例：스미네 / 澄音 / 韓日変換。各行右端のボタンで削除します。</p>
+
+        </div>
+      </section>
+      <section class="chapter" id="help">
+        <div class="chapter-heading"><h2>問題と対処</h2></div>
+        <div class="chapter-body">
+          <details class="answer"><summary>ショートカットが反応しない</summary><p>通知領域で Lexift が起動しているか確認します。設定で機能を有効にし、「適用」を押します。他のアプリとキーが重なる場合は変更します。</p></details>
+          <details class="answer"><summary>切り替え先の言語がない</summary><p>Windows の設定で言語と入力方式をインストールし、Lexift の「入力スロット」に登録します。</p></details>
+          <details class="answer"><summary>ハングルを入力しても候補が出ない</summary><p>変換をオンにし、韓国語入力のハングルモードで入力します。日本語変換には Microsoft 日本語 IME が必要です。入力方式を追加した場合は Lexift を再起動します。</p></details>
+          <details class="answer"><summary>日本語変換エンジンが繰り返し停止する</summary><p>タスクトレイから Lexift を終了してインストーラーを再実行します。改善しない場合は終了コードを添えてご報告ください。</p></details>
+          <details class="answer"><summary>目的の単語が候補にない</summary><p>名前や固有名詞はユーザー辞書に登録します。日本語の長音はハイフン (-) で入力できます。例：코-죠- → こうじょう。</p></details>
+          <details class="answer"><summary>Caps + Q で方向キーや Esc が効かない</summary><p>タスクトレイから Lexift を終了してインストーラーを再実行します。改善しない場合は終了コードを添えてご報告ください。</p></details>
+          <details class="answer"><summary>ピンインに声調が付かない</summary><p>設定でピンイン声調をオンにします。英字入力で ke と入力し、Caps + 3 を押します。候補ウィンドウを閉じ、声調を付ける音節の直後にカーソルを置きます。</p></details>
+          <details class="answer"><summary>特定のアプリで入力できない</summary><p>入力欄をクリックし直し、メモ帳でも確認します。管理者として起動したアプリでは、Lexift を終了してから管理者として起動し直します。パスワードなどの保護された入力欄には対応していません。</p></details>
+          <p>不具合報告には、アプリ名、Windows のバージョン、再現手順を記載してください。</p>
+          <a href="https://github.com/luttechan/Lexift/issues">GitHub Issues ↗</a>
+        </div>
+      </section>
+    </main>
+  </div>
+  <footer class="wrap guide-footer">Lexift 1.4.1 <span>Translation (JP) &amp; QA — 루노</span></footer>
+</body>
+</html>
