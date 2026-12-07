@@ -1,0 +1,125 @@
+@font-face {
+  font-family: "Orchard Pixel";
+  src: url("assets/orchard-title.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+
+.orchard-parade {
+  position: relative;
+  isolation: isolate;
+  max-inline-size: 40rem;
+  margin: 0 auto clamp(1.5rem, 3.6vw, 2.6rem);
+  padding-block-start: .95rem;
+  overflow: clip;
+  border: 1px solid #7fabe536;
+  border-radius: 1rem;
+  background: radial-gradient(ellipse at 50% 105%, #233765 0, transparent 74%), #101a2c;
+  text-align: center;
+}
+.orchard-parade h2 {
+  margin: 0;
+  padding-inline: 2.6rem;
+  color: #fff0c9;
+  font: 700 clamp(.875rem, 2.1vw, 1.125rem)/1.45 "Orchard Pixel", monospace;
+  text-wrap: balance;
+}
+.orchard-parade h2 a { display: inline-block; border-radius: .25rem; }
+.orchard-parade h2 a:hover { color: #fff8e6; }
+.orchard-parade h2 a span {
+  display: inline-block;
+  inline-size: .33em;
+  block-size: .33em;
+  margin-inline-start: .6em;
+  border-block-start: 1px solid;
+  border-inline-end: 1px solid;
+  vertical-align: .15em;
+  rotate: 45deg;
+}
+.orchard-parade-stage {
+  --sprite: clamp(35px, 10vw, 64px);
+  position: relative;
+  display: grid;
+  justify-items: center;
+  align-items: end;
+  min-block-size: calc(var(--sprite) + 16px);
+  padding-block: .2rem .35rem;
+}
+.orchard-parade-stage::before {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  block-size: 16px;
+  border-block-start: 1px solid #b5d3ff30;
+  background: repeating-linear-gradient(90deg, transparent 0 15px, #a7c9fa16 15px 17px, transparent 17px 37px) top / auto 3px repeat-x, #121f35;
+}
+.orchard-parade-line {
+  display: flex;
+  gap: clamp(2px, 1vw, 10px);
+  justify-content: center;
+  animation: orchard-line 4.8s ease-in-out infinite alternate;
+}
+.orchard-step {
+  --row: 0%;
+  --delay: 0ms;
+  inline-size: var(--sprite);
+  aspect-ratio: 40 / 36;
+  flex: none;
+  background: url("assets/orchard-parade.png") 0 var(--row) / 400% 600% no-repeat;
+  image-rendering: pixelated;
+  animation: orchard-steps .64s steps(4, jump-none) infinite;
+  animation-delay: var(--delay);
+}
+.orchard-step:nth-child(2) { --row: 20%; --delay: -160ms; }
+.orchard-step:nth-child(3) { --row: 40%; --delay: -320ms; }
+.orchard-step:nth-child(4) { --row: 60%; --delay: -480ms; }
+.orchard-step:nth-child(5) { --row: 80%; --delay: -240ms; }
+.orchard-step:nth-child(6) { --row: 100%; --delay: -400ms; }
+
+@keyframes orchard-line {
+  from { transform: translateX(clamp(-24px, -3vw, -6px)); }
+  to { transform: translateX(clamp(6px, 3vw, 24px)); }
+}
+@keyframes orchard-steps { to { background-position-x: 100%; } }
+
+.orchard-parade-pause {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  clip-path: inset(50%);
+}
+.orchard-parade-pause + label {
+  position: absolute;
+  z-index: 1;
+  inset: .6rem .6rem auto auto;
+  display: grid;
+  place-items: center;
+  inline-size: 1.85rem;
+  block-size: 1.85rem;
+  border-radius: .45rem;
+  color: #bfcee2;
+  cursor: pointer;
+}
+.orchard-parade-pause + label:hover,
+.orchard-parade-pause:focus-visible + label { background: #dae6ff19; color: #fff; }
+.orchard-parade-pause:focus-visible + label { outline: 2px solid var(--mint); outline-offset: 2px; }
+.orchard-parade-pause + label::before {
+  content: "";
+  inline-size: .5rem;
+  block-size: .61rem;
+  border-inline: 2px solid currentColor;
+}
+.orchard-parade-pause:checked + label::before {
+  inline-size: 0;
+  block-size: 0;
+  border: .31rem solid transparent;
+  border-inline-start: .47rem solid currentColor;
+  translate: .15rem 0;
+}
+.orchard-parade-pause:checked ~ .orchard-parade-stage :is(.orchard-parade-line, .orchard-step) {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  .orchard-parade :is(.orchard-parade-line, .orchard-step) { animation: none; }
+  .orchard-parade-pause, .orchard-parade-pause + label { display: none; }
+}
