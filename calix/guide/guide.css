@@ -79,8 +79,9 @@ kbd, code { padding: .15em .4em; background: var(--panel); border-radius: 4px; b
 .manual-shot { display: flex; flex-direction: column; margin: 0; min-inline-size: 0; }
 .manual-shot figcaption { display: flex; flex-wrap: wrap; gap: .15rem .6rem; align-items: center; margin-block-end: .34rem; color: var(--muted); font-size: .88rem; }
 .manual-shot figcaption span { color: var(--pink); white-space: nowrap; font-weight: 680; font-variant-numeric: tabular-nums; }
-.manual-shot a { display: block; align-self: start; max-inline-size: 100%; border-radius: .55rem; }
+.manual-shot a { display: flex; flex-direction: column; align-self: start; max-inline-size: 100%; border-radius: .55rem; }
 .manual-shot img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: .55rem; background: var(--panel); }
+.manual-zoom { align-self: end; min-block-size: 1.65rem; display: inline-grid; place-items: center; margin-block-start: .3rem; padding-inline: .52rem; border: 1px solid #8cdcc880; border-radius: .34rem; color: #e7fff8; background: #0f2534f0; font-size: .75rem; font-weight: 690; }
 .manual-shot--narrow a { max-inline-size: min(100%, 17rem); }
 .chapters > section:target > h2 { color: var(--pink); }
 @media (max-width: 740px) {
@@ -88,4 +89,7 @@ kbd, code { padding: .15em .4em; background: var(--panel); border-radius: 4px; b
   .contents ol { columns: 2; column-gap: 2.1rem; }
   .contents li { break-inside: avoid; }
   .contents a { font-size: .87rem; }
+  .manual-item ol { font-size: 1rem; line-height: 1.62; }
+  .manual-shot--narrow a { max-inline-size: 100%; }
+  .manual-zoom { min-block-size: 1.95rem; }
 }
