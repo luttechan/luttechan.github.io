@@ -1,12 +1,14 @@
 .privacy-page { max-inline-size: 50rem; padding-block: 2.75rem 1.5rem; }
 .privacy-page h1 { margin: 0 0 1.25rem; line-height: 1.17; font-size: clamp(1.9rem, 4vw, 3rem); letter-spacing: -.04em; }
-.privacy-content { color: #cfdeea; line-height: 1.58; word-break: keep-all; overflow-wrap: anywhere; }
+.privacy-content { color: #cfdeea; line-height: 1.65; word-break: keep-all; overflow-wrap: anywhere; }
 .privacy-content .privacy-date { color: #b0c4d5; font-size: .9rem; }
-.privacy-content h2 { margin-block: 1.5rem .54rem; color: #eff5fd; font-size: 1.11rem; }
-.privacy-content :is(p, dl, dd, ul) { margin: 0; }
-.privacy-content dl div + div, .privacy-content li + li { margin-block-start: .42rem; }
+.privacy-content h2 { margin: 0 0 .54rem; color: #eff5fd; font-size: 1.14rem; line-height: 1.4; }
+.privacy-article { border-block-start: 1px solid #80a3bc38; padding-block-start: 1rem; margin-block-start: 1rem; }
+.privacy-content :is(p, dl, dd, ol) { margin: 0; }
+.privacy-content dl div + div, .privacy-content li + li, .privacy-content p + p { margin-block-start: .65rem; }
 .privacy-content dt, .privacy-content strong { color: #eff5fd; font-weight: 690; }
-.privacy-content ul { padding-inline-start: 1.2rem; }
+.privacy-content ol { padding-inline-start: 1.45rem; }
+.privacy-content li::marker { color: #abf0db; }
 .privacy-content a { color: #abf0db; text-decoration: underline; text-underline-offset: .18em; }
 .privacy-dialog {
   color-scheme: dark; align-items: stretch; inline-size: min(100% - 2rem, 42rem);
@@ -29,3 +31,7 @@
 .privacy-dialog-header button:hover { background: #2b475a; }
 .privacy-dialog .privacy-content { padding: .95rem clamp(.9rem, 3vw, 1.4rem) 1.4rem; overflow: auto; overscroll-behavior: contain; font-size: .94rem; }
 html:has(.privacy-dialog[open]) { overflow: hidden; }
+@media (max-width: 34rem) {
+  .privacy-dialog .privacy-content { font-size: 1rem; padding: 1rem; }
+  .privacy-dialog-header button { min-block-size: 2.75rem; }
+}

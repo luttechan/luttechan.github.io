@@ -1,0 +1,76 @@
+@font-face {
+  font-family: "Calix Credits";
+  src: url("credits-title.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+.credits-night {
+  --line: #ecc9b533;
+  --dim: #ccbac7;
+  color: #fff1de;
+  background: radial-gradient(ellipse at 29% 38%, #3c263e 0, #211a32 29%, #141425 69%);
+}
+.credits-night .site-header { background: #151527; }
+.credits-room {
+  display: grid; grid-template-columns: minmax(0, .83fr) minmax(0, 1.17fr); align-items: center;
+  max-inline-size: 62rem; gap: clamp(1.35rem, 4vw, 2.8rem); padding-block: clamp(2.65rem, 7vw, 5.15rem) 1rem;
+}
+.credits-heading { grid-column: 1 / -1; display: flex; align-items: center; justify-content: center; gap: clamp(.85rem, 4vw, 2.1rem); }
+.credits-heading::before, .credits-heading::after {
+  content: ""; inline-size: clamp(.85rem, 2.5vw, 1.6rem); aspect-ratio: 1;
+  clip-path: polygon(40% 0,60% 0,60% 40%,100% 40%,100% 60%,60% 60%,60% 100%,40% 100%,40% 60%,0 60%,0 40%,40% 40%);
+  background: #f6bc9a;
+}
+.credits-stage {
+  position: relative; isolation: isolate; display: grid; align-items: end; justify-items: center;
+  min-block-size: 24rem; overflow: hidden;
+  border: 1px solid #b4778b75; border-radius: .75rem;
+  background: radial-gradient(ellipse at 50% 73%,#865069 0,#4b3053 32%,#221d36 74%);
+  color: #f3beaa;
+  box-shadow: inset 0 0 0 .38rem #21172a66;
+}
+.credits-stage::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background: radial-gradient(circle, #ffdfc7 0 1px, transparent 1.5px) 12px 4px / 56px 52px,
+              radial-gradient(circle, #ffc6e398 0 1px, transparent 1.5px) 37px 31px / 97px 86px;
+  mask-image: linear-gradient(black 18%, transparent 86%);
+}
+.credits-perch {
+  position: relative; inline-size: 100%; padding-block: 0 2.45rem;
+  background: repeating-linear-gradient(90deg,#513a5c 0 19px,#70506c 19px 21px) bottom / 100% 1.5rem no-repeat;
+}
+.credits-perch::after { content: ""; position: absolute; inset: auto 0 1.5rem; height: 4px; background: #ad7a89; box-shadow: 0 4px #321f3f; }
+.credits-perch canvas { display: block; inline-size: clamp(12rem, 19vw, 15rem); block-size: auto; aspect-ratio: 4 / 5; margin: 0 auto -1rem; image-rendering: pixelated; }
+.credits-pause {
+  position: absolute; inset: .75rem .75rem auto auto; min-block-size: 2.4rem; padding-inline: .65rem;
+  border: 1px solid #b77b946e; border-radius: .45rem; color: #ffe4e8; background: #211a31;
+  font-size: .82rem; cursor: pointer;
+}
+.credits-roll, .credits-production {
+  min-inline-size: 0; padding: clamp(1rem, 2.5vw, 1.55rem) clamp(.9rem, 2.8vw, 1.6rem);
+  border: 1px solid #d99bb450; border-radius: .8rem; align-self: stretch;
+  background: linear-gradient(160deg,#37263f,#241c34);
+}
+.credits-heading h1 {
+  margin: 0; color: #ffd1a8; font: 700 clamp(2.5rem, 10vw, 6rem)/1.1 "Calix Credits", ui-monospace, monospace;
+  text-shadow: 3px 3px #8b4b66, 6px 6px #25172e;
+}
+.credits-roll h2, .credits-production h2 { margin: .1rem 0 .74rem; color: #f1c4d5; font-size: 1.17rem; font-weight: 740; }
+.credits-list { margin: 0; }
+.credits-list > div {
+  display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 1.3rem; align-items: center;
+  padding: .82rem .25rem; border-block-end: 1px solid #d99bb437;
+}
+.credits-list dt { color: #cdbdce; font-size: .91rem; line-height: 1.35; }
+.credits-list dd { margin: 0; color: #fff0db; font-weight: 730; text-align: end; }
+.credits-list > div:last-child { border-block-end: 0; }
+.credits-production { grid-column: 1 / -1; }
+.credits-production .credits-list { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); column-gap: 1.75rem; }
+.credits-production .credits-list > div { border: 0; }
+.credits-production a { text-decoration: underline; text-underline-offset: .2em; }
+@media (max-width: 40rem) {
+  .credits-room { grid-template-columns: minmax(0,1fr); gap: 1.3rem; }
+  .credits-stage { min-block-size: 16.5rem; }
+  .credits-perch canvas { inline-size: 11.2rem; }
+  .credits-production .credits-list { grid-template-columns: minmax(0,1fr); }
+}

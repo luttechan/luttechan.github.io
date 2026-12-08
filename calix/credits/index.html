@@ -6,12 +6,14 @@
   <meta name="theme-color" content="#080d16">
   <link rel="canonical" href="https://luttechan.github.io/calix/credits/">
   <link rel="icon" href="../assets/calix.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../editions.css?v=177-credits-page">
-  <title>Special Thanks | Calix</title>
-  <link rel="stylesheet" href="../privacy/privacy.css">
+  <link rel="stylesheet" href="../editions.css?v=196a">
+  <link rel="stylesheet" href="credits.css">
+  <link rel="stylesheet" href="../privacy/privacy.css?v=2">
+  <title>크레딧 | Calix</title>
   <script src="../privacy/privacy.js" defer></script>
+  <script src="credits.js" defer></script>
 </head>
-<body class="edition-index">
+<body class="credits-night">
   <a class="skip" href="#main">본문으로</a>
   <header class="site-header">
     <nav class="frame masthead" aria-label="주 메뉴">
@@ -19,10 +21,19 @@
       <a href="../guide/">사용 설명서</a>
     </nav>
   </header>
-  <main id="main" class="frame credits-page">
-    <section aria-labelledby="special-thanks">
-      <h1 id="special-thanks" lang="en">Special Thanks</h1>
-      <dl class="site-credits">
+  <main id="main" class="frame credits-room">
+    <div class="credits-heading">
+      <h1 id="credits-title" lang="en">CREDITS</h1>
+    </div>
+    <div class="credits-stage">
+      <div class="credits-perch">
+        <canvas width="80" height="100" role="img" aria-label="픽셀 아트 클로네" data-atlas="clone-credits.webp"></canvas>
+      </div>
+      <button class="credits-pause" type="button" aria-pressed="false" hidden>동작 멈추기</button>
+    </div>
+    <section class="credits-roll" aria-labelledby="special-thanks">
+      <h2 id="special-thanks" lang="en">Special Thanks</h2>
+      <dl class="credits-list">
         <div>
           <dt lang="en">Aurora QA</dt>
           <dd lang="en">YELIN CHAE</dd>
@@ -39,6 +50,15 @@
           <dt lang="en">Calix Vesper iOS Development Support</dt>
           <dd lang="en">MINJAE KIM</dd>
         </div>
+      </dl>
+    </section>
+    <section class="credits-production" aria-labelledby="production-title">
+      <h2 id="production-title">제작과 음원</h2>
+      <dl class="credits-list">
+        <div><dt>그래픽과 연출</dt><dd>Calix Project, Lutein Studio</dd></div>
+        <div><dt lang="en">Binaural Beats</dt><dd>PureBinaural, RadioOAF</dd></div>
+        <div><dt>기본 알림음</dt><dd>Universfield</dd></div>
+        <div><dt>크레딧 제목 글꼴</dt><dd><a href="../assets/Galmuri-OFL.txt">Galmuri 11</a></dd></div>
       </dl>
     </section>
   </main>

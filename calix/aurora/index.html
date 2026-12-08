@@ -6,13 +6,13 @@
   <meta name="theme-color" content="#080d16">
   <meta name="description" content="부산외대 Canvas 과제와 영상 일정을 관리하는 Windows 앱 Calix Aurora.">
   <meta property="og:title" content="Calix Aurora">
-  <meta property="og:image" content="https://luttechan.github.io/calix/assets/aurora-home.webp">
+  <meta property="og:image" content="https://luttechan.github.io/calix/assets/previews/aurora.webp">
   <link rel="canonical" href="https://luttechan.github.io/calix/aurora/">
   <link rel="icon" href="../assets/calix.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../editions.css?v=196a">
-  <link rel="stylesheet" href="../privacy/privacy.css">
+  <link rel="stylesheet" href="../privacy/privacy.css?v=2">
   <script src="../privacy/privacy.js" defer></script>
-  <script src="aurora.js?v=177" defer></script>
+  <script src="aurora.js?v=196c" defer></script>
   <title>Calix Aurora | Windows</title>
 </head>
 <body class="aurora-page">
@@ -44,7 +44,7 @@
         </div>
         <small>Windows 10 / 11, x64, 1.9.6</small>
         <div class="hero-screen">
-          <img src="../assets/aurora-home.webp?v=177" width="1440" height="960" alt="Calix Aurora 홈에 표시된 오늘의 과제와 영상 일정" fetchpriority="high" decoding="async">
+          <img src="../assets/previews/aurora.webp" width="1440" height="960" alt="Calix Aurora 1.9.6 홈에 표시된 오늘의 과제와 영상 일정" fetchpriority="high" decoding="async">
         </div>
       </div>
     </section>
@@ -58,15 +58,15 @@
       <div class="features">
         <section class="feature" id="calendar" aria-labelledby="calendar-title">
           <div class="section-heading"><h2 id="calendar-title">달력</h2><a href="../guide/#event-filters">일정 필터</a></div>
-          <div class="feature-screen"><img src="../assets/calendar-173.webp" width="1440" height="842" alt="마감일과 일정 유형을 표시한 달력" loading="lazy" decoding="async"></div>
+          <div class="feature-screen"><img src="../assets/previews/calendar.webp" width="1440" height="960" alt="마감일과 일정 유형을 표시한 달력" loading="lazy" decoding="async"></div>
         </section>
         <section class="feature" id="timetable" aria-labelledby="timetable-title">
           <div class="section-heading"><h2 id="timetable-title">시간표</h2><a href="../guide/#timetable-edit">수업 편집</a></div>
-          <div class="feature-screen"><img src="../assets/timetable.webp" width="1440" height="960" alt="강의실과 남은 과제 건수를 표시한 시간표" loading="lazy" decoding="async"></div>
+          <div class="feature-screen"><img src="../assets/previews/timetable.webp" width="1440" height="960" alt="수업과 강의실을 배열한 시간표" loading="lazy" decoding="async"></div>
         </section>
         <section class="feature feature--wide" id="focus" aria-labelledby="focus-title">
           <div class="section-heading"><h2 id="focus-title">집중 타이머와 학습 기록</h2><a href="../guide/#focus">사용 방법</a></div>
-          <div class="feature-screen"><img src="../guide/assets/focus-191.png?v=2" width="1134" height="715" alt="토마토 키우기, 시험 집중 타이머, 요일별 학습 기록" loading="lazy" decoding="async"></div>
+          <div class="feature-screen"><img src="../assets/previews/focus.webp" width="1440" height="960" alt="집중 타이머와 오늘의 집중 목표" loading="lazy" decoding="async"></div>
         </section>
       </div>
       <section class="theme-panel" id="themes" aria-labelledby="theme-title">
@@ -76,9 +76,9 @@
             <div class="theme-group">
               <p id="theme-aurora-family">Aurora</p>
               <div class="theme-picker" role="group" aria-labelledby="theme-aurora-family">
-                <button type="button" data-image="aurora-home.webp" style="--swatch:linear-gradient(150deg,#79dbca,#182e4a)" aria-pressed="true" title="오로라" aria-label="오로라"></button>
-                <button type="button" data-image="aurora-dawn-177.webp" style="--swatch:linear-gradient(150deg,#c0e5f0,#aaa2dc)" aria-pressed="false" title="새벽" aria-label="새벽"></button>
-                <button type="button" data-image="aurora-dusk-177.webp" style="--swatch:linear-gradient(150deg,#c2a3f0,#432f6c)" aria-pressed="false" title="황혼" aria-label="황혼"></button>
+                <button type="button" data-theme="aurora" style="--swatch:linear-gradient(150deg,#79dbca,#182e4a)" aria-pressed="true" title="오로라" aria-label="오로라"></button>
+                <button type="button" data-theme="aurora-dawn" style="--swatch:linear-gradient(150deg,#c0e5f0,#aaa2dc)" aria-pressed="false" title="새벽" aria-label="새벽"></button>
+                <button type="button" data-theme="aurora-dusk" style="--swatch:linear-gradient(150deg,#c2a3f0,#432f6c)" aria-pressed="false" title="황혼" aria-label="황혼"></button>
               </div>
             </div>
             <div class="theme-group">
@@ -97,7 +97,7 @@
             </div>
           </div>
         </div>
-        <div class="theme-screen"><img id="theme-preview" src="../assets/aurora-home.webp?v=177" width="1440" height="960" alt="Calix 오로라 테마" loading="lazy" decoding="async"></div>
+        <div class="theme-screen"><img id="theme-preview" src="../assets/previews/aurora.webp" width="1440" height="960" alt="Calix 오로라 테마" loading="lazy" decoding="async"></div>
       </section>
     </div>
   </main>
@@ -105,6 +105,7 @@
     <span>© 2026 Lutté Laurent</span>
     <nav aria-label="보조 메뉴">
       <a href="../privacy/" data-privacy-dialog>개인정보처리방침</a>
+      <a href="../credits/">크레딧</a>
       <a href="../orchard/" id="orchard">별빛 과수원</a>
       <a href="https://github.com/luttechan/Calix/releases">업데이트 내역</a>
       <a href="https://docs.google.com/forms/d/e/1FAIpQLSc_MACToW3j1CXTej0ujlthPVBdn106eAdC3CATeXxXWrQ6Qg/viewform">버그 제보</a>
