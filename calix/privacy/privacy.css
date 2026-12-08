@@ -1,0 +1,31 @@
+.privacy-page { max-inline-size: 50rem; padding-block: 2.75rem 1.5rem; }
+.privacy-page h1 { margin: 0 0 1.25rem; line-height: 1.17; font-size: clamp(1.9rem, 4vw, 3rem); letter-spacing: -.04em; }
+.privacy-content { color: #cfdeea; line-height: 1.58; word-break: keep-all; overflow-wrap: anywhere; }
+.privacy-content .privacy-date { color: #b0c4d5; font-size: .9rem; }
+.privacy-content h2 { margin-block: 1.5rem .54rem; color: #eff5fd; font-size: 1.11rem; }
+.privacy-content :is(p, dl, dd, ul) { margin: 0; }
+.privacy-content dl div + div, .privacy-content li + li { margin-block-start: .42rem; }
+.privacy-content dt, .privacy-content strong { color: #eff5fd; font-weight: 690; }
+.privacy-content ul { padding-inline-start: 1.2rem; }
+.privacy-content a { color: #abf0db; text-decoration: underline; text-underline-offset: .18em; }
+.privacy-dialog {
+  color-scheme: dark; align-items: stretch; inline-size: min(100% - 2rem, 42rem);
+  max-block-size: min(88vh, 49rem); max-block-size: min(88svh, 49rem); overflow: hidden;
+  margin: auto; padding: 0; border: 1px solid #3c5368; border-radius: .9rem;
+  color: #eff5fd; background: #111e2b; box-shadow: 0 1.5rem 5rem #0009;
+  font-family: inherit; text-align: start;
+}
+.privacy-dialog[open] { display: flex; flex-direction: column; }
+.privacy-dialog::backdrop { background: #070e16ba; }
+.privacy-dialog-header {
+  display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+  padding: clamp(.85rem, 2.6vw, 1.25rem); border-block-end: 1px solid #80a3bc38;
+}
+.privacy-dialog-header h2 { margin: 0; font-size: clamp(1.13rem, 3.2vw, 1.5rem); font-weight: 710; line-height: 1.18; }
+.privacy-dialog-header button {
+  appearance: none; flex: none; margin: 0; padding: .47rem .62rem; border: 1px solid #547083;
+  border-radius: .45rem; background: #1e3447; color: #f3f9ff; font: inherit; cursor: pointer;
+}
+.privacy-dialog-header button:hover { background: #2b475a; }
+.privacy-dialog .privacy-content { padding: .95rem clamp(.9rem, 3vw, 1.4rem) 1.4rem; overflow: auto; overscroll-behavior: contain; font-size: .94rem; }
+html:has(.privacy-dialog[open]) { overflow: hidden; }
