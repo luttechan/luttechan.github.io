@@ -6,11 +6,11 @@
   <meta name="theme-color" content="#080d16">
   <meta name="description" content="부산외대 Canvas 과제와 영상 일정을 관리하는 Windows 앱 Calix Aurora.">
   <meta property="og:title" content="Calix Aurora">
-  <meta property="og:image" content="https://luttechan.github.io/calix/assets/aurora-home.webp">
+  <meta property="og:image" content="https://luttechan.github.io/calix/assets/orchard-group-photo.webp">
   <link rel="canonical" href="https://luttechan.github.io/calix/aurora/">
   <link rel="icon" href="../assets/calix.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../editions.css?v=190">
-  <link rel="stylesheet" href="orchard.css">
+  <link rel="stylesheet" href="orchard.css?v=196">
   <script src="aurora.js?v=177" defer></script>
   <title>Calix Aurora | Windows</title>
 </head>
@@ -33,8 +33,12 @@
       <div class="frame hero-content">
         <h1 id="aurora-title">Calix <span>Aurora</span></h1>
         <p>부산외대 Canvas 일정 관리</p>
-        <a class="button" href="https://github.com/luttechan/Calix/releases/download/v1.9.5/Calix-1.9.5-Setup-x64.exe">Windows 다운로드</a>
-        <small>Windows 10 / 11, x64, 1.9.5</small>
+        <div class="aurora-downloads">
+          <a class="button" href="https://github.com/luttechan/Calix/releases/download/v1.9.6/Calix-1.9.6-Setup-x64.exe">풀팩 다운로드</a>
+          <a class="button button-lite" href="https://github.com/luttechan/Calix/releases/download/v1.9.6/Calix-1.9.6-Lite-Setup-x64.exe">경량화팩 다운로드</a>
+        </div>
+        <small>Windows 10 / 11, x64, 1.9.6</small>
+        <a class="edition-guide" href="../guide/#setup">풀팩과 경량화팩 차이</a>
         <div class="hero-screen">
           <img src="../assets/aurora-home.webp?v=177" width="1440" height="960" alt="Calix Aurora 홈에 표시된 오늘의 과제와 영상 일정" fetchpriority="high" decoding="async">
         </div>
@@ -43,14 +47,15 @@
 
     <div class="frame aurora-content">
       <section class="orchard-feature" id="orchard" aria-labelledby="orchard-title">
-        <div class="orchard-pitch">
-          <h2 id="orchard-title">별빛 과수원이<br>찾아왔어요!</h2>
-          <p>집중해서 포인트를 모으고, 과일을 키워 나만의 과수원을 꾸며 보세요.</p>
-          <a href="#download" class="orchard-link">Calix Aurora 다운로드 <span aria-hidden="true">↗</span></a>
-        </div>
         <figure class="orchard-capture">
-          <img src="../assets/orchard-city-195.png" width="770" height="731" alt="별이 뜬 도시 옥상에 클로네와 과일 탕후루가 서 있는 과수원 화면" loading="lazy" decoding="async">
+          <img class="orchard-photo" src="../assets/orchard-group-photo.webp" width="1536" height="1024" alt="별빛 과수원에서 클로네가 토마토, 바나나, 키위, 파인애플과 찍은 단체 셀카" loading="lazy" decoding="async">
+          <h2 id="orchard-title"><img src="../assets/starlit-orchard-wordmark.svg" width="342" height="217" alt="별빛 과수원"></h2>
+          <span class="orchard-brand"><img src="../assets/calix.svg" width="22" height="22" alt="">Calix</span>
         </figure>
+        <div class="orchard-pitch">
+          <p>공부하고 모은 포인트로 과일을 키우고, 클로네의 소꿉집을 꾸며 보세요.</p>
+          <a href="../guide/#starlit-orchard" class="orchard-link">별빛 과수원 사용법 <span aria-hidden="true">↗</span></a>
+        </div>
       </section>
       <aside class="contest" aria-label="공모전 출품">
         <span class="contest-laurel" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
