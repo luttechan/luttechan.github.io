@@ -6,11 +6,10 @@
   <meta name="theme-color" content="#080d16">
   <meta name="description" content="부산외대 Canvas 과제와 영상 일정을 관리하는 Windows 앱 Calix Aurora.">
   <meta property="og:title" content="Calix Aurora">
-  <meta property="og:image" content="https://luttechan.github.io/calix/assets/orchard-group-photo.webp">
+  <meta property="og:image" content="https://luttechan.github.io/calix/assets/aurora-home.webp">
   <link rel="canonical" href="https://luttechan.github.io/calix/aurora/">
   <link rel="icon" href="../assets/calix.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../editions.css?v=190">
-  <link rel="stylesheet" href="orchard.css?v=196">
+  <link rel="stylesheet" href="../editions.css?v=196a">
   <script src="aurora.js?v=177" defer></script>
   <title>Calix Aurora | Windows</title>
 </head>
@@ -21,7 +20,7 @@
       <a class="mark" href="../"><img src="../assets/calix.svg" width="29" height="29" alt="">Calix</a>
       <div class="nav-links">
         <a href="./" aria-current="page">Aurora</a>
-        <a href="#orchard">별빛 과수원</a>
+        <a href="../orchard/">별빛 과수원</a>
         <a href="../vesper/">Vesper</a>
         <a href="../guide/">사용 설명서</a>
       </div>
@@ -34,11 +33,14 @@
         <h1 id="aurora-title">Calix <span>Aurora</span></h1>
         <p>부산외대 Canvas 일정 관리</p>
         <div class="aurora-downloads">
-          <a class="button" href="https://github.com/luttechan/Calix/releases/download/v1.9.6/Calix-1.9.6-Setup-x64.exe">풀팩 다운로드</a>
-          <a class="button button-lite" href="https://github.com/luttechan/Calix/releases/download/v1.9.6/Calix-1.9.6-Lite-Setup-x64.exe">경량화팩 다운로드</a>
+          <a class="button pack-button" href="https://github.com/luttechan/Calix/releases/download/v1.9.6/Calix-1.9.6-Setup-x64.exe" aria-label="Full Pack 다운로드, 187.0 MB, 과수원 포함">
+            <span>Full Pack<small>과수원 포함</small></span><span class="pack-size">187.0 MB</span>
+          </a>
+          <a class="button pack-button pack-button--light" href="https://github.com/luttechan/Calix/releases/download/v1.9.6/Calix-1.9.6-Lite-Setup-x64.exe" aria-label="Light Pack 다운로드, 111.7 MB">
+            <span>Light Pack<small>과수원 별도</small></span><span class="pack-size">111.7 MB</span>
+          </a>
         </div>
         <small>Windows 10 / 11, x64, 1.9.6</small>
-        <a class="edition-guide" href="../guide/#setup">풀팩과 경량화팩 차이</a>
         <div class="hero-screen">
           <img src="../assets/aurora-home.webp?v=177" width="1440" height="960" alt="Calix Aurora 홈에 표시된 오늘의 과제와 영상 일정" fetchpriority="high" decoding="async">
         </div>
@@ -46,21 +48,10 @@
     </section>
 
     <div class="frame aurora-content">
-      <section class="orchard-feature" id="orchard" aria-labelledby="orchard-title">
-        <figure class="orchard-capture">
-          <img class="orchard-photo" src="../assets/orchard-group-photo.webp" width="1536" height="1024" alt="별빛 과수원에서 클로네가 토마토, 바나나, 키위, 파인애플과 찍은 단체 셀카" loading="lazy" decoding="async">
-          <h2 id="orchard-title"><img src="../assets/starlit-orchard-wordmark.svg" width="342" height="217" alt="별빛 과수원"></h2>
-          <span class="orchard-brand"><img src="../assets/calix.svg" width="22" height="22" alt="">Calix</span>
-        </figure>
-        <div class="orchard-pitch">
-          <p>공부하고 모은 포인트로 과일을 키우고, 클로네의 소꿉집을 꾸며 보세요.</p>
-          <a href="../guide/#starlit-orchard" class="orchard-link">별빛 과수원 사용법 <span aria-hidden="true">↗</span></a>
-        </div>
-      </section>
       <aside class="contest" aria-label="공모전 출품">
-        <span class="contest-laurel" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <img class="contest-laurel" src="../assets/contest-laurel.webp" width="40" height="62" alt="" decoding="async">
         <div><strong>부산외국어대학교</strong><span>2026 대학혁신을 위한 아이디어 공모전 출품작</span></div>
-        <span class="contest-laurel contest-laurel--right" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <img class="contest-laurel contest-laurel--right" src="../assets/contest-laurel.webp" width="40" height="62" alt="" decoding="async">
       </aside>
       <div class="features">
         <section class="feature" id="calendar" aria-labelledby="calendar-title">
@@ -111,8 +102,7 @@
   <footer class="frame site-footer" id="bug-report">
     <span>© 2026 Lutté Laurent</span>
     <nav aria-label="보조 메뉴">
-      <a href="../guide/">사용 설명서</a>
-      <a href="../guide/#vesper-pairing">Vesper 기기 연동</a>
+      <a href="../orchard/" id="orchard">별빛 과수원</a>
       <a href="https://github.com/luttechan/Calix/releases">업데이트 내역</a>
       <a href="https://docs.google.com/forms/d/e/1FAIpQLSc_MACToW3j1CXTej0ujlthPVBdn106eAdC3CATeXxXWrQ6Qg/viewform">버그 제보</a>
     </nav>

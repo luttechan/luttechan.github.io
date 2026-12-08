@@ -8,7 +8,7 @@
   <link rel="canonical" href="https://luttechan.github.io/calix/guide/">
   <link rel="icon" href="../assets/calix.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../calix.css?v=20261121">
-  <link rel="stylesheet" href="./guide.css?v=20261127">
+  <link rel="stylesheet" href="./guide.css?v=196b">
   <title>Calix Aurora 사용 설명서</title>
 </head>
 <body class="guide-page">
@@ -21,241 +21,581 @@
   </header>
   <main id="main" class="wrap">
     <div class="guide-hero">
-      <p class="eyebrow">Calix Aurora</p>
       <h1>사용 설명서</h1>
+      <p>Calix Aurora 1.9.6 / Vesper 테스트판</p>
     </div>
     <div class="guide-grid">
       <nav class="contents" aria-label="목차">
         <h2>목차</h2>
-        <a href="#setup">설치</a>
-        <a href="#aurora-themes">오로라 테마</a>
-        <a href="#home">로그인과 동기화</a>
-        <a href="#detail">달력과 일정</a>
-        <a href="#checklist">체크리스트</a>
-        <a href="#timetable">시간표</a>
-        <a href="#attendance">출결과 제출 내역</a>
-        <a href="#grades">학점 계산</a>
-        <a href="#focus">집중 타이머와 학습 기록</a>
-        <a href="#starlit-orchard">별빛 과수원과 소꿉집</a>
-        <a href="#reminders">알림과 소리</a>
-        <a href="#privacy">비밀번호와 잠금</a>
-        <a href="#vesper-pairing">Vesper 기기 연동</a>
-        <a href="#management">백업과 업데이트</a>
+        <ol><li><a href="#setup">설치와 시작</a></li><li><a href="#home">홈과 학교 계정</a></li><li><a href="#detail">달력과 일정</a></li><li><a href="#deadlines">마감 보드</a></li><li><a href="#assignments">과제와 영상</a></li><li><a href="#timetable">시간표</a></li><li><a href="#checklist">체크리스트</a></li><li><a href="#focus">집중 타이머와 학습 기록</a></li><li><a href="#grades">학점</a></li><li><a href="#attendance">출결과 제출 내역</a></li><li><a href="#diary">일기장</a></li><li><a href="#profile">마이페이지와 프로필</a></li><li><a href="#starlit-orchard">별빛 과수원</a></li><li><a href="#playhouse">소꿉집과 지도</a></li><li><a href="#aurora-themes">화면과 언어</a></li><li><a href="#reminders">알림과 소리</a></li><li><a href="#privacy">비밀번호와 잠금</a></li><li><a href="#vesper-pairing">Aurora와 Vesper 기기 연동</a></li><li><a href="#management">앱 관리와 백업</a></li><li><a href="#vesper-home">Vesper 홈과 학교 동기화</a></li><li><a href="#vesper-classes">Vesper 일정, 달력과 과목</a></li><li><a href="#vesper-records">Vesper 학습과 기록</a></li></ol>
       </nav>
       <div class="chapters">
-        <section id="setup">
-          <h2>설치</h2>
-          <ul>
-            <li><a href="https://github.com/luttechan/Calix/releases/download/v1.9.6/Calix-1.9.6-Setup-x64.exe">풀팩</a>은 과수원과 소꿉집 콘텐츠가 포함됩니다. 기존에 과수원을 사용했다면 풀팩으로 업데이트하세요.</li>
-            <li><a href="https://github.com/luttechan/Calix/releases/download/v1.9.6/Calix-1.9.6-Lite-Setup-x64.exe">경량화팩</a>은 일정과 학습 기능부터 설치합니다. 과수원이 필요하면 앱에서 <strong>과수원 켜기</strong>를 눌러 콘텐츠를 받습니다.</li>
-            <li>Windows <strong>설정 → 앱 → 설치된 앱 → Calix → 제거</strong>에서 설치기와 같은 화면이 열립니다. 일정, 학습 기록, 설정은 보관됩니다.</li>
-          </ul>
-        </section>
-
-        <section id="aurora-themes">
-          <h2>오로라 테마</h2>
-          <p><strong>설정 → 화면</strong>에서 앱의 테마를 바꿉니다.</p>
-          <div class="guide-theme-options">
-            <figure><img src="../assets/aurora-home.webp" width="1440" height="960" loading="lazy" alt="청록과 남색의 오로라 홈 화면"><figcaption>오로라</figcaption></figure>
-            <figure><img src="../assets/aurora-dawn-177.webp" width="1440" height="960" loading="lazy" alt="하늘색과 연보라의 새벽 홈 화면"><figcaption>새벽</figcaption></figure>
-            <figure><img src="../assets/aurora-dusk-177.webp" width="1440" height="960" loading="lazy" alt="보라와 짙은 남색의 황혼 홈 화면"><figcaption>황혼</figcaption></figure>
-          </div>
-        </section>
-
-        <section id="home">
-          <h2>로그인과 동기화</h2>
-          <p><strong>로그인 → 학교 계정 → 로그인 완료</strong> 순서로 진행하면 자동으로 동기화합니다. 다시 불러오거나 중단할 때는 상단의 동기화 버튼을 누릅니다.</p>
-        </section>
-
-        <section id="detail">
-          <h2>달력과 일정</h2>
-          <figure class="guide-figure">
-            <div class="screen">
-              <img src="../assets/calendar-171.webp" alt="Calix 달력 화면. 1은 오른쪽 위 일정 추가, 2는 일정 종류 필터, 3은 개별 일정, 4는 연도와 월 선택." width="1280" height="748" loading="lazy">
-              <svg viewBox="0 0 1280 748" aria-hidden="true">
-                <defs><marker id="arrow-calendar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 10 5 0 10Z"/></marker></defs>
-                <path d="M1060 79l30-24" marker-end="url(#arrow-calendar)"/><circle cx="1049" cy="90" r="21"/><text x="1049" y="90">1</text>
-                <path d="M385 163l-54 11" marker-end="url(#arrow-calendar)"/><circle cx="405" cy="157" r="21"/><text x="405" y="157">2</text>
-                <path d="M760 476l-22-30" marker-end="url(#arrow-calendar)"/><circle cx="774" cy="493" r="21"/><text x="774" y="493">3</text>
-                <path d="M968 159l26-18" marker-end="url(#arrow-calendar)"/><circle cx="953" cy="173" r="21"/><text x="953" y="173">4</text>
-              </svg>
-            </div>
-            <figcaption>달력, 예시 데이터</figcaption>
-          </figure>
-          <ul>
-            <li>상단에서 연도와 월을 고르거나 화살표로 이동합니다.</li>
-            <li><strong>일정 추가</strong>를 누르거나 날짜 범위를 끌어 개인 일정을 등록합니다.</li>
-            <li>일정을 누르면 이름, 유형, 메모를 수정하거나 체크리스트에 추가할 수 있습니다.</li>
-            <li>우클릭으로 일정을 추가하거나 숨길 수 있습니다. <strong>숨긴 일정</strong>에서 복원합니다.</li>
-          </ul>
-          <div class="subsection" id="event-filters">
-            <h3>과제와 영상</h3>
-            <p><strong>과제</strong>와 <strong>영상</strong>에서 상태별로 보거나 과목별로 묶습니다. 상세 창에서 제출과 시청을 수동 표시할 수 있습니다.</p>
-          </div>
-          <div class="subsection" id="planning">
-            <h3>마감 보드</h3>
-            <p>미완료 일정이 기한순으로 표시됩니다. <strong>학습 계획</strong>에서 오늘 공부할 시간을 정합니다.</p>
-          </div>
-        </section>
-
-        <section id="checklist">
-          <h2>체크리스트</h2>
-          <p>일정 상세에서 <strong>체크리스트에 추가</strong>, 여러 건은 체크리스트에서 <strong>일괄 가져오기</strong>를 선택합니다. 열 제목을 눌러 정렬하고 경계를 끌어 너비를 조정합니다.</p>
-        </section>
-
-        <section id="timetable">
-          <h2>시간표</h2>
-          <div class="subsection" id="semester">
-            <h3>학기 설정</h3>
-            <p>홈에서 <strong>메인 학기</strong>를 바꾸면 다음 동기화부터 새 과목이 그 학기에 들어갑니다.</p>
-            <p>학기 추가와 기존 과목 이동은 <strong>설정 → 학기</strong>에서 합니다.</p>
-          </div>
-          <div class="subsection" id="timetable-edit">
-            <h3>수업 편집</h3>
-            <p><strong>편집 모드</strong>에서 Canvas 과목을 연결하거나 수업을 직접 추가합니다.</p>
-            <p id="timetable-times">같은 수업을 여러 요일에 넣으려면 <strong>시간 추가</strong>를 누릅니다.</p>
-            <p>시간은 시계 버튼으로 고르거나 <strong>오후 2:30</strong>처럼 입력합니다.</p>
-            <figure class="guide-figure clock-figure">
-              <div class="screen"><img src="./assets/time-picker-172.png" alt="시간 선택창에서 오전, 07시, 37분이 선택된 화면" width="254" height="299" loading="lazy"></div>
-              <figcaption>시간표 시간 선택</figcaption>
+        <section id="setup"><h2><span>1.</span> 설치와 시작</h2>
+<section class="manual-item"><h3><span>가.</span> 설치 파일 선택</h3>
+<ol><li><a href="https://github.com/luttechan/Calix/releases/download/v1.9.6/Calix-1.9.6-Setup-x64.exe"><strong>Full Pack (187.0 MB)</strong></a>은 과수원 콘텐츠를 함께 설치합니다. 기존 과수원 이용자는 Full Pack으로 업데이트합니다.</li><li><a href="https://github.com/luttechan/Calix/releases/download/v1.9.6/Calix-1.9.6-Lite-Setup-x64.exe"><strong>Light Pack (111.7 MB)</strong></a>은 일정과 학습부터 설치합니다. 과수원 메뉴의 <strong>과수원 켜기</strong>에서 콘텐츠를 받을 수 있습니다.</li><li>다운로드한 EXE를 실행합니다. 설치가 끝나면 시작 메뉴에서 Calix를 엽니다.</li></ol>
+<div class="manual-shots"><figure class="manual-shot">
+              <figcaption><span>화면 1-1</span> Calix 설치 진행 화면</figcaption>
+              <a href="screens/01-install.webp" aria-label="화면 1-1 Calix 설치 진행 화면 크게 보기"><img src="screens/01-install.webp" width="570" height="332" alt="Calix 설치 진행 화면" loading="lazy" decoding="async"></a>
+            </figure></div>
+</section>
+<section class="manual-item"><h3><span>나.</span> 프로필과 학기</h3>
+<ol><li>처음 실행할 때 닉네임을 입력합니다. 학업 정보 창에서는 학과와 졸업 예정 연도, 월을 저장합니다.</li><li>현재 학기와 다른 시간표를 만들려면 <strong>설정 → 학기 → 학기 추가</strong>를 사용합니다.</li></ol>
+<div class="manual-shots"><figure class="manual-shot">
+              <figcaption><span>화면 1-2</span> 설정의 학업 정보와 프로필</figcaption>
+              <a href="screens/settings-profile.webp" aria-label="화면 1-2 설정의 학업 정보와 프로필 크게 보기"><img src="screens/settings-profile.webp" width="1440" height="960" alt="설정의 학업 정보와 프로필" loading="lazy" decoding="async"></a>
             </figure>
-          </div>
-          <div class="subsection" id="timetable-view">
-            <h3>수업 열람</h3>
-            <p><strong>열람 모드</strong>에서 수업을 누르면 강의 정보와 과제와 영상 목록이 열립니다.</p>
-            <p id="timetable-layout">크기는 <strong>시간 간격</strong>이나 <strong>시간표 최대화</strong>로 조절합니다. 최대화 해제는 <kbd>Esc</kbd>입니다.</p>
-            <p><strong>시간표 테마</strong>는 학기별로 고릅니다. 직접 설정한 색은 <strong>시간표 색상 → 테마로 저장</strong>에서 보관합니다.</p>
-            <figure class="guide-figure">
-              <div class="screen"><img src="./assets/aurora-timetable-180.webp" width="1200" height="760" loading="lazy" alt="Calix Aurora 시간표 상단의 도구 모음과 시간표 테마 이름표"></div>
-              <figcaption>시간표 도구 모음</figcaption>
+<figure class="manual-shot">
+              <figcaption><span>화면 1-3</span> 설정의 학기 추가와 과목 이동</figcaption>
+              <a href="screens/settings-semester.webp" aria-label="화면 1-3 설정의 학기 추가와 과목 이동 크게 보기"><img src="screens/settings-semester.webp" width="1440" height="960" alt="설정의 학기 추가와 과목 이동" loading="lazy" decoding="async"></a>
+            </figure></div>
+</section>
+<section class="manual-item"><h3><span>다.</span> 제거</h3>
+<ol><li><strong>Windows 설정 → 앱 → 설치된 앱 → Calix → 제거</strong>로 들어갑니다.</li><li>제거 창에서 취소하거나 제거를 진행합니다. 앱을 제거해도 일정, 학습 기록, 설정은 보관됩니다.</li></ol>
+<div class="manual-shots"><figure class="manual-shot">
+              <figcaption><span>화면 1-4</span> Calix 제거 확인 창</figcaption>
+              <a href="screens/01-remove.webp" aria-label="화면 1-4 Calix 제거 확인 창 크게 보기"><img src="screens/01-remove.webp" width="570" height="332" alt="Calix 제거 확인 창" loading="lazy" decoding="async"></a>
+            </figure></div>
+</section>
+</section>
+<section id="home"><h2><span>2.</span> 홈과 학교 계정</h2>
+<section class="manual-item"><h3><span>가.</span> 홈과 일정 검색</h3>
+<ol><li>① <strong>일정 검색</strong> 또는 <kbd>Ctrl</kbd> + <kbd>K</kbd>를 눌러 제목과 과목명으로 찾습니다.</li><li>② <strong>일정 추가</strong>를 누르면 어디에서든 새 일정을 만들 수 있습니다.</li><li>③ <strong>로그인</strong>으로 학교 계정을 연결합니다. 홈에서 다가오는 일정과 현재 학기를 확인합니다.</li></ol>
+<div class="manual-shots"><figure class="manual-shot">
+              <figcaption><span>화면 2-1</span> 홈의 검색, 일정 추가, 학교 로그인</figcaption>
+              <a href="screens/02-home.webp" aria-label="화면 2-1 홈의 검색, 일정 추가, 학교 로그인 크게 보기"><img src="screens/02-home.webp" width="1440" height="960" alt="홈의 검색, 일정 추가, 학교 로그인" loading="lazy" decoding="async"></a>
             </figure>
-          </div>
-        </section>
-
-        <section id="attendance">
-          <h2>출결과 제출 내역</h2>
-          <p><strong>설정 → 메뉴 활성화</strong>에서 <strong>메뉴 표시</strong>와 <strong>출결 동기화</strong>를 켠 뒤 동기화합니다.</p>
-          <figure class="guide-figure">
-            <div class="screen">
-              <img src="./assets/attendance-171.webp" alt="Calix 출결 현황. 1은 과목, 2는 Canvas 기준, 3은 정렬, 4는 초록색 공결 상태." width="1440" height="960" loading="lazy">
-              <svg viewBox="0 0 1440 960" aria-hidden="true">
-                <defs><marker id="arrow-attendance" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 10 5 0 10Z"/></marker></defs>
-                <path d="M1020 162 1085 215" marker-end="url(#arrow-attendance)"/><circle cx="1020" cy="162" r="22"/><text x="1020" y="162">1</text>
-                <path d="M1150 162 1210 215" marker-end="url(#arrow-attendance)"/><circle cx="1150" cy="162" r="22"/><text x="1150" y="162">2</text>
-                <path d="M1260 162 1328 215" marker-end="url(#arrow-attendance)"/><circle cx="1260" cy="162" r="22"/><text x="1260" y="162">3</text>
-                <path d="M1160 515 1258 502" marker-end="url(#arrow-attendance)"/><circle cx="1160" cy="515" r="22"/><text x="1160" y="515">4</text>
-              </svg>
-            </div>
-            <figcaption>출결 현황, 예시 데이터</figcaption>
-          </figure>
-          <p>과목을 고른 뒤 <strong>Canvas 기준</strong>, 수업별, 활동별 중에서 선택합니다.</p>
-          <div class="subsection" id="submission-feedback">
-            <h3>과제 평가</h3>
-            <p>교수 코멘트는 제출한 과제의 <strong>상세 일정</strong>에서 확인합니다.</p>
-          </div>
-        </section>
-
-        <section id="grades">
-          <h2>학점 계산</h2>
-          <p>누락된 Canvas 과목은 <strong>과목 일괄 가져오기</strong>에서 선택합니다.</p>
-          <p>학점과 성적을 입력한 뒤 <strong>전체 저장</strong>을 누릅니다.</p>
-        </section>
-
-        <section id="focus">
-          <h2>집중 타이머와 학습 기록</h2>
-          <figure class="guide-figure">
-            <div class="screen">
-              <img src="assets/focus-191.png?v=2" width="1134" height="715" alt="1은 오늘의 집중 목표, 2는 타이머 모드, 3은 학습 기록 열기." loading="lazy">
-              <svg viewBox="0 0 1134 715" aria-hidden="true">
-                <defs><marker id="arrow-focus" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 10 5 0 10Z"/></marker></defs>
-                <path d="M842 29l40 18" marker-end="url(#arrow-focus)"/><circle cx="823" cy="20" r="17"/><text x="823" y="20">1</text>
-                <path d="M453 228h-23" marker-end="url(#arrow-focus)"/><circle cx="471" cy="228" r="18"/><text x="471" y="228">2</text>
-                <path d="M941 673h-77" marker-end="url(#arrow-focus)"/><circle cx="959" cy="673" r="18"/><text x="959" y="673">3</text>
-              </svg>
-            </div>
-          </figure>
-          <ul>
-            <li><strong>뽀모도로</strong>는 집중과 휴식을 반복합니다. <strong>자유 집중</strong>은 경과 시간을 잽니다.</li>
-            <li>과목과 목표 시간을 정하고 <strong>집중 시작</strong>을 누릅니다. 지난 기록은 <strong>학습 기록 보기</strong>에서 엽니다.</li>
-            <li>집중하거나 먹이를 주면 성장합니다. 쓰다듬기는 하루 3회이며 한국 시간 자정에 횟수가 갱신됩니다.</li>
-          </ul>
-          <div class="subsection" id="anki">
-            <h3>Anki</h3>
-            <p>같은 PC에서 <a href="https://ankiweb.net/shared/info/2055492159">AnkiConnect</a>를 설치한 Anki를 실행하고, Calix의 <strong>설정 → 앱 관리 → Anki 동기화</strong>를 켭니다.</p>
-            <p>ANV는 같은 PC에서 실행한 뒤 <strong>학습 → ANV</strong>에서 확인합니다.</p>
-          </div>
-        </section>
-
-        <section id="reminders">
-          <h2>알림과 소리</h2>
-          <p><strong>설정 → 알림과 소리</strong>에서 알림 시점과 과제와 영상 대상을 고릅니다.</p>
-          <p>긴급 마감은 분 또는 시간으로 지정합니다.</p>
-          <p>알림 창의 <strong>오늘 알림 보지 않기</strong>는 해당 유형에만 자정까지 적용됩니다.</p>
-          <div class="subsection" id="alarm-sounds">
-            <h3>알림음</h3>
-            <p id="sync-notification"><strong>소리</strong> 탭에서 알림음과 음량을 바꿉니다.</p>
-          </div>
-        </section>
-
-        <section id="privacy">
-          <h2>비밀번호와 잠금</h2>
-          <p><strong>설정 → 비밀번호와 잠금</strong>에서 PIN이나 비밀번호를 설정하고 잠글 화면을 고릅니다.</p>
-          <p><strong>복구 질문 설정</strong>에 답변을 등록합니다. 잊어버렸다면 잠금 화면에서 <strong>비밀번호를 잊으셨나요?</strong>를 누릅니다. 같은 Windows 계정에서 재설정할 수 있습니다.</p>
-          <div class="subsection" id="diary">
-            <h3>일기장</h3>
-            <p>비밀 일기는 Calix PIN이나 비밀번호로 엽니다. 기존 비밀 일기를 옮길 때는 이전 암호를 입력합니다.</p>
-          </div>
-          <div class="subsection" id="profile">
-            <h3>프로필</h3>
-            <p>홈에서 프로필 사진에 마우스를 올리고 <strong>변경</strong>을 누릅니다.</p>
-            <p><strong>설정 → 일반 설정</strong>에서 언어와 날짜 표기를 바꿉니다.</p>
-          </div>
-        </section>
-
-        <section id="vesper-pairing">
-          <h2>Vesper 기기 연동</h2>
-          <figure class="guide-figure">
-            <div class="screen">
-              <img src="assets/vesper-pairing-177.webp" alt="설정에서 1은 기기 연동 탭, 2는 QR 생성 버튼." width="1218" height="475" loading="lazy">
-              <svg viewBox="0 0 1218 475" aria-hidden="true">
-                <defs><marker id="arrow-vesper" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 10 5 0 10Z"/></marker></defs>
-                <path d="M638 148l-34 14" marker-end="url(#arrow-vesper)"/><circle cx="656" cy="139" r="21"/><text x="656" y="139">1</text>
-                <path d="M244 424l-40 26" marker-end="url(#arrow-vesper)"/><circle cx="260" cy="409" r="21"/><text x="260" y="409">2</text>
-              </svg>
-            </div>
-          </figure>
-          <ol>
-            <li>PC와 iPhone을 같은 Wi-Fi에 연결합니다.</li>
-            <li>Aurora의 <strong>설정 → 기기 연동 → QR 생성</strong>을 누르고 Vesper에서 QR을 스캔합니다.</li>
-            <li>두 화면의 확인 코드가 같으면 Aurora에서 <strong>연동 승인</strong>을 누릅니다.</li>
-          </ol>
-        </section>
-
-        <section id="starlit-orchard">
-          <h2>별빛 과수원과 소꿉집</h2>
-          <ul>
-            <li><strong>별빛 과수원</strong>에서 포인트로 먹이를 주고 과일을 돌봅니다. 해금한 과일과 배경은 인벤토리에서 고를 수 있습니다.</li>
-            <li>누적 집중 30분마다 달빛 상자가 하나씩 쌓입니다. <strong>소꿉집</strong>에서 하나씩 또는 한 번에 열고, 얻은 가구를 원하는 자리에 배치합니다.</li>
-            <li>소꿉집은 현재 선택한 어시스턴트의 방을 엽니다. 처음 정한 방 이름은 상자에서 얻는 이름 변경권으로 바꿀 수 있습니다.</li>
-            <li><strong>설정 → 앱 관리</strong>에서 과수원 콘텐츠를 꺼도 기록은 보관됩니다. 별도 <strong>과수원 콘텐츠 제거</strong>를 실행하면 과수원 기록도 삭제되므로 먼저 백업하세요.</li>
-          </ul>
-        </section>
-
-        <section id="management">
-          <h2>백업과 업데이트</h2>
-          <ul>
-            <li>업데이트 확인과 백업과 복원은 <strong>설정 → 앱 관리</strong>에서 합니다.</li>
-            <li id="reset"><strong>데이터 초기화</strong>는 저장 자료와 로그인 정보를 삭제합니다. 복구할 수 없습니다.</li>
-          </ul>
-          <div class="subsection" id="shortcuts">
-            <h3>단축키</h3>
-            <dl class="shortcut-list">
-              <div><dt>일정 검색</dt><dd><kbd>Ctrl</kbd> + <kbd>K</kbd></dd></div>
-              <div><dt>잠금</dt><dd><kbd>Alt</kbd> + <kbd>L</kbd></dd></div>
-              <div><dt>학점 전체 저장</dt><dd><kbd>Ctrl</kbd> + <kbd>S</kbd></dd></div>
-            </dl>
-          </div>
-        </section>
+<figure class="manual-shot">
+              <figcaption><span>화면 2-2</span> 일정 검색 창</figcaption>
+              <a href="screens/02-search.webp" aria-label="화면 2-2 일정 검색 창 크게 보기"><img src="screens/02-search.webp" width="1440" height="960" alt="일정 검색 창" loading="lazy" decoding="async"></a>
+            </figure></div>
+</section>
+<section class="manual-item"><h3><span>나.</span> 학교 데이터 동기화</h3>
+<ol><li>상단 <strong>로그인</strong>을 누르고 학교 로그인 창에서 인증합니다. 로그인 후 Canvas 자료를 불러옵니다.</li><li>상단 <strong>동기화</strong>를 누르면 다시 조회합니다. 진행 중 같은 버튼으로 중단합니다.</li><li>로그아웃은 상단의 학교 계정 아이콘에서 실행합니다.</li></ol>
+<div class="manual-shots"><figure class="manual-shot">
+              <figcaption><span>화면 2-3</span> 학교 로그인 버튼이 있는 Calix 홈</figcaption>
+              <a href="screens/login.webp" aria-label="화면 2-3 학교 로그인 버튼이 있는 Calix 홈 크게 보기"><img src="screens/login.webp" width="1440" height="960" alt="학교 로그인 버튼이 있는 Calix 홈" loading="lazy" decoding="async"></a>
+            </figure></div>
+</section>
+</section>
+<section id="detail"><h2><span>3.</span> 달력과 일정</h2>
+<section class="manual-item" id="event-filters"><h3><span>가.</span> 월 이동과 유형 필터</h3>
+<ol><li>달력에서 ① 연도와 ② 월을 선택합니다. 양옆 화살표로 한 달씩 이동합니다.</li><li>일정 유형을 골라 표시할 항목만 봅니다. 날짜 칸을 클릭하면 그날 일정을 확인할 수 있습니다.</li></ol>
+<div class="manual-shots"><figure class="manual-shot">
+              <figcaption><span>화면 3-1</span> 연도, 월과 일정 추가 버튼이 표시된 달력</figcaption>
+              <a href="screens/03-calendar.webp" aria-label="화면 3-1 연도, 월과 일정 추가 버튼이 표시된 달력 크게 보기"><img src="screens/03-calendar.webp" width="1440" height="960" alt="연도, 월과 일정 추가 버튼이 표시된 달력" loading="lazy" decoding="async"></a>
+            </figure></div>
+</section>
+<section class="manual-item"><h3><span>나.</span> 일정 추가와 수정</h3>
+<ol><li>상단 ③ <strong>일정 추가</strong> 또는 날짜 칸의 추가 버튼을 누릅니다.</li><li>제목, 유형, 날짜와 시간을 입력하고 저장합니다. 수정할 때는 기존 일정을 열어 변경합니다.</li><li>달력의 빈칸을 우클릭해 일정을 추가할 수 있습니다. 일정의 우클릭 메뉴는 항목 유형에 따라 달라집니다.</li></ol>
+<div class="manual-shots"><figure class="manual-shot">
+              <figcaption><span>화면 3-2</span> 일정 추가 입력 창</figcaption>
+              <a href="screens/03-editor.webp" aria-label="화면 3-2 일정 추가 입력 창 크게 보기"><img src="screens/03-editor.webp" width="1440" height="960" alt="일정 추가 입력 창" loading="lazy" decoding="async"></a>
+            </figure></div>
+</section>
+</section>
+<section id="deadlines"><h2><span>4.</span> 마감 보드</h2>
+<section class="manual-item"><h3><span>가.</span> 기한과 상태</h3>
+<ol><li>마감 보드에서 임박한 항목과 기한을 확인합니다. 마감 시각이 있는 미완료 항목에는 남은 시간이 표시됩니다.</li><li>동기화 자료에 기한을 확인할 수 없으면 <strong>기한 미확인</strong>이 표시됩니다.</li><li>완료 여부나 과목 조건을 바꾸면 해당 항목만 확인할 수 있습니다.</li></ol>
+<div class="manual-shots"><figure class="manual-shot">
+              <figcaption><span>화면 4-1</span> 마감 보드 목록</figcaption>
+              <a href="screens/04-deadlines.webp" aria-label="화면 4-1 마감 보드 목록 크게 보기"><img src="screens/04-deadlines.webp" width="1440" height="960" alt="마감 보드 목록" loading="lazy" decoding="async"></a>
+            </figure></div>
+</section>
+<section class="manual-item"><h3><span>나.</span> 숨기기와 삭제</h3>
+<ol><li>직접 만든 일정은 상세 화면에서 편집하거나 삭제합니다.</li><li>학교에서 불러온 과제와 영상은 우클릭 또는 상세 화면에서 <strong>숨기기</strong>를 사용합니다.</li></ol>
+<div class="manual-shots"><figure class="manual-shot">
+              <figcaption><span>화면 4-2</span> 일정 상세와 메모</figcaption>
+              <a href="screens/deadline-detail.webp" aria-label="화면 4-2 일정 상세와 메모 크게 보기"><img src="screens/deadline-detail.webp" width="1440" height="960" alt="일정 상세와 메모" loading="lazy" decoding="async"></a>
+            </figure></div>
+</section>
+</section>
+<section id="assignments"><h2><span>5.</span> 과제와 영상</h2>
+<section class="manual-item"><h3><span>가.</span> 과제 제출 상태</h3>
+<ol><li>① 강의를 고르고 ② 상태 필터로 미제출 또는 완료 항목을 봅니다. 과제 제목을 열면 기한과 상세 정보가 나옵니다.</li><li>서면 제출처럼 Canvas에서 확인할 수 없는 과제는 상세 화면에서 수동으로 제출 처리합니다.</li><li>수동으로 처리한 상태는 다시 동기화해도 유지됩니다. Calix의 수동 처리와 Canvas 실제 제출 상태는 각 화면에서 확인합니다.</li></ol>
+<div class="manual-shots"><figure class="manual-shot">
+              <figcaption><span>화면 5-1</span> 과제의 강의 선택과 상태 필터</figcaption>
+              <a href="screens/07-assignments.webp" aria-label="화면 5-1 과제의 강의 선택과 상태 필터 크게 보기"><img src="screens/07-assignments.webp" width="1440" height="960" alt="과제의 강의 선택과 상태 필터" loading="lazy" decoding="async"></a>
+            </figure></div>
+</section>
+<section class="manual-item"><h3><span>나.</span> 영상 시청 상태</h3>
+<ol><li>영상 화면의 ① 강의와 ② 상태 필터로 필요한 영상을 찾습니다.</li><li>시청했지만 Canvas에 반영되지 않은 영상은 상세 화면의 시청 처리 기능을 사용합니다.</li></ol>
+<div class="manual-shots"><figure class="manual-shot">
+              <figcaption><span>화면 5-2</span> 영상의 강의 선택과 상태 필터</figcaption>
+              <a href="screens/08-videos.webp" aria-label="화면 5-2 영상의 강의 선택과 상태 필터 크게 보기"><img src="screens/08-videos.webp" width="1440" height="960" alt="영상의 강의 선택과 상태 필터" loading="lazy" decoding="async"></a>
+            </figure></div>
+</section>
+<section class="manual-item"><h3><span>다.</span> 과목별 현황</h3>
+<ol><li>과목 제목 아래의 진행 막대에서 완료 건수와 전체 건수를 확인합니다.</li><li>목록에서 개별 과제와 영상을 열어 상태와 마감 시각을 확인합니다.</li></ol>
+<div class="manual-shots"><figure class="manual-shot">
+              <figcaption><span>화면 5-3</span> 과목별 완료 현황</figcaption>
+              <a href="screens/09-courses.webp" aria-label="화면 5-3 과목별 완료 현황 크게 보기"><img src="screens/09-courses.webp" width="1440" height="960" alt="과목별 완료 현황" loading="lazy" decoding="async"></a>
+            </figure></div>
+</section>
+</section>
+<section id="timetable"><h2><span>6.</span> 시간표</h2>
+<section class="manual-item"><h3><span>가.</span> 학기 선택과 추가</h3>
+<ol><li>시간표 상단에서 표시할 학기를 고릅니다. <strong>설정 → 학기</strong>에서 학기를 추가하거나 과목을 옮깁니다.</li><li>홈의 <strong>메인 학기</strong>를 바꾸면 홈에서 사용하는 기본 학기가 바뀝니다.</li></ol>
+<div class="manual-shots"><figure class="manual-shot">
+              <figcaption><span>화면 6-1</span> 시간표 화면</figcaption>
+              <a href="screens/05-timetable.webp" aria-label="화면 6-1 시간표 화면 크게 보기"><img src="screens/05-timetable.webp" width="1440" height="960" alt="시간표 화면" loading="lazy" decoding="async"></a>
+            </figure>
+<figure class="manual-shot">
+              <figcaption><span>화면 6-2</span> 학기 설정 창</figcaption>
+              <a href="screens/term-dialog.webp" aria-label="화면 6-2 학기 설정 창 크게 보기"><img src="screens/term-dialog.webp" width="520" height="295" alt="학기 설정 창" loading="lazy" decoding="async"></a>
+            </figure></div>
+</section>
+<section class="manual-item" id="timetable-edit"><h3><span>나.</span> 수업 추가와 시간 변경</h3>
+<ol><li>시간표 편집에서 과목명, 요일, 시작 및 종료 시각, 강의실을 입력합니다.</li><li>시간 입력 칸에서 시와 분을 고릅니다. 기존 수업은 시간표 칸을 눌러 수정합니다.</li></ol>
+<div class="manual-shots"><figure class="manual-shot">
+              <figcaption><span>화면 6-3</span> 시간표 수업 편집 화면</figcaption>
+              <a href="screens/timetable-edit.webp" aria-label="화면 6-3 시간표 수업 편집 화면 크게 보기"><img src="screens/timetable-edit.webp" width="1440" height="960" alt="시간표 수업 편집 화면" loading="lazy" decoding="async"></a>
+            </figure>
+<figure class="manual-shot manual-shot--narrow">
+              <figcaption><span>화면 6-4</span> 시간 선택 창</figcaption>
+              <a href="screens/time-picker.webp" aria-label="화면 6-4 시간 선택 창 크게 보기"><img src="screens/time-picker.webp" width="254" height="299" alt="시간 선택 창" loading="lazy" decoding="async"></a>
+            </figure></div>
+</section>
+<section class="manual-item"><h3><span>다.</span> 테마와 공강</h3>
+<ol><li>시간표 도구의 팔레트에서 테마를 고릅니다. 학기별로 선택할 수 있습니다.</li><li>공강을 시간표에 표시하려면 <strong>공강 설정</strong>에서 요일과 시간대를 정합니다.</li><li>잠금은 <strong>설정 → 보안</strong>에서 켭니다. 큰 화면이 필요하면 시간표 상단의 최대화 버튼을 누릅니다.</li></ol>
+<div class="manual-shots"><figure class="manual-shot">
+              <figcaption><span>화면 6-5</span> 시간표 도구와 테마 선택</figcaption>
+              <a href="screens/timetable-tools.webp" aria-label="화면 6-5 시간표 도구와 테마 선택 크게 보기"><img src="screens/timetable-tools.webp" width="1200" height="760" alt="시간표 도구와 테마 선택" loading="lazy" decoding="async"></a>
+            </figure></div>
+</section>
+</section>
+<section id="checklist"><h2><span>7.</span> 체크리스트</h2>
+<section class="manual-item"><h3><span>가.</span> 섹션과 할 일</h3>
+<ol><li>상단의 섹션 추가 버튼으로 분류를 만듭니다. 섹션을 고르고 할 일을 추가합니다.</li><li>체크박스로 완료를 표시합니다. 검색과 상태 필터로 목록을 좁힙니다.</li><li>일정에서 가져올 때는 가져오기 창에서 유형과 항목을 선택합니다.</li></ol>
+<div class="manual-shots"><figure class="manual-shot">
+              <figcaption><span>화면 7-1</span> 체크리스트의 섹션과 할 일</figcaption>
+              <a href="screens/06-checklist.webp" aria-label="화면 7-1 체크리스트의 섹션과 할 일 크게 보기"><img src="screens/06-checklist.webp" width="1440" height="960" alt="체크리스트의 섹션과 할 일" loading="lazy" decoding="async"></a>
+            </figure>
+<figure class="manual-shot">
+              <figcaption><span>화면 7-2</span> 할 일이 들어 있는 체크리스트 예시</figcaption>
+              <a href="screens/checklist-example.webp" aria-label="화면 7-2 할 일이 들어 있는 체크리스트 예시 크게 보기"><img src="screens/checklist-example.webp" width="1440" height="960" alt="할 일이 들어 있는 체크리스트 예시" loading="lazy" decoding="async"></a>
+            </figure></div>
+</section>
+</section>
+<section id="focus"><h2><span>8.</span> 집중 타이머와 학습 기록</h2>
+<section class="manual-item"><h3><span>가.</span> 학습 모드</h3>
+<ol><li>① <strong>뽀모도로</strong>는 집중, 짧은 휴식, 긴 휴식 시간을 지정합니다. 여러 차례 집중한 뒤 긴 휴식으로 넘어갑니다.</li><li>② <strong>개인 학습</strong>은 과목과 항목을 선택해 시간을 잽니다. 목록에 없으면 <strong>과목 추가</strong>를 사용합니다.</li><li>③ <strong>과제</strong>는 수행할 과제를 선택합니다. 직접 등록할 때는 <strong>과제 추가</strong>를 누릅니다.</li></ol>
+<div class="manual-shots"><figure class="manual-shot">
+              <figcaption><span>화면 8-1</span> 학습 모드와 집중 배경음 번호</figcaption>
+              <a href="screens/10-study.webp" aria-label="화면 8-1 학습 모드와 집중 배경음 번호 크게 보기"><img src="screens/10-study.webp" width="1440" height="960" alt="학습 모드와 집중 배경음 번호" loading="lazy" decoding="async"></a>
+            </figure>
+<figure class="manual-shot">
+              <figcaption><span>화면 8-2</span> 개인 학습의 과목 선택</figcaption>
+              <a href="screens/10-personal.webp" aria-label="화면 8-2 개인 학습의 과목 선택 크게 보기"><img src="screens/10-personal.webp" width="1440" height="960" alt="개인 학습의 과목 선택" loading="lazy" decoding="async"></a>
+            </figure></div>
+</section>
+<section class="manual-item"><h3><span>나.</span> 시작, 일시정지와 잠시 휴식</h3>
+<ol><li><strong>집중 시작</strong>을 누릅니다. 일시정지 후에는 계속 버튼을 누릅니다.</li><li><strong>잠시 휴식</strong>은 휴식 시간을 따로 기록합니다. 복귀하면 타이머를 이어서 사용합니다.</li><li>타이머의 핀 버튼을 켜면 Calix를 최소화한 상태에서도 작은 타이머를 띄울 수 있습니다.</li></ol>
+<div class="manual-shots"><figure class="manual-shot">
+              <figcaption><span>화면 8-3</span> 실행 중인 개인 학습 타이머</figcaption>
+              <a href="screens/10-timer.webp" aria-label="화면 8-3 실행 중인 개인 학습 타이머 크게 보기"><img src="screens/10-timer.webp" width="1440" height="960" alt="실행 중인 개인 학습 타이머" loading="lazy" decoding="async"></a>
+            </figure></div>
+</section>
+<section class="manual-item"><h3><span>다.</span> 집중 목표와 학습 기록</h3>
+<ol><li>초, 분, 시간 중 단위를 정하고 오늘의 집중 목표를 저장합니다. 처음 저장한 뒤 하루 3회까지 무료로 바꿀 수 있습니다. 이후 변경에는 2P가 필요합니다.</li><li>학습 기록은 주간 범위와 페이지 화살표로 탐색합니다. 누적 시간, 과목별 기록과 휴식 시간을 확인합니다.</li><li>절전 중 시간을 합산할지 여부, 쉬는 시간 알림, 타이머 문구는 <strong>집중 설정</strong>에서 지정합니다.</li></ol>
+<div class="manual-shots"><figure class="manual-shot">
+              <figcaption><span>화면 8-4</span> 집중 설정의 알림과 타이머 옵션</figcaption>
+              <a href="screens/10-timer-settings.webp" aria-label="화면 8-4 집중 설정의 알림과 타이머 옵션 크게 보기"><img src="screens/10-timer-settings.webp" width="1440" height="960" alt="집중 설정의 알림과 타이머 옵션" loading="lazy" decoding="async"></a>
+            </figure>
+<figure class="manual-shot">
+              <figcaption><span>화면 8-5</span> 학습 목표와 기록 화면</figcaption>
+              <a href="screens/study-history.webp" aria-label="화면 8-5 학습 목표와 기록 화면 크게 보기"><img src="screens/study-history.webp" width="1440" height="1060" alt="학습 목표와 기록 화면" loading="lazy" decoding="async"></a>
+            </figure></div>
+</section>
+<section class="manual-item"><h3><span>라.</span> 집중 배경음</h3>
+<ol><li>④ <strong>집중 배경음</strong>을 열고 ① 음원을 선택한 뒤 ② 재생을 누릅니다.</li><li>상단 플레이어에서 재생 위치와 볼륨을 조절합니다. 재생 중에는 집중 배경음이 우선 표시됩니다.</li><li>브라우저나 Spotify 메타데이터가 전달되면 제목과 아티스트를 플레이어에서 확인할 수 있습니다.</li></ol>
+<div class="manual-shots"><figure class="manual-shot">
+              <figcaption><span>화면 8-6</span> 음원 선택과 재생 번호</figcaption>
+              <a href="screens/10-sound.webp" aria-label="화면 8-6 음원 선택과 재생 번호 크게 보기"><img src="screens/10-sound.webp" width="1440" height="960" alt="음원 선택과 재생 번호" loading="lazy" decoding="async"></a>
+            </figure></div>
+</section>
+</section>
+<section id="grades"><h2><span>9.</span> 학점</h2>
+<section class="manual-item"><h3><span>가.</span> 학점 계산과 저장</h3>
+<ol><li>학기와 평점 기준을 고릅니다. <strong>과목 추가</strong>로 직접 입력하거나 <strong>과목 일괄 가져오기</strong>에서 Canvas 과목을 선택합니다.</li><li>과목의 학점, 성적과 분류를 입력하고 전체 저장을 누릅니다. 평균에서 제외할 과목은 제외 항목에 표시합니다.</li><li>성적을 입력하면 학기 평균과 누적 평균이 바뀝니다.</li><li>학점 메뉴를 잠그려면 <strong>설정 → 보안</strong>으로 들어갑니다.</li></ol>
+<div class="manual-shots"><figure class="manual-shot">
+              <figcaption><span>화면 9-1</span> 학점 계산 화면</figcaption>
+              <a href="screens/11-grades.webp" aria-label="화면 9-1 학점 계산 화면 크게 보기"><img src="screens/11-grades.webp" width="1440" height="960" alt="학점 계산 화면" loading="lazy" decoding="async"></a>
+            </figure>
+<figure class="manual-shot">
+              <figcaption><span>화면 9-2</span> 학점 항목을 입력한 예시</figcaption>
+              <a href="screens/grades-example.webp" aria-label="화면 9-2 학점 항목을 입력한 예시 크게 보기"><img src="screens/grades-example.webp" width="1440" height="1060" alt="학점 항목을 입력한 예시" loading="lazy" decoding="async"></a>
+            </figure></div>
+</section>
+</section>
+<section id="attendance"><h2><span>10.</span> 출결과 제출 내역</h2>
+<section class="manual-item"><h3><span>가.</span> 과목별 출결</h3>
+<ol><li>출결 메뉴에서 과목과 정렬 기준을 고릅니다. 학교에서 가져온 출결 표기를 확인합니다.</li><li>출결이 표시되지 않으면 <strong>설정 → 메뉴 활성화</strong>에서 출결 표시와 출결 동기화를 확인합니다.</li></ol>
+<div class="manual-shots"><figure class="manual-shot">
+              <figcaption><span>화면 10-1</span> 출결 화면</figcaption>
+              <a href="screens/12-attendance.webp" aria-label="화면 10-1 출결 화면 크게 보기"><img src="screens/12-attendance.webp" width="1440" height="960" alt="출결 화면" loading="lazy" decoding="async"></a>
+            </figure>
+<figure class="manual-shot">
+              <figcaption><span>화면 10-2</span> 번호가 표시된 Canvas 출결 예시</figcaption>
+              <a href="screens/attendance-example.webp" aria-label="화면 10-2 번호가 표시된 Canvas 출결 예시 크게 보기"><img src="screens/attendance-example.webp" width="1440" height="960" alt="번호가 표시된 Canvas 출결 예시" loading="lazy" decoding="async"></a>
+            </figure></div>
+</section>
+<section class="manual-item"><h3><span>나.</span> 제출 평가</h3>
+<ol><li>과제 상세에서 제출 상태와 학교 시스템이 제공하는 평가, 피드백을 확인합니다.</li></ol>
+<div class="manual-shots"><figure class="manual-shot">
+              <figcaption><span>화면 10-3</span> Canvas 과제 피드백</figcaption>
+              <a href="screens/feedback.webp" aria-label="화면 10-3 Canvas 과제 피드백 크게 보기"><img src="screens/feedback.webp" width="1440" height="1080" alt="Canvas 과제 피드백" loading="lazy" decoding="async"></a>
+            </figure></div>
+</section>
+</section>
+<section id="diary"><h2><span>11.</span> 일기장</h2>
+<section class="manual-item"><h3><span>가.</span> 일기 작성과 조회</h3>
+<ol><li>날짜를 선택한 뒤 본문을 작성하고 저장합니다. 이전 기록은 날짜를 다시 선택해 엽니다.</li><li>비밀 일기는 잠금을 설정하고 해제한 뒤 엽니다. 비밀 일기는 기기별로 관리됩니다.</li></ol>
+<div class="manual-shots"><figure class="manual-shot">
+              <figcaption><span>화면 11-1</span> 일기장 화면</figcaption>
+              <a href="screens/13-diary.webp" aria-label="화면 11-1 일기장 화면 크게 보기"><img src="screens/13-diary.webp" width="1440" height="960" alt="일기장 화면" loading="lazy" decoding="async"></a>
+            </figure></div>
+</section>
+</section>
+<section id="profile"><h2><span>12.</span> 마이페이지와 프로필</h2>
+<section class="manual-item"><h3><span>가.</span> 마이페이지</h3>
+<ol><li>왼쪽 아래의 사용자 이름을 누릅니다. 마이페이지에서 프로필, 학습 기록, 장착한 배지와 꾸미기 상태를 확인합니다.</li><li>닉네임과 프로필 사진은 <strong>설정 → 프로필</strong>에서 수정합니다. 같은 사용자와 연결된 Vesper에서도 동기화할 수 있습니다.</li></ol>
+<div class="manual-shots"><figure class="manual-shot">
+              <figcaption><span>화면 12-1</span> 사용자 이름에서 연 마이페이지</figcaption>
+              <a href="screens/14-profile.webp" aria-label="화면 12-1 사용자 이름에서 연 마이페이지 크게 보기"><img src="screens/14-profile.webp" width="1440" height="960" alt="사용자 이름에서 연 마이페이지" loading="lazy" decoding="async"></a>
+            </figure>
+<figure class="manual-shot">
+              <figcaption><span>화면 12-2</span> 닉네임과 프로필 사진 편집</figcaption>
+              <a href="screens/profile-edit.webp" aria-label="화면 12-2 닉네임과 프로필 사진 편집 크게 보기"><img src="screens/profile-edit.webp" width="830" height="583" alt="닉네임과 프로필 사진 편집" loading="lazy" decoding="async"></a>
+            </figure></div>
+</section>
+<section class="manual-item"><h3><span>나.</span> 학업 정보</h3>
+<ol><li>학과와 졸업 예정 연도 및 월이 바뀌면 <strong>설정 → 프로필</strong>에서 수정합니다.</li></ol>
+<div class="manual-shots"><figure class="manual-shot">
+              <figcaption><span>화면 12-3</span> 학과와 졸업 예정 연월</figcaption>
+              <a href="screens/profile-academic.webp" aria-label="화면 12-3 학과와 졸업 예정 연월 크게 보기"><img src="screens/profile-academic.webp" width="1440" height="960" alt="학과와 졸업 예정 연월" loading="lazy" decoding="async"></a>
+            </figure></div>
+</section>
+</section>
+<section id="starlit-orchard"><h2><span>13.</span> 별빛 과수원</h2>
+<section class="manual-item"><h3><span>가.</span> 성장과 돌봄</h3>
+<ol><li>① 성장 카드에서 현재 단계, 다음 단계까지 남은 점수와 누적 점수를 확인합니다.</li><li>먹이를 고르고 <strong>먹이 주기</strong> 또는 <strong>한 번에 주기</strong>를 사용합니다. 물 주기와 쓰다듬기에는 남은 횟수가 표시됩니다.</li><li>과수원 화면의 최대화 버튼으로 넓은 화면을 엽니다. 산책, 인사와 돌봄은 과일과 어시스턴트 주변의 버튼에서 실행합니다.</li></ol>
+<div class="manual-shots"><figure class="manual-shot">
+              <figcaption><span>화면 13-1</span> 성장 카드, 일지, 어시스턴트 선택 번호</figcaption>
+              <a href="screens/15-orchard.webp" aria-label="화면 13-1 성장 카드, 일지, 어시스턴트 선택 번호 크게 보기"><img src="screens/15-orchard.webp" width="1440" height="960" alt="성장 카드, 일지, 어시스턴트 선택 번호" loading="lazy" decoding="async"></a>
+            </figure>
+<figure class="manual-shot">
+              <figcaption><span>화면 13-2</span> 별빛 과수원 최대화</figcaption>
+              <a href="screens/15-expanded.webp" aria-label="화면 13-2 별빛 과수원 최대화 크게 보기"><img src="screens/15-expanded.webp" width="1440" height="960" alt="별빛 과수원 최대화" loading="lazy" decoding="async"></a>
+            </figure></div>
+</section>
+<section class="manual-item"><h3><span>나.</span> 어시스턴트와 호감도</h3>
+<ol><li>③ 학습 어시스턴트 메뉴에서 현재 이용할 수 있는 캐릭터를 선택합니다.</li><li>산책과 인사, 선물 등의 상호작용 뒤에는 호감도 막대에서 현재 단계와 남은 수치를 확인합니다.</li></ol>
+<div class="manual-shots"><figure class="manual-shot">
+              <figcaption><span>화면 13-3</span> 과수원의 어시스턴트와 호감도</figcaption>
+              <a href="screens/orchard-assistant.webp" aria-label="화면 13-3 과수원의 어시스턴트와 호감도 크게 보기"><img src="screens/orchard-assistant.webp" width="1440" height="960" alt="과수원의 어시스턴트와 호감도" loading="lazy" decoding="async"></a>
+            </figure></div>
+</section>
+<section class="manual-item"><h3><span>다.</span> 과수원 일지와 배지</h3>
+<ol><li>② <strong>과수원 일지</strong>에서 오늘, 돌봄 기록, 기념 배지 탭을 엽니다.</li><li>시간에 따른 기록은 날짜를 골라 확인합니다. 기념 배지의 달성 조건과 보유 여부는 각 항목에서 확인합니다.</li></ol>
+<div class="manual-shots"><figure class="manual-shot">
+              <figcaption><span>화면 13-4</span> 과수원 일지의 오늘 탭</figcaption>
+              <a href="screens/15-journal.webp" aria-label="화면 13-4 과수원 일지의 오늘 탭 크게 보기"><img src="screens/15-journal.webp" width="1440" height="960" alt="과수원 일지의 오늘 탭" loading="lazy" decoding="async"></a>
+            </figure>
+<figure class="manual-shot">
+              <figcaption><span>화면 13-5</span> 돌봄 기록</figcaption>
+              <a href="screens/15-care-history.webp" aria-label="화면 13-5 돌봄 기록 크게 보기"><img src="screens/15-care-history.webp" width="1440" height="960" alt="돌봄 기록" loading="lazy" decoding="async"></a>
+            </figure>
+<figure class="manual-shot">
+              <figcaption><span>화면 13-6</span> 기념 배지 목록</figcaption>
+              <a href="screens/15-badges.webp" aria-label="화면 13-6 기념 배지 목록 크게 보기"><img src="screens/15-badges.webp" width="1440" height="960" alt="기념 배지 목록" loading="lazy" decoding="async"></a>
+            </figure></div>
+</section>
+<section class="manual-item"><h3><span>라.</span> 인벤토리와 도움말</h3>
+<ol><li>과수원 상단의 인벤토리에서 해금한 과일, 과수원 배경, 프로필 배경과 성장 카드를 선택합니다.</li><li>다음 단계에 필요한 점수를 채운 뒤 먹이를 주면 해금됩니다. 이전에 해금한 과일도 인벤토리에서 다시 선택할 수 있습니다.</li><li>과수원 도움말의 성장 단계, 해금 보상, 업적 탭에서 현재 점수 기준과 Hyper, 배경, 칭호 조건을 확인합니다.</li></ol>
+<div class="manual-shots"><figure class="manual-shot">
+              <figcaption><span>화면 13-7</span> 과수원 인벤토리</figcaption>
+              <a href="screens/15-inventory.webp" aria-label="화면 13-7 과수원 인벤토리 크게 보기"><img src="screens/15-inventory.webp" width="1440" height="960" alt="과수원 인벤토리" loading="lazy" decoding="async"></a>
+            </figure>
+<figure class="manual-shot">
+              <figcaption><span>화면 13-8</span> 과수원 도움말</figcaption>
+              <a href="screens/15-help.webp" aria-label="화면 13-8 과수원 도움말 크게 보기"><img src="screens/15-help.webp" width="1440" height="960" alt="과수원 도움말" loading="lazy" decoding="async"></a>
+            </figure></div>
+</section>
+</section>
+<section id="playhouse"><h2><span>14.</span> 소꿉집과 지도</h2>
+<section class="manual-item"><h3><span>가.</span> 방 이름과 방 꾸미기</h3>
+<ol><li>별빛 과수원에서 선택한 어시스턴트의 방이 열립니다. 처음 입장할 때 이름을 정합니다.</li><li>이름 변경에는 달빛 상자에서 나오는 이름 변경권이 필요합니다.</li><li>② <strong>방 꾸미기</strong>를 눌러 벽지와 조명을 고르고 가구 위치를 조정합니다. 완료 버튼으로 꾸미기 모드를 닫습니다.</li></ol>
+<div class="manual-shots"><figure class="manual-shot">
+              <figcaption><span>화면 14-1</span> 소꿉집 첫 이름 설정</figcaption>
+              <a href="screens/16-name.webp" aria-label="화면 14-1 소꿉집 첫 이름 설정 크게 보기"><img src="screens/16-name.webp" width="1440" height="960" alt="소꿉집 첫 이름 설정" loading="lazy" decoding="async"></a>
+            </figure>
+<figure class="manual-shot">
+              <figcaption><span>화면 14-2</span> 소꿉집의 지도와 꾸미기 번호</figcaption>
+              <a href="screens/16-room.webp" aria-label="화면 14-2 소꿉집의 지도와 꾸미기 번호 크게 보기"><img src="screens/16-room.webp" width="1440" height="960" alt="소꿉집의 지도와 꾸미기 번호" loading="lazy" decoding="async"></a>
+            </figure>
+<figure class="manual-shot">
+              <figcaption><span>화면 14-3</span> 방 꾸미기와 조명</figcaption>
+              <a href="screens/16-decorate.webp" aria-label="화면 14-3 방 꾸미기와 조명 크게 보기"><img src="screens/16-decorate.webp" width="1440" height="960" alt="방 꾸미기와 조명" loading="lazy" decoding="async"></a>
+            </figure></div>
+</section>
+<section class="manual-item"><h3><span>나.</span> 달빛 상자와 소꿉 도감</h3>
+<ol><li>누적 집중 30분마다 상자 하나를 받습니다. 한 개를 열거나 한 번에 여러 개를 엽니다.</li><li>소꿉 도감에서는 얻은 아이템을 분류와 등급으로 찾을 수 있습니다. 아이템을 선택해 미리 보고 배치합니다.</li><li>방에 가구를 배치하면 돌봄에 성장 보너스가 적용됩니다. 무기와 장신구는 펫에 장착합니다.</li></ol>
+<div class="manual-shots"><figure class="manual-shot">
+              <figcaption><span>화면 14-4</span> 달빛 상자 열기</figcaption>
+              <a href="screens/16-chests.webp" aria-label="화면 14-4 달빛 상자 열기 크게 보기"><img src="screens/16-chests.webp" width="1440" height="960" alt="달빛 상자 열기" loading="lazy" decoding="async"></a>
+            </figure>
+<figure class="manual-shot">
+              <figcaption><span>화면 14-5</span> 소꿉 도감과 아이템 필터</figcaption>
+              <a href="screens/16-book.webp" aria-label="화면 14-5 소꿉 도감과 아이템 필터 크게 보기"><img src="screens/16-book.webp" width="1440" height="960" alt="소꿉 도감과 아이템 필터" loading="lazy" decoding="async"></a>
+            </figure></div>
+</section>
+<section class="manual-item"><h3><span>다.</span> 과수원 지도와 별의 항로</h3>
+<ol><li>① <strong>지도</strong>에서 발견한 지역을 누르면 배경과 지역 수집품을 볼 수 있습니다.</li><li><strong>이곳으로 이사</strong>로 거주지를 정합니다. 별의 항로에서 해금한 지역도 배경으로 사용할 수 있습니다.</li><li>첫 출항이 가능한 경우 전용 창에서 출항을 감상합니다. 이후 지도에서 다시 볼 수 있습니다.</li></ol>
+<div class="manual-shots"><figure class="manual-shot">
+              <figcaption><span>화면 14-6</span> 과수원 지도</figcaption>
+              <a href="screens/16-map.webp" aria-label="화면 14-6 과수원 지도 크게 보기"><img src="screens/16-map.webp" width="1440" height="960" alt="과수원 지도" loading="lazy" decoding="async"></a>
+            </figure>
+<figure class="manual-shot">
+              <figcaption><span>화면 14-7</span> 별의 항로 지도와 지역 상세</figcaption>
+              <a href="screens/16-route.webp" aria-label="화면 14-7 별의 항로 지도와 지역 상세 크게 보기"><img src="screens/16-route.webp" width="1440" height="960" alt="별의 항로 지도와 지역 상세" loading="lazy" decoding="async"></a>
+            </figure></div>
+</section>
+</section>
+<section id="aurora-themes"><h2><span>15.</span> 화면과 언어</h2>
+<section class="manual-item"><h3><span>가.</span> 테마와 움직임</h3>
+<ol><li><strong>설정 → 화면</strong>에서 테마, 글래스 효과, 글꼴을 고릅니다.</li><li><strong>모션 줄이기</strong>로 화면 전환과 연출의 움직임을 줄입니다.</li></ol>
+<div class="manual-shots"><figure class="manual-shot">
+              <figcaption><span>화면 15-1</span> 화면 설정</figcaption>
+              <a href="screens/settings-appearance.webp" aria-label="화면 15-1 화면 설정 크게 보기"><img src="screens/settings-appearance.webp" width="1440" height="960" alt="화면 설정" loading="lazy" decoding="async"></a>
+            </figure></div>
+</section>
+<section class="manual-item"><h3><span>나.</span> 언어와 날짜 표시</h3>
+<ol><li><strong>설정 → 일반</strong>의 언어 메뉴를 선택합니다. 한국어, 영어, 일본어, 중국어 간체와 번체를 지원합니다.</li><li>날짜 표기를 바꾸려면 같은 화면의 날짜 표기 항목을 사용합니다.</li></ol>
+<div class="manual-shots"><figure class="manual-shot">
+              <figcaption><span>화면 15-2</span> 언어와 날짜 표기</figcaption>
+              <a href="screens/settings-general.webp" aria-label="화면 15-2 언어와 날짜 표기 크게 보기"><img src="screens/settings-general.webp" width="1440" height="960" alt="언어와 날짜 표기" loading="lazy" decoding="async"></a>
+            </figure></div>
+</section>
+<section class="manual-item"><h3><span>다.</span> 메뉴와 달력 표시</h3>
+<ol><li><strong>설정 → 메뉴 활성화</strong>에서 출결 등 지원 메뉴의 표시를 바꿉니다.</li><li><strong>설정 → 일정</strong>의 <strong>내 일정 카테고리</strong>에서 이름과 색상을 선택해 새 유형을 추가합니다.</li><li><strong>공휴일 등록</strong>이나 <strong>특수 일정 등록</strong>에서 날짜를 지정합니다.</li></ol>
+<div class="manual-shots"><figure class="manual-shot">
+              <figcaption><span>화면 15-3</span> 메뉴 표시 설정</figcaption>
+              <a href="screens/settings-menus.webp" aria-label="화면 15-3 메뉴 표시 설정 크게 보기"><img src="screens/settings-menus.webp" width="1440" height="960" alt="메뉴 표시 설정" loading="lazy" decoding="async"></a>
+            </figure>
+<figure class="manual-shot">
+              <figcaption><span>화면 15-4</span> 일정 설정</figcaption>
+              <a href="screens/settings-calendar.webp" aria-label="화면 15-4 일정 설정 크게 보기"><img src="screens/settings-calendar.webp" width="1440" height="960" alt="일정 설정" loading="lazy" decoding="async"></a>
+            </figure>
+<figure class="manual-shot">
+              <figcaption><span>화면 15-5</span> 일정 카테고리 이름과 색상</figcaption>
+              <a href="screens/settings-event-types.webp" aria-label="화면 15-5 일정 카테고리 이름과 색상 크게 보기"><img src="screens/settings-event-types.webp" width="1440" height="960" alt="일정 카테고리 이름과 색상" loading="lazy" decoding="async"></a>
+            </figure>
+<figure class="manual-shot">
+              <figcaption><span>화면 15-6</span> 공휴일 등록</figcaption>
+              <a href="screens/settings-holiday.webp" aria-label="화면 15-6 공휴일 등록 크게 보기"><img src="screens/settings-holiday.webp" width="1440" height="960" alt="공휴일 등록" loading="lazy" decoding="async"></a>
+            </figure>
+<figure class="manual-shot">
+              <figcaption><span>화면 15-7</span> 특수 일정 등록</figcaption>
+              <a href="screens/settings-special.webp" aria-label="화면 15-7 특수 일정 등록 크게 보기"><img src="screens/settings-special.webp" width="1440" height="960" alt="특수 일정 등록" loading="lazy" decoding="async"></a>
+            </figure></div>
+</section>
+</section>
+<section id="reminders"><h2><span>16.</span> 알림과 소리</h2>
+<section class="manual-item"><h3><span>가.</span> 마감 알림</h3>
+<ol><li><strong>설정 → 알림과 소리</strong>에서 일반 마감과 긴급 마감 알림을 선택합니다.</li><li>팝업의 <strong>오늘 알림 보지 않기</strong>를 선택하면 해당 유형의 당일 팝업을 숨깁니다.</li></ol>
+<div class="manual-shots"><figure class="manual-shot">
+              <figcaption><span>화면 16-1</span> 알림 설정</figcaption>
+              <a href="screens/settings-alarms.webp" aria-label="화면 16-1 알림 설정 크게 보기"><img src="screens/settings-alarms.webp" width="1440" height="960" alt="알림 설정" loading="lazy" decoding="async"></a>
+            </figure>
+<figure class="manual-shot">
+              <figcaption><span>화면 16-2</span> 긴급 마감 팝업</figcaption>
+              <a href="screens/deadline-popup.webp" aria-label="화면 16-2 긴급 마감 팝업 크게 보기"><img src="screens/deadline-popup.webp" width="440" height="580" alt="긴급 마감 팝업" loading="lazy" decoding="async"></a>
+            </figure></div>
+</section>
+<section class="manual-item"><h3><span>나.</span> 알림음과 집중 종료</h3>
+<ol><li>알림음은 알림 설정에서 변경합니다. 집중 종료 전 알림과 쉬는 시간 경과 알림은 학습의 집중 설정에서 정합니다.</li></ol>
+<div class="manual-shots"><figure class="manual-shot">
+              <figcaption><span>화면 16-3</span> 알림음 선택 화면</figcaption>
+              <a href="screens/alarm-sounds.webp" aria-label="화면 16-3 알림음 선택 화면 크게 보기"><img src="screens/alarm-sounds.webp" width="1440" height="960" alt="알림음 선택 화면" loading="lazy" decoding="async"></a>
+            </figure></div>
+</section>
+</section>
+<section id="privacy"><h2><span>17.</span> 비밀번호와 잠금</h2>
+<section class="manual-item"><h3><span>가.</span> 잠금 설정</h3>
+<ol><li><strong>설정 → 비밀번호와 잠금</strong>에서 앱 비밀번호와 복구 질문을 설정합니다. 필요하면 학점과 시간표에 잠금을 적용합니다.</li><li>왼쪽 아래의 자물쇠 또는 <kbd>Alt</kbd> + <kbd>L</kbd>로 앱을 잠급니다.</li></ol>
+<div class="manual-shots"><figure class="manual-shot">
+              <figcaption><span>화면 17-1</span> 비밀번호와 잠금 설정</figcaption>
+              <a href="screens/settings-security.webp" aria-label="화면 17-1 비밀번호와 잠금 설정 크게 보기"><img src="screens/settings-security.webp" width="1440" height="960" alt="비밀번호와 잠금 설정" loading="lazy" decoding="async"></a>
+            </figure>
+<figure class="manual-shot">
+              <figcaption><span>화면 17-2</span> Calix 잠금 화면</figcaption>
+              <a href="screens/locked.webp" aria-label="화면 17-2 Calix 잠금 화면 크게 보기"><img src="screens/locked.webp" width="1440" height="960" alt="Calix 잠금 화면" loading="lazy" decoding="async"></a>
+            </figure></div>
+</section>
+<section class="manual-item"><h3><span>나.</span> 비밀번호 복구</h3>
+<ol><li>잠금 화면에서 비밀번호 찾기를 선택하고 저장해 둔 복구 질문에 답합니다.</li><li>복구 답변은 학번이나 로그인 비밀번호와 별도로 관리합니다.</li></ol>
+<div class="manual-shots"><figure class="manual-shot">
+              <figcaption><span>화면 17-3</span> 복구 질문을 포함한 보안 설정</figcaption>
+              <a href="screens/security-recovery.webp" aria-label="화면 17-3 복구 질문을 포함한 보안 설정 크게 보기"><img src="screens/security-recovery.webp" width="1440" height="960" alt="복구 질문을 포함한 보안 설정" loading="lazy" decoding="async"></a>
+            </figure></div>
+</section>
+</section>
+<section id="vesper-pairing"><h2><span>18.</span> Aurora와 Vesper 기기 연동</h2>
+<section class="manual-item"><h3><span>가.</span> QR로 연결</h3>
+<ol><li>두 기기를 같은 Wi-Fi에 연결합니다.</li><li>Aurora의 <strong>설정 → 기기 연동 → QR 생성</strong>을 누릅니다. Vesper에서 <strong>더 보기 → Aurora 연동</strong>을 열고 스캔합니다.</li><li>두 화면에 나온 확인 코드가 같으면 Aurora에서 승인합니다.</li></ol>
+<div class="manual-shots"><figure class="manual-shot">
+              <figcaption><span>화면 18-1</span> Aurora의 기기 연동</figcaption>
+              <a href="screens/settings-devices.webp" aria-label="화면 18-1 Aurora의 기기 연동 크게 보기"><img src="screens/settings-devices.webp" width="1440" height="960" alt="Aurora의 기기 연동" loading="lazy" decoding="async"></a>
+            </figure>
+<figure class="manual-shot manual-shot--narrow">
+              <figcaption><span>화면 18-2</span> iPhone의 Aurora 연동</figcaption>
+              <a href="screens/ios-aurora.webp" aria-label="화면 18-2 iPhone의 Aurora 연동 크게 보기"><img src="screens/ios-aurora.webp" width="555" height="1200" alt="iPhone의 Aurora 연동" loading="lazy" decoding="async"></a>
+            </figure></div>
+</section>
+<section class="manual-item"><h3><span>나.</span> 동기화 범위와 연결 해제</h3>
+<ol><li>연동한 기기에서 닉네임, 프로필 사진, 시간표, 개인 일정, 체크리스트, 학습 기록 등을 동기화합니다.</li><li>학교 로그인 정보, 앱 비밀번호, 비밀 일기는 기기별로 관리합니다.</li><li>연결된 기기는 기기 연동 화면에서 확인하고 해제합니다.</li></ol>
+<div class="manual-shots"><figure class="manual-shot">
+              <figcaption><span>화면 18-3</span> 기기 목록과 QR 생성 메뉴</figcaption>
+              <a href="screens/device-dialog.webp" aria-label="화면 18-3 기기 목록과 QR 생성 메뉴 크게 보기"><img src="screens/device-dialog.webp" width="1218" height="475" alt="기기 목록과 QR 생성 메뉴" loading="lazy" decoding="async"></a>
+            </figure></div>
+</section>
+</section>
+<section id="management"><h2><span>19.</span> 앱 관리와 백업</h2>
+<section class="manual-item"><h3><span>가.</span> 자동 저장과 백업</h3>
+<ol><li><strong>설정 → 앱 관리 → 자동 저장 주기</strong>에서 간격을 선택합니다.</li><li>백업을 만든 뒤 파일 위치를 확인합니다. 복원은 백업 파일을 선택하여 실행합니다.</li></ol>
+<div class="manual-shots"><figure class="manual-shot">
+              <figcaption><span>화면 19-1</span> 앱 관리와 자동 저장 주기</figcaption>
+              <a href="screens/settings-app.webp" aria-label="화면 19-1 앱 관리와 자동 저장 주기 크게 보기"><img src="screens/settings-app.webp" width="1440" height="960" alt="앱 관리와 자동 저장 주기" loading="lazy" decoding="async"></a>
+            </figure>
+<figure class="manual-shot">
+              <figcaption><span>화면 19-2</span> 백업과 복원</figcaption>
+              <a href="screens/settings-app-backup.webp" aria-label="화면 19-2 백업과 복원 크게 보기"><img src="screens/settings-app-backup.webp" width="1440" height="960" alt="백업과 복원" loading="lazy" decoding="async"></a>
+            </figure></div>
+</section>
+<section class="manual-item"><h3><span>나.</span> 학습 및 육성 기록</h3>
+<ol><li><strong>설정 → 앱 관리</strong>에서 학습 기록과 육성 기록을 각각 엽니다. 페이지 화살표로 이전 기록을 봅니다.</li><li>기록을 보관하려면 각 창의 <strong>개인 자료 백업</strong>을 사용합니다.</li></ol>
+<div class="manual-shots"><figure class="manual-shot">
+              <figcaption><span>화면 19-3</span> 앱 관리의 학습 기록</figcaption>
+              <a href="screens/settings-study-records.webp" aria-label="화면 19-3 앱 관리의 학습 기록 크게 보기"><img src="screens/settings-study-records.webp" width="1440" height="960" alt="앱 관리의 학습 기록" loading="lazy" decoding="async"></a>
+            </figure>
+<figure class="manual-shot">
+              <figcaption><span>화면 19-4</span> 앱 관리의 육성 기록</figcaption>
+              <a href="screens/settings-growth-records.webp" aria-label="화면 19-4 앱 관리의 육성 기록 크게 보기"><img src="screens/settings-growth-records.webp" width="1440" height="960" alt="앱 관리의 육성 기록" loading="lazy" decoding="async"></a>
+            </figure></div>
+</section>
+<section class="manual-item"><h3><span>다.</span> 업데이트</h3>
+<ol><li>우측 상단의 업데이트 확인 버튼 또는 <strong>설정 → 앱 관리</strong>에서 버전을 확인합니다.</li><li>업데이트 다운로드가 진행되면 하단에서 진행률을 확인합니다. 설치가 준비되면 안내에 따라 적용합니다.</li></ol>
+<div class="manual-shots"><figure class="manual-shot">
+              <figcaption><span>화면 19-5</span> 업데이트 확인 창</figcaption>
+              <a href="screens/22-update.webp" aria-label="화면 19-5 업데이트 확인 창 크게 보기"><img src="screens/22-update.webp" width="1440" height="960" alt="업데이트 확인 창" loading="lazy" decoding="async"></a>
+            </figure></div>
+</section>
+<section class="manual-item" id="reset"><h3><span>라.</span> 과수원 콘텐츠와 초기화</h3>
+<ol><li>앱 관리에서 과수원 콘텐츠를 끄면 기록은 보관됩니다. 과수원 콘텐츠 제거를 실행하기 전에는 백업합니다.</li><li><strong>데이터 초기화</strong>를 완료하면 이 기기에 저장한 자료와 로그인 정보가 삭제됩니다.</li></ol>
+<div class="manual-shots"><figure class="manual-shot">
+              <figcaption><span>화면 19-6</span> 초기화 확인 화면</figcaption>
+              <a href="screens/reset.webp" aria-label="화면 19-6 초기화 확인 화면 크게 보기"><img src="screens/reset.webp" width="520" height="457" alt="초기화 확인 화면" loading="lazy" decoding="async"></a>
+            </figure></div>
+</section>
+<section class="manual-item"><h3><span>마.</span> 외부 연동과 개발자 모드</h3>
+<ol><li>Anki를 쓰는 경우 앱 관리에서 Anki 동기화를 켭니다. 학습 화면에서 카드와 복습 수를 확인합니다.</li><li>개발자 모드에서는 진단과 실험 기능을 사용할 수 있습니다. Dev Kit가 연결되면 우측 상단 Calix 로고의 통신 표식이 초록색으로 바뀝니다.</li><li>표식이 황색이면 커서를 올려 재확인 사유를 봅니다. 연결이 끝나면 개발자 설정에서 종료 사유를 확인합니다.</li><li>버전, 제작진, 라이선스는 <strong>앱 정보</strong>에서 확인합니다.</li></ol>
+<div class="manual-shots"><figure class="manual-shot">
+              <figcaption><span>화면 19-7</span> 개발자 설정</figcaption>
+              <a href="screens/settings-dev.webp" aria-label="화면 19-7 개발자 설정 크게 보기"><img src="screens/settings-dev.webp" width="1440" height="960" alt="개발자 설정" loading="lazy" decoding="async"></a>
+            </figure>
+<figure class="manual-shot manual-shot--narrow">
+              <figcaption><span>화면 19-8</span> Dev Kit 연결 아이콘</figcaption>
+              <a href="screens/kit-indicator.webp" aria-label="화면 19-8 Dev Kit 연결 아이콘 크게 보기"><img src="screens/kit-indicator.webp" width="33" height="33" alt="Dev Kit 연결 아이콘" loading="lazy" decoding="async"></a>
+            </figure>
+<figure class="manual-shot">
+              <figcaption><span>화면 19-9</span> 앱 정보와 제작진</figcaption>
+              <a href="screens/settings-credits.webp" aria-label="화면 19-9 앱 정보와 제작진 크게 보기"><img src="screens/settings-credits.webp" width="1440" height="960" alt="앱 정보와 제작진" loading="lazy" decoding="async"></a>
+            </figure></div>
+</section>
+<section class="manual-item" id="shortcuts"><h3><span>바.</span> 단축키</h3>
+<ol><li><kbd>Ctrl</kbd> + <kbd>K</kbd>는 일정 검색, <kbd>Alt</kbd> + <kbd>N</kbd>은 일정 추가, <kbd>Alt</kbd> + <kbd>R</kbd>은 학교 동기화입니다.</li><li><kbd>Alt</kbd> + <kbd>L</kbd>은 앱 잠금입니다. <kbd>?</kbd>를 눌러 전체 단축키를 볼 수 있습니다.</li></ol>
+<div class="manual-shots"><figure class="manual-shot">
+              <figcaption><span>화면 19-10</span> Calix 작업 영역과 상단 일정 버튼</figcaption>
+              <a href="screens/shortcuts.webp" aria-label="화면 19-10 Calix 작업 영역과 상단 일정 버튼 크게 보기"><img src="screens/shortcuts.webp" width="1440" height="960" alt="Calix 작업 영역과 상단 일정 버튼" loading="lazy" decoding="async"></a>
+            </figure></div>
+</section>
+</section>
+<section id="vesper-home"><h2><span>20.</span> Vesper 홈과 학교 동기화</h2>
+<section class="manual-item"><h3><span>가.</span> 처음 시작과 홈</h3>
+<ol><li>Vesper 베타에서는 학과와 학번을 입력하고 홈으로 이동합니다. 프로필 편집에서 닉네임과 사진을 바꿉니다.</li><li>홈에서 다가오는 일정과 최근 항목을 보고, 하단 탭으로 일정, 달력, 과목을 엽니다.</li></ol>
+<div class="manual-shots"><figure class="manual-shot manual-shot--narrow">
+              <figcaption><span>화면 20-1</span> iPhone 13의 Vesper 홈</figcaption>
+              <a href="screens/ios-home.webp" aria-label="화면 20-1 iPhone 13의 Vesper 홈 크게 보기"><img src="screens/ios-home.webp" width="555" height="1200" alt="iPhone 13의 Vesper 홈" loading="lazy" decoding="async"></a>
+            </figure>
+<figure class="manual-shot manual-shot--narrow">
+              <figcaption><span>화면 20-2</span> Vesper 더 보기 메뉴</figcaption>
+              <a href="screens/ios-more.webp" aria-label="화면 20-2 Vesper 더 보기 메뉴 크게 보기"><img src="screens/ios-more.webp" width="555" height="1200" alt="Vesper 더 보기 메뉴" loading="lazy" decoding="async"></a>
+            </figure></div>
+</section>
+<section class="manual-item"><h3><span>나.</span> Canvas 로그인과 동기화</h3>
+<ol><li><strong>더 보기 → 설정 → 학교 계정</strong>에서 로그인합니다.</li><li>학교 동기화 중에는 진행 상태와 남은 시간 안내를 확인합니다. 완료되면 마감 보드나 과목 탭에서 자료를 엽니다.</li></ol>
+<div class="manual-shots"><figure class="manual-shot manual-shot--narrow">
+              <figcaption><span>화면 20-3</span> Vesper 학교 데이터 동기화</figcaption>
+              <a href="screens/ios-sync.webp" aria-label="화면 20-3 Vesper 학교 데이터 동기화 크게 보기"><img src="screens/ios-sync.webp" width="555" height="1200" alt="Vesper 학교 데이터 동기화" loading="lazy" decoding="async"></a>
+            </figure>
+<figure class="manual-shot manual-shot--narrow">
+              <figcaption><span>화면 20-4</span> Vesper 설정과 학교 계정 메뉴</figcaption>
+              <a href="screens/ios-settings.webp" aria-label="화면 20-4 Vesper 설정과 학교 계정 메뉴 크게 보기"><img src="screens/ios-settings.webp" width="555" height="1200" alt="Vesper 설정과 학교 계정 메뉴" loading="lazy" decoding="async"></a>
+            </figure></div>
+</section>
+</section>
+<section id="vesper-classes"><h2><span>21.</span> Vesper 일정, 달력과 과목</h2>
+<section class="manual-item"><h3><span>가.</span> 마감 보드와 과목 현황</h3>
+<ol><li>하단 일정 탭에서 과제와 영상의 마감 시각과 남은 시간을 확인합니다. 검색 또는 필터를 사용해 목록을 좁힙니다.</li><li>과목 탭에서는 강의별 완료 건수와 항목을 확인합니다.</li></ol>
+<div class="manual-shots"><figure class="manual-shot manual-shot--narrow">
+              <figcaption><span>화면 21-1</span> Vesper 마감 보드</figcaption>
+              <a href="screens/ios-deadlines.webp" aria-label="화면 21-1 Vesper 마감 보드 크게 보기"><img src="screens/ios-deadlines.webp" width="555" height="1200" alt="Vesper 마감 보드" loading="lazy" decoding="async"></a>
+            </figure>
+<figure class="manual-shot manual-shot--narrow">
+              <figcaption><span>화면 21-2</span> Vesper 과목별 현황</figcaption>
+              <a href="screens/ios-courses.webp" aria-label="화면 21-2 Vesper 과목별 현황 크게 보기"><img src="screens/ios-courses.webp" width="555" height="1200" alt="Vesper 과목별 현황" loading="lazy" decoding="async"></a>
+            </figure></div>
+</section>
+<section class="manual-item"><h3><span>나.</span> 달력과 시간표</h3>
+<ol><li>달력에서 오늘 날짜에는 동그라미가, 일정이 있는 날짜 아래에는 점이 표시됩니다. 날짜를 눌러 세부 일정을 확인합니다.</li><li>시간표는 더 보기에서 엽니다. 상단에서 학기를 선택하고 팔레트로 시간표 테마를 바꿉니다.</li></ol>
+<div class="manual-shots"><figure class="manual-shot manual-shot--narrow">
+              <figcaption><span>화면 21-3</span> Vesper 달력과 날짜 표시</figcaption>
+              <a href="screens/ios-calendar.webp" aria-label="화면 21-3 Vesper 달력과 날짜 표시 크게 보기"><img src="screens/ios-calendar.webp" width="555" height="1200" alt="Vesper 달력과 날짜 표시" loading="lazy" decoding="async"></a>
+            </figure>
+<figure class="manual-shot manual-shot--narrow">
+              <figcaption><span>화면 21-4</span> Vesper 시간표</figcaption>
+              <a href="screens/ios-timetable.webp" aria-label="화면 21-4 Vesper 시간표 크게 보기"><img src="screens/ios-timetable.webp" width="555" height="1200" alt="Vesper 시간표" loading="lazy" decoding="async"></a>
+            </figure></div>
+</section>
+</section>
+<section id="vesper-records"><h2><span>22.</span> Vesper 학습과 기록</h2>
+<section class="manual-item"><h3><span>가.</span> 체크리스트와 학습</h3>
+<ol><li>더 보기에서 체크리스트를 열고 할 일을 추가하거나 완료합니다. Aurora와 연동한 체크리스트도 확인할 수 있습니다.</li><li>학습 화면에서 집중 타이머를 시작하고 기록을 확인합니다.</li></ol>
+<div class="manual-shots"><figure class="manual-shot manual-shot--narrow">
+              <figcaption><span>화면 22-1</span> Vesper 체크리스트</figcaption>
+              <a href="screens/ios-checklist.webp" aria-label="화면 22-1 Vesper 체크리스트 크게 보기"><img src="screens/ios-checklist.webp" width="555" height="1200" alt="Vesper 체크리스트" loading="lazy" decoding="async"></a>
+            </figure>
+<figure class="manual-shot manual-shot--narrow">
+              <figcaption><span>화면 22-2</span> Vesper 학습</figcaption>
+              <a href="screens/ios-study.webp" aria-label="화면 22-2 Vesper 학습 크게 보기"><img src="screens/ios-study.webp" width="555" height="1200" alt="Vesper 학습" loading="lazy" decoding="async"></a>
+            </figure></div>
+</section>
+<section class="manual-item"><h3><span>나.</span> 학점, 출결과 일기</h3>
+<ol><li>학점은 과목을 추가하고 학점과 성적을 입력해 계산합니다.</li><li>출결에서는 학교 자료를 확인합니다. 일기장에서는 날짜별 기록을 작성합니다.</li><li>앱과 시간표 잠금, 마감 알림은 Vesper의 설정에서 선택합니다.</li></ol>
+<div class="manual-shots"><figure class="manual-shot manual-shot--narrow">
+              <figcaption><span>화면 22-3</span> Vesper 학점 계산</figcaption>
+              <a href="screens/ios-grades.webp" aria-label="화면 22-3 Vesper 학점 계산 크게 보기"><img src="screens/ios-grades.webp" width="555" height="1200" alt="Vesper 학점 계산" loading="lazy" decoding="async"></a>
+            </figure>
+<figure class="manual-shot manual-shot--narrow">
+              <figcaption><span>화면 22-4</span> Vesper 출결</figcaption>
+              <a href="screens/ios-attendance.webp" aria-label="화면 22-4 Vesper 출결 크게 보기"><img src="screens/ios-attendance.webp" width="555" height="1200" alt="Vesper 출결" loading="lazy" decoding="async"></a>
+            </figure>
+<figure class="manual-shot manual-shot--narrow">
+              <figcaption><span>화면 22-5</span> Vesper 일반 일기장</figcaption>
+              <a href="screens/ios-diary.webp" aria-label="화면 22-5 Vesper 일반 일기장 크게 보기"><img src="screens/ios-diary.webp" width="555" height="1200" alt="Vesper 일반 일기장" loading="lazy" decoding="async"></a>
+            </figure></div>
+</section>
+</section>
       </div>
     </div>
   </main>
