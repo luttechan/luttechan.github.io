@@ -31,8 +31,9 @@
 }
 .orchard-photo-card > img { inline-size: 100%; block-size: auto; border-radius: .58rem; }
 .orchard-photo-card figcaption { display: flex; justify-content: flex-end; align-items: center; gap: .42rem; margin: .4rem .2rem 0; color: #2d362a; font-weight: 750; }
-.orchard-path { max-inline-size: none; padding-inline: 2.55rem; margin: 0 auto 2rem; border-color: #c1e3c136; background: radial-gradient(ellipse at 50% 100%, #315849, #182f2a); }
-.orchard-path .orchard-parade-stage::before { background: #192d23; border-color: #b9d9912b; }
+.orchard-path { max-inline-size: none; margin: 0 auto 2rem; border-color: #c1e3c136; background: radial-gradient(ellipse at 50% 100%, #315849, #182f2a); }
+.orchard-path .orchard-parade-stage { --floor: #192d23; }
+.orchard-path .orchard-parade-stage::before { border-color: #b9d99160; }
 .orchard-path .orchard-parade-pause + label { color: #d1dfcb; }
 .orchard-features { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .8rem; }
 .orchard-features section { padding: clamp(.9rem, 2.6vw, 1.4rem); background: #203d33; border: 1px solid var(--line); border-radius: .85rem; }

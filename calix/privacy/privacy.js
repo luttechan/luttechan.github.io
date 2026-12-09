@@ -32,7 +32,11 @@ if (links.length && typeof HTMLDialogElement !== "undefined" && typeof HTMLDialo
           return copy;
         });
         const copy = await policy;
-        content.replaceChildren(...Array.from(copy.childNodes, node => document.importNode(node, true)));
+        const body = document.importNode(copy, true);
+        for (const anchor of body.querySelectorAll("a[href]")) {
+          anchor.href = new URL(anchor.getAttribute("href"), link.href).href;
+        }
+        content.replaceChildren(...body.childNodes);
       } catch {
         policy = undefined;
         if (modal.open) window.location.assign(link.href);

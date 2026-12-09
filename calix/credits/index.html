@@ -7,11 +7,11 @@
   <link rel="canonical" href="https://luttechan.github.io/calix/credits/">
   <link rel="icon" href="../assets/calix.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../editions.css?v=196a">
-  <link rel="stylesheet" href="credits.css">
-  <link rel="stylesheet" href="../privacy/privacy.css?v=2">
+  <link rel="stylesheet" href="../orchard-parade.css?v=20">
+  <link rel="stylesheet" href="credits.css?v=20">
+  <link rel="stylesheet" href="../privacy/privacy.css?v=20">
   <title>크레딧 | Calix</title>
-  <script src="../privacy/privacy.js" defer></script>
-  <script src="credits.js" defer></script>
+  <script src="../privacy/privacy.js?v=20" defer></script>
 </head>
 <body class="credits-night">
   <a class="skip" href="#main">본문으로</a>
@@ -25,11 +25,15 @@
     <div class="credits-heading">
       <h1 id="credits-title" lang="en">CREDITS</h1>
     </div>
-    <div class="credits-stage">
-      <div class="credits-perch">
-        <canvas width="80" height="100" role="img" aria-label="픽셀 아트 클로네" data-atlas="clone-credits.webp"></canvas>
+    <div class="credits-stage" role="region" aria-label="클로네와 과일 친구들">
+      <input class="orchard-parade-pause" id="credits-pause" type="checkbox" aria-label="클로네와 과일 행진 일시 정지">
+      <label for="credits-pause" aria-hidden="true" title="행진 일시 정지 또는 재생"></label>
+      <div class="orchard-parade-stage" aria-hidden="true">
+        <div class="orchard-parade-line">
+          <span class="orchard-step"></span><span class="orchard-step"></span><span class="orchard-step"></span>
+          <span class="orchard-step orchard-step--clone"></span>
+        </div>
       </div>
-      <button class="credits-pause" type="button" aria-pressed="false" hidden>동작 멈추기</button>
     </div>
     <section class="credits-roll" aria-labelledby="special-thanks">
       <h2 id="special-thanks" lang="en">Special Thanks</h2>

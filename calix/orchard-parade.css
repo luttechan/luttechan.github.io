@@ -37,37 +37,57 @@
   rotate: 45deg;
 }
 .orchard-parade-stage {
-  --sprite: clamp(35px, 10vw, 64px);
+  --fruit: clamp(25px, 7vw, 54px);
+  --clone: clamp(56px, 13vw, 88px);
+  --floor: #14243a;
   position: relative;
+  isolation: isolate;
+  container-type: inline-size;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   justify-items: center;
   align-items: end;
-  min-block-size: calc(var(--sprite) + 16px);
-  padding-block: .2rem .35rem;
+  min-block-size: calc(var(--clone) * 58 / 52 + 1rem);
+  padding-block-end: .56rem;
+  overflow: hidden;
+}
+.orchard-parade-stage::after {
+  content: "";
+  position: absolute;
+  z-index: -2;
+  inset: .3rem 0 16px;
+  opacity: .7;
+  background: radial-gradient(circle, #e7e4ff 0 1px, transparent 1.4px) 3px 1px / 59px 31px,
+              radial-gradient(circle, #c0e5de 0 1px, transparent 1.3px) 17px 11px / 83px 45px;
+  mask-image: linear-gradient(#000b, transparent 83%);
 }
 .orchard-parade-stage::before {
   content: "";
   position: absolute;
+  z-index: -1;
   inset: auto 0 0;
   block-size: 16px;
-  border-block-start: 1px solid #b5d3ff30;
-  background: repeating-linear-gradient(90deg, transparent 0 15px, #a7c9fa16 15px 17px, transparent 17px 37px) top / auto 3px repeat-x, #121f35;
+  border-block-start: 2px solid #afc7ec55;
+  background: repeating-linear-gradient(90deg, transparent 0 15px, #a7c9fa24 15px 17px, transparent 17px 37px) top / auto 4px repeat-x, var(--floor);
 }
 .orchard-parade-line {
+  position: relative;
   display: flex;
-  gap: clamp(2px, 1vw, 10px);
-  justify-content: center;
-  animation: orchard-line 4.8s ease-in-out infinite alternate;
+  align-items: flex-end;
+  inline-size: max-content;
+  gap: clamp(3px, 1vw, 9px);
+  animation: orchard-cross 15s -7.5s linear infinite;
 }
 .orchard-step {
   --row: 0%;
   --delay: 0ms;
-  inline-size: var(--sprite);
+  inline-size: var(--fruit);
   aspect-ratio: 40 / 36;
   flex: none;
   background: url("assets/orchard-parade.png") 0 var(--row) / 400% 600% no-repeat;
   image-rendering: pixelated;
-  animation: orchard-steps .64s steps(4, jump-none) infinite;
+  filter: drop-shadow(1px 2px 0 #090a17a0);
+  animation: orchard-steps .72s steps(4, jump-none) infinite;
   animation-delay: var(--delay);
 }
 .orchard-step:nth-child(2) { --row: 20%; --delay: -160ms; }
@@ -75,10 +95,18 @@
 .orchard-step:nth-child(4) { --row: 60%; --delay: -480ms; }
 .orchard-step:nth-child(5) { --row: 80%; --delay: -240ms; }
 .orchard-step:nth-child(6) { --row: 100%; --delay: -400ms; }
+.orchard-step--clone {
+  inline-size: var(--clone);
+  aspect-ratio: 52 / 58;
+  background-image: url("assets/clone-walk.webp");
+  background-size: 800% 100%;
+  background-position: 0 0;
+  animation: orchard-steps .88s steps(8, jump-none) infinite;
+}
 
-@keyframes orchard-line {
-  from { transform: translateX(clamp(-24px, -3vw, -6px)); }
-  to { transform: translateX(clamp(6px, 3vw, 24px)); }
+@keyframes orchard-cross {
+  from { transform: translateX(calc(-50cqw - 50% - 8px)); }
+  to { transform: translateX(calc(50cqw + 50% + 8px)); }
 }
 @keyframes orchard-steps { to { background-position-x: 100%; } }
 
@@ -94,8 +122,8 @@
   inset: .6rem .6rem auto auto;
   display: grid;
   place-items: center;
-  inline-size: 1.85rem;
-  block-size: 1.85rem;
+  inline-size: 2.25rem;
+  block-size: 2.25rem;
   border-radius: .45rem;
   color: #bfcee2;
   cursor: pointer;
@@ -120,6 +148,6 @@
   animation-play-state: paused;
 }
 @media (prefers-reduced-motion: reduce) {
-  .orchard-parade :is(.orchard-parade-line, .orchard-step) { animation: none; }
+  :is(.orchard-parade-line, .orchard-step) { animation: none; }
   .orchard-parade-pause, .orchard-parade-pause + label { display: none; }
 }
