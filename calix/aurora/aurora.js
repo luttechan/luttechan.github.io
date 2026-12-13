@@ -6,7 +6,7 @@ for (const swatch of swatches) {
   swatch.addEventListener("click", async () => {
     const request = ++selection;
     const image = new Image();
-    image.src = `../assets/previews/${swatch.dataset.theme}.webp`;
+    image.src = `../assets/aurora-198/themes/${swatch.dataset.theme}.webp`;
     try {
       await image.decode();
     } catch {
