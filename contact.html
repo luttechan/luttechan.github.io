@@ -3,20 +3,19 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="color-scheme" content="light dark">
+    <meta name="color-scheme" content="dark">
     <meta name="description" content="Lutté에게 연락하기. 이메일, GitHub와 PayPal 후원 안내.">
     <title>Contact — Lutté</title>
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="site-ui.css?v=20261028">
     <script src="site-ui.js?v=20261028" defer></script>
-  </head>
-  <body id="top" class="contact-page">
+    <link rel="stylesheet" href="lutte.css">
+  <script defer src="lutte.js"></script>
+</head>
+  <body id="top" class="contact-page" data-site="contact">
+  <lutte-bar class="global-bar"><a href="index.html">Lutté ↗</a></lutte-bar>
     <a class="skip" href="#content">본문으로 이동</a>
-    <header class="site-header"><div class="header-inner">
-      <a class="logo" href="index.html" aria-label="Lutté 홈">lutté<span>.</span></a>
-      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="메뉴 열기">메뉴 <span aria-hidden="true">＋</span></button>
-      <nav id="site-nav" aria-label="주 메뉴"><a href="index.html#projects">Projects</a><a href="note.html">Note</a><a href="playlist.html">Playlist</a><a href="lutte_family/">Family</a><a href="clone.html">Cloné</a><a href="contact.html" aria-current="page">Contact</a><a class="nav-external" href="https://github.com/luttechan">GitHub ↗</a></nav>
-    </div></header>
+
     <main id="content" class="contact-main page-width">
       <section class="page-intro"><p class="eyebrow">GET IN TOUCH</p><h1>Contact<span>.</span></h1><p class="page-description">문의와 제안, 그리고 후원.</p></section>
       <section class="email-panel" aria-labelledby="email-heading">
@@ -32,6 +31,6 @@
       </div>
       <div class="contact-bottom"><span>프로그램 오류와 기능 제안은 프로젝트별로 남길 수 있습니다.</span><a href="https://github.com/luttechan/Lexift/issues">Lexift Issues ↗</a><a href="https://github.com/luttechan/Calix/issues">Calix Issues ↗</a></div>
     </main>
-    <footer class="site-footer page-width"><span>© <span id="year">2026</span> Lutté</span><div><a href="index.html">Projects</a><a href="note.html">Note</a><a href="playlist.html">Playlist</a><a href="#top">위로 ↑</a></div></footer>
+    <footer class="site-footer page-width"><span>© <span id="year">2026</span> Lutté</span><div><a href="index.html">Projects</a><a href="note.html">Note</a><a href="#top">위로 ↑</a></div></footer>
   </body>
 </html>

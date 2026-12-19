@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <meta name="color-scheme" content="light dark" />
+    <meta name="color-scheme" content="dark" />
     <meta name="description" content="Lutté — Note" />
     <title>Note — Lutté</title>
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
@@ -13,14 +13,13 @@
     <link rel="stylesheet" href="note.css?v=20261028" />
     <script src="note.js?v=20261028" defer></script>
     <script src="site-ui.js?v=20261028" defer></script>
-  </head>
-  <body id="top" class="note-page">
+    <link rel="stylesheet" href="lutte.css">
+  <script defer src="lutte.js"></script>
+</head>
+  <body id="top" class="note-page" data-site="note">
+  <lutte-bar class="global-bar"><a href="index.html">Lutté ↗</a></lutte-bar>
     <a class="skip" href="#content">본문으로</a>
-    <header class="site-header"><div class="header-inner">
-      <a class="logo" href="index.html" aria-label="Lutté 홈">lutté<span>.</span></a>
-      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="메뉴 열기">메뉴 <span aria-hidden="true">＋</span></button>
-      <nav id="site-nav" aria-label="주 메뉴"><a href="index.html#projects">Projects</a><a href="note.html" aria-current="page">Note</a><a href="playlist.html">Playlist</a><a href="lutte_family/">Family</a><a href="clone.html">Cloné</a><a href="contact.html">Contact</a><a class="nav-external" href="https://github.com/luttechan">GitHub ↗</a></nav>
-    </div></header>
+
     <main id="content" class="note-main page-width">
       <section id="note-list" aria-labelledby="note-heading">
         <div class="note-heading page-intro">

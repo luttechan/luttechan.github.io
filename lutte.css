@@ -1,0 +1,63 @@
+@font-face{font-family:LutteSans;src:url(assets/fonts/Manrope.ttf);font-weight:200 800;font-display:swap}
+@font-face{font-family:LutteKR;src:url(assets/fonts/PretendardVariable.woff2);font-weight:100 900;font-display:swap}
+
+@media screen {
+  :root:root,body[data-site] {
+    color-scheme:dark;
+    --bg:#080808;--paper:#080808;--page:#080808;--night:#080808;
+    --ink:#fafafa;--inverse:#fafafa;--muted:#b2b2b2;--sub:#b2b2b2;
+    --line:#333;--surface:#131313;--panel:#131313;--field:#191919;--soft:#191919;--glass:#080808f5;
+    --blue:#eee;--accent:#eee;--pink:#eee;--pink-ink:#080808;--link:#eee;
+    --manual-accent:#eee;--manual-glow:transparent;
+    --docs-bg:#080808;--docs-surface:#151515;--docs-text:#fafafa;--docs-muted:#bbb;
+    --docs-line:#333;--docs-blue:#eee;--docs-glass:#080808fa;
+    --type:LutteSans,LutteKR,system-ui,sans-serif;
+    --bar-height:80px;
+    background:#080808;color:#fafafa;font-family:var(--type);
+  }
+  @media(max-width:760px){body[data-site]{--bar-height:64px}}
+  lutte-bar.global-bar{display:block;min-height:var(--bar-height);position:relative;z-index:120;flex:none}
+  body[data-site] :is(h1,h2,h3,button,input,select,textarea){font-family:var(--type)}
+  body[data-site] :focus-visible{outline:2px solid #eee;outline-offset:4px}
+  body[data-site] ::selection{background:#eee;color:#111}
+  body[data-site] :is(.primary,.nav-cta,.pill,.download,.orchard-visit,.copy-button){
+    background:#f5f5f5;color:#090909;border:1px solid #eee;border-radius:6px;box-shadow:none;
+    font-family:var(--type);transition:background .2s,color .2s
+  }
+  body[data-site] :is(.primary,.nav-cta,.pill,.download,.orchard-visit,.copy-button):hover{background:#ccc;color:#080808}
+  .project-links{display:flex;flex-wrap:wrap;gap:12px 24px;border-top:1px solid #333;padding-top:24px;font-size:14px}
+  body[data-site=index] .repos{margin-left:0}
+  body[data-site=index] .row{grid-template-columns:8% 46% 1fr auto}
+  @media(max-width:699px){body[data-site=index] .row{grid-template-columns:10% 1fr auto}}
+
+  /* Personal pages */
+  body[data-site] .page-width{width:min(1240px,88%);max-width:none}
+  body[data-site] .page-intro h1{font-size:clamp(60px,9vw,134px);letter-spacing:-.075em;font-weight:650}
+  .page-intro :is(.eyebrow,h1 span),.contact-icon{display:none}
+  body[data-site] :is(.email-panel,.contact-card,.support-card,.note-tools,.search,.note-row){
+    color:#fafafa;background:transparent;border-radius:0;box-shadow:none;border-color:#333
+  }
+  body[data-site] :is(.email-panel,.contact-card){border-top:1px solid #333;padding:32px 0}
+  body[data-site] .contact-grid{gap:40px}
+  body[data-site] .email-panel .contact-email{padding:0;font-size:clamp(20px,5vw,72px)}
+  body[data-site] .search{border:1px solid #444;border-radius:6px;background:#121212}
+  body[data-site] :is(.contact-card,.email-panel,.note-tools,.site-footer) :is(p,.eyebrow,.note-count){color:#aaa}
+  body[data-site] .contact-card :is(a,h2),body[data-site] .note-back{color:white}
+  body[data-site] .copy-button{padding-inline:20px;background:#141414;color:white;border-color:#444}
+  body[data-site=note] .notes{display:block}
+  body[data-site=note] .notes li>a{display:grid;grid-template-columns:120px 1fr auto;align-items:center;gap:20px;padding:28px 0;border-top:1px solid #333;min-height:0;background:none;border-radius:0}
+  body[data-site=note] .notes li>a:hover{transform:none;box-shadow:none;background:#141414}
+  .note-page :is(.note-info,.note-arrow){margin:0}
+  .note-page .note-excerpt{margin-top:6px}
+  @media(max-width:700px){
+    body[data-site=note] .notes li>a{grid-template-columns:1fr auto;gap:8px;padding:20px 0}
+    .note-page .note-info{grid-row:2;grid-column:1/-1}
+    .note-page .note-arrow{line-height:1}
+    .note-page .notes h2{font-size:21px}
+  }
+  @media(prefers-reduced-motion:reduce){
+    html:root{scroll-behavior:auto}
+    body[data-site] *{transition-duration:0s!important}
+  }
+}
+@media print{lutte-bar{display:none!important}}
