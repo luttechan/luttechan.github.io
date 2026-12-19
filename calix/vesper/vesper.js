@@ -6,7 +6,7 @@
   function chooseFilm() {
     // Keep the chosen ratio until this screening ends, even when rotating the device.
     const portrait = hasNarrowFrame.matches
-    const name = 'Calix-Vesper-' + (portrait ? '9x16' : '16x9') + '.mp4'
+    const name = film.querySelector(portrait ? 'source[media]' : 'source:not([media])').getAttribute('src')
     film.classList.toggle('is-portrait', portrait)
     player.poster = portrait ? 'poster-tall.webp' : 'poster-wide.webp'
     const save = film.querySelector('a[download]')
