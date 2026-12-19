@@ -1,0 +1,81 @@
+@font-face{font-family:Pretendard;src:url(assets/fonts/PretendardVariable.woff2);font-weight:100 900;font-display:swap}
+@font-face{font-family:Manrope;src:url(assets/fonts/Manrope.ttf);font-weight:200 800;font-display:swap}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;--blue:#aaa;--ink:#fafafa}
+body{background:#080808;margin:0;color:var(--ink);font:600 16px/1.5 Manrope,Pretendard,sans-serif;word-break:keep-all}
+a{color:inherit;text-decoration:none;transition:color .2s,transform .25s,background-color .2s}
+a:hover,b{color:var(--blue)}
+:focus-visible{outline:3px solid #ec6223;outline-offset:4px}
+.skip{position:absolute;top:-6em;background:#080808;z-index:10}
+.skip:focus{top:0}
+.wrap{width:min(1240px,88%);margin:auto}
+.bar,nav,.heading,footer{display:flex;align-items:center;justify-content:space-between}
+.bar{height:88px;position:relative;z-index:2;border-bottom:1px solid #292929}
+.logo{display:flex}
+nav{gap:34px;font-size:14px}
+.github{margin-left:30px}
+#menu{display:none}
+.hero{position:relative;height:clamp(440px,43vw,650px);display:flex;align-items:center}
+canvas{position:absolute;right:-1%;width:54%;aspect-ratio:9/8;height:auto;pointer-events:none}
+.intro{position:relative;padding-bottom:3%}
+h1,h2,h3,p{margin:0}
+h1{font-size:min(18vw,256px);line-height:1.03;letter-spacing:-.09em;font-weight:650;margin-left:-.065em}
+.intro p{font-size:clamp(17px,1.45vw,22px);letter-spacing:-.035em;font-weight:450;color:#bbb;margin-top:30px}
+#projects{padding:24px 0 96px}
+.heading{padding-bottom:22px}
+.heading h2,.row span,.repos,.heading a,#song a:not(#listen){font:14px/1.5 Consolas,monospace;letter-spacing:.02em}
+.heading h2{text-transform:uppercase;letter-spacing:.12em}
+.heading a,.repos,#song a:not(#listen){color:#aaa}
+.row{display:grid;align-items:center;grid-template-columns:8% 43% 1fr auto;border-top:1px solid #383838;padding:24px 0;transition:padding .3s,background .3s}
+.row:last-of-type{border-bottom:1px solid #383838}
+.row span{color:#999}
+.row h3,#song h2{font-size:clamp(30px,3.4vw,52px);font-weight:550;letter-spacing:-.055em}
+.row p,#song p{font-weight:450;color:#aaa;letter-spacing:-.018em}
+.row i{font:32px Arial;transition:transform .25s}
+.row:hover,.row:focus-visible{color:white;background:#171717;padding-inline:18px}
+.row:hover i{transform:translate(4px,-4px)}
+.repos{display:block;width:fit-content;margin-left:auto;padding-top:24px}
+#song{display:grid;grid-template-columns:2fr 3fr;gap:32px;align-items:center;border-block:1px solid #383838;padding:56px 0}
+#song p{margin:2px 0 32px;font-size:21px}
+#listen,iframe{display:grid;place-items:center;position:relative;overflow:hidden;width:100%;aspect-ratio:16/9;background:#111;border:0;border-radius:0}
+#listen img{position:absolute;width:100%;height:100%;object-fit:cover;opacity:.82}
+#listen span{position:relative;background:white;color:black;border-radius:50%;padding-left:4px;width:60px;line-height:60px;text-align:center;font-size:22px;transition:transform .25s}
+#listen:hover span{transform:scale(1.12)}
+footer.wrap{gap:24px;padding:48px 0;font-size:14px}
+footer span{margin-right:auto}
+
+@media(max-width:900px){
+ .wrap{width:90%}
+ nav{gap:20px}
+ .github{margin:0}
+ .row{grid-template-columns:7% 39% 1fr auto}
+ .row p{font-size:14px}
+}
+@media(max-width:699px){
+ .wrap{width:88%}
+ .bar{height:68px}
+ .logo svg{width:34px}
+ .js #menu{display:grid;place-content:center;gap:6px;background:none;border:none;width:44px;height:44px;margin-right:-10px}
+ #menu i{width:23px;height:2px;background:var(--ink)}
+ nav{position:absolute;right:0;top:65px;background:#151515;padding:22px 32px;border:1px solid #333;flex-direction:column}
+ .js #menu[aria-expanded=false]+nav{display:none}
+ html:not(.js) .bar{height:auto;flex-direction:column}
+ html:not(.js) nav{position:static;flex-direction:row;flex-wrap:wrap;padding:10px;font-size:13px;gap:10px}
+ .hero{height:auto;display:flex;flex-direction:column-reverse;align-items:start;padding:28px 0}
+ canvas{position:static;width:min(96%,390px);align-self:center}
+ h1{font-size:clamp(90px,27vw,152px)}
+ .intro p{margin-top:16px;font-size:16px}
+ .row{grid-template-columns:10% 1fr auto;padding:18px 0}
+ .row p{grid-column:2;grid-row:2}
+ .row i{font-size:24px}
+ .row:hover{padding-inline:4px}
+ #projects{padding-bottom:56px}
+ #song{grid-template-columns:1fr;padding:30px 0}
+ #song p{margin-bottom:12px}
+ footer.wrap{gap:14px}
+}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ *{animation:none!important;transition:none!important}
+}
+noscript{display:none}
