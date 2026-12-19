@@ -20,9 +20,6 @@
   body[data-site] :is(h1,h2,h3,button,input,select,textarea){font-family:var(--type)}
   body[data-site] :focus-visible{outline:2px solid #eee;outline-offset:4px}
   body[data-site] ::selection{background:#eee;color:#111}
-  body[data-site] > header:not(:has(canvas)),body[data-site] .guide-top,body[data-site] .wiki-site-header.header,body[data-site] .site-header{
-    background:#080808fa;color:white;border-color:#333;box-shadow:none
-  }
   body[data-site] :is(.primary,.nav-cta,.pill,.download,.orchard-visit,.copy-button){
     background:#f5f5f5;color:#090909;border:1px solid #eee;border-radius:6px;box-shadow:none;
     font-family:var(--type);transition:background .2s,color .2s
@@ -47,24 +44,6 @@
   body[data-site] :is(.contact-card,.email-panel,.note-tools,.site-footer) :is(p,.eyebrow,.note-count){color:#aaa}
   body[data-site] .contact-card :is(a,h2),body[data-site] .note-back{color:white}
   body[data-site] .copy-button{padding-inline:20px;background:#141414;color:white;border-color:#444}
-  .wiki-page :is(.wiki-main,.wiki-toc,.wiki-table td,.wiki-infobox dd,.wiki-spoiler){background:#080808;border-color:#333;box-shadow:none}
-  .wiki-page :is(.wiki-article blockquote,.wiki-infobox,.wiki-infobox dt,.wiki-table th,.taste-chips span,.infobox-title,.infobox-series,.infobox-bottom,.series-banner,.wiki-category,.document-badge,.wiki-site-header nav a:last-child){
-    background:#171717;color:white;border-color:#393939;box-shadow:none;border-radius:4px
-  }
-  .wiki-page :is(.wiki-main,.wiki-site-header) :is(a,span,h1,h2,h3,summary,small,strong,b,th,td,dd,dt,p,li){color:#e5e5e5;border-color:#333}
-  .wiki-page .wiki-main a:hover{text-decoration:underline}
-  .wiki-page .wiki-main{border:0;padding-inline:0;width:min(1240px,88%);margin-inline:auto}
-  .wiki-page .wiki-infobox .character-art{background:#161616}
-
-  body[data-site] .wiki-site-header nav a:last-child{background:none;color:white}
-  body[data-site] .wiki-site-header .wiki-flower{color:white}
-  body[data-site] .wiki-site-header nav a:first-child{display:none}
-  body[data-site=lexift] .docs-brand img{filter:brightness(0) invert(1)}
-  body[data-site=lexift] .shortcut img{background:#eee;border-radius:5px}
-  body[data-site=lexift] :is(.docs-brand span,.language-picker summary,.eyebrow,.chapter-number,.chapter-nav a span){color:#ccc}
-  body[data-site=lexift] .chapter-nav a.active span{color:#111}
-  body[data-site="2026mt"] .language-options button b{color:white}
-  body[data-site=calix] .skip:focus{background:#fff;color:#080808}
   body[data-site=note] .notes{display:block}
   body[data-site=note] .notes li>a{display:grid;grid-template-columns:120px 1fr auto;align-items:center;gap:20px;padding:28px 0;border-top:1px solid #333;min-height:0;background:none;border-radius:0}
   body[data-site=note] .notes li>a:hover{transform:none;box-shadow:none;background:#141414}
@@ -76,33 +55,6 @@
     .note-page .note-arrow{line-height:1}
     .note-page .notes h2{font-size:21px}
   }
-  /* Product sites and documentation */
-  body[data-site] :is(.demo-stage,.demo-tabs,.demo-tabs.with-research,.pack,.release-mark,.round,.tile-link,.guide-platforms,.manual-item,.manual-note,.manual-item kbd,.contents,.manual-controls>div:nth-child(odd),.privacy-cover,.privacy-revision,.privacy-outline,.privacy-dialog,.privacy-chapter,.privacy-table thead,.privacy-table tbody tr:nth-child(even),.orchard-features section,.orchard-path,.feature-screen){
-    background:#151515;color:#eee;border-color:#353535;border-radius:6px;box-shadow:none
-  }
-  body[data-site=calix] :is(.download-area,.colophon,.guide-hero,.credits-stage,.orchard-header,#navlinks){background:#080808;color:white}
-  body[data-site=calix] :is(.demo-tabs button,.version-line,.privacy-revision a,.privacy-cover p,.manual-item a,.manual-item p,.manual-item li,.privacy-chapter p,.privacy-chapter li,.privacy-table td,.chapter-index,.privacy-dialog a,.site-header a,.guide-hero a,.guide-hero span,.pack span,.pack strong,.pack p){color:#ddd}
-  body[data-site=calix] :is(.demo-tabs button[aria-selected=true],.guide-platforms a[aria-current],.contents a[aria-current],.contents a:hover,.round:hover,.pack:hover){background:#eee;color:#090909}
-  body[data-site=calix] .pack:hover *{color:inherit}
-  body[data-site=calix] .sky{background:#080808}
-  body[data-site=calix] .sky:before{background:linear-gradient(90deg,#080808ed,transparent 78%)}
-  @media(max-width:730px){body[data-site=calix] .sky:before{background:linear-gradient(0deg,#080808 12%,transparent 72%)}}
-  body[data-site=lexift] :is(.hero,.guide-top,.sidebar,.language-picker .languages,.search-results,.chapter-nav,.languages){background:#080808;color:white;border-color:#333}
-  body[data-site=lexift] :is(.shortcut,.example,.notice,.defaults,.small-note,.help,.menu-toggle,.search input,kbd,.screen){background:#171717;color:#eee;border-color:#333}
-  body[data-site=lexift] :is(.chapter-nav a,.languages a,.language-picker a,.sidebar h2,main p,main li,main h2,main h3,main strong,main dt,main dd,main td,main th,.brand,.search-results a){color:#ddd;border-color:#333}
-  body[data-site=lexift] :is(.chapter-nav a.active,.chapter-nav a:hover,.languages a[aria-current],.language-picker a[aria-current],.search-results a:hover){background:#eee;color:#080808}
-  body[data-site=lexift]:has(.sidebar) .global-bar{position:fixed;inset:0 0 auto}
-  body[data-site=lexift]:has(.sidebar){padding-top:var(--bar-height)}
-  body[data-site=lexift]:has(.sidebar)>header{top:var(--bar-height)}
-  body[data-site=lexift] .sidebar{top:calc(72px + var(--bar-height))}
-  body[data-site=lexift]:has(.sidebar) :is(h2,h3,section){scroll-margin-top:calc(76px + var(--bar-height))}
-
-  /* Event navigation, language selector and directions */
-  body[data-site="2026mt"] :is(.language-gate,.hero,.experience,.directions,.footer,.map-layout,.transit,.payment,dialog){background:#080808;color:white}
-  body[data-site="2026mt"] :is(.language-options>button,.language-switch,.program,.tags span,select,.route-map){background:#171717;color:#eee;border-color:#444}
-  body[data-site="2026mt"] :is(.language-options>button:hover,.language-options>button[aria-pressed=true]){background:#333}
-  body[data-site="2026mt"] :is(.language-gate,.nav,.hero,.program,.transit,.payment,.footer) :is(h1 span,h2,h3,p,a:not(.pill),strong,small,span){background-image:none;color:#eee}
-  body[data-site=catholic] .header{position:relative}
   @media(prefers-reduced-motion:reduce){
     html:root{scroll-behavior:auto}
     body[data-site] *{transition-duration:0s!important}
