@@ -1,21 +1,3 @@
-const menu = document.querySelector('#menu');
-const nav = document.querySelector('#nav');
-const closeNav = () => menu.setAttribute('aria-expanded', 'false');
-menu.onclick = () => menu.setAttribute('aria-expanded', menu.getAttribute('aria-expanded') !== 'true');
-document.addEventListener('click', event => {
-  if (!menu.contains(event.target)) closeNav();
-});
-document.addEventListener('keydown', event => {
-  if (event.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') {
-    closeNav();
-    menu.focus();
-  }
-});
-nav.addEventListener('focusout', event => {
-  if (!nav.contains(event.relatedTarget) && event.relatedTarget !== menu) closeNav();
-});
-document.documentElement.classList.add('js');
-
 document.querySelector('#listen').onclick = event => {
   if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
   event.preventDefault();
