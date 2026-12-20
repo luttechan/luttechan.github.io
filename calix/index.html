@@ -16,7 +16,7 @@
   <link rel="preload" href="assets/aurora-198/WantedSansVariable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/aurora-198/InstrumentSerif-Italic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="orchard-parade.css?v=20">
-  <link rel="stylesheet" href="assets/aurora-198/campaign.css?v=1102-study">
+  <link rel="stylesheet" href="assets/aurora-198/campaign.css?v=1102-schedule">
   <link rel="stylesheet" href="privacy/privacy.css?v=20">
   <script src="privacy/privacy.js?v=20" defer></script>
   <script src="assets/aurora-198/campaign.js?v=1102-study" defer></script>
@@ -61,6 +61,8 @@
       <div class="tour-hd"><h2 id="tour-title">오늘의 공부, 한눈에</h2><a class="text-link" href="guide/">사용 설명서 <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div>
       <div class="demo-tabs study-tour" role="tablist" aria-label="기능별 화면">
         <button role="tab" type="button" id="tab-home" aria-controls="panel-home" aria-selected="true" tabindex="0">홈</button>
+        <button role="tab" type="button" id="tab-calendar" aria-controls="panel-calendar" aria-selected="false" tabindex="-1">달력</button>
+        <button role="tab" type="button" id="tab-timetable" aria-controls="panel-timetable" aria-selected="false" tabindex="-1">시간표</button>
         <button role="tab" type="button" id="tab-deadlines" aria-controls="panel-deadlines" aria-selected="false" tabindex="-1">마감 보드</button>
         <button role="tab" type="button" id="tab-planner" aria-controls="panel-planner" aria-selected="false" tabindex="-1">플래너</button>
         <button role="tab" type="button" id="tab-focus" aria-controls="panel-focus" aria-selected="false" tabindex="-1">집중 타이머</button>
@@ -72,16 +74,34 @@
       <div class="demo-stage">
         <div class="demo-panel" role="tabpanel" aria-labelledby="tab-home" id="panel-home">
           <div class="demo-copy">
-            <span class="chapter-index">01 <span></span> 08</span>
+            <span class="chapter-index">01 <span></span> 10</span>
             <h3>오늘의 학습 현황</h3>
             <p>부산외대 Canvas에서 불러온 일정과 오늘 할 일, 공부한 시간을 한눈에 확인하세요.</p>
             <a href="guide/#home-2" class="text-link">Canvas 연동 방법 <span aria-hidden="true">↗</span></a>
           </div>
           <button class="screen" type="button" data-view="홈" aria-label="홈 화면 확대"><img width="1440" height="960" src="assets/aurora-1102/home.webp" alt="오늘의 공부 계획과 집중 시간, 남은 과제와 강의 영상" loading="lazy"><span><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></span></button>
         </div>
+        <div class="demo-panel" role="tabpanel" aria-labelledby="tab-calendar" id="panel-calendar" hidden>
+          <div class="demo-copy">
+            <span class="chapter-index">02 <span></span> 10</span>
+            <h3>이번 달 일정</h3>
+            <p>과제 제출일과 강의 시청 기한을 한 달 단위로 확인하세요. 날짜를 누르면 그날 일정이 열립니다.</p>
+            <a href="guide/#event-filters" class="text-link">일정 필터 사용법 <span aria-hidden="true">↗</span></a>
+          </div>
+          <button class="screen" type="button" data-view="달력" aria-label="달력 화면 확대"><img width="1440" height="960" src="assets/aurora-1102/calendar.webp" alt="과제 제출일과 강의 시청 기한을 색으로 구분한 월간 달력" loading="lazy"><span><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></span></button>
+        </div>
+        <div class="demo-panel" role="tabpanel" aria-labelledby="tab-timetable" id="panel-timetable" hidden>
+          <div class="demo-copy">
+            <span class="chapter-index">03 <span></span> 10</span>
+            <h3>학기별 시간표</h3>
+            <p>수업 시간과 강의실을 등록하고, 과목별로 남은 과제와 강의 영상 수를 확인하세요.</p>
+            <a href="guide/#timetable-edit" class="text-link">시간표에 수업 등록하기 <span aria-hidden="true">↗</span></a>
+          </div>
+          <button class="screen" type="button" data-view="시간표" aria-label="시간표 화면 확대"><img width="1440" height="960" src="assets/aurora-1102/timetable.webp" alt="수업 시간과 과목별 과제 수, 강의 영상 수를 표시한 주간 시간표" loading="lazy"><span><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></span></button>
+        </div>
         <div class="demo-panel" role="tabpanel" aria-labelledby="tab-deadlines" id="panel-deadlines" hidden>
           <div class="demo-copy">
-            <span class="chapter-index">02 <span></span> 08</span>
+            <span class="chapter-index">04 <span></span> 10</span>
             <h3>과제와 강의 마감</h3>
             <p>제출할 과제와 아직 보지 않은 강의를 마감순으로 정리합니다. 과목별로도 볼 수 있습니다.</p>
             <a href="guide/#deadlines" class="text-link">마감 보드 사용법 <span aria-hidden="true">↗</span></a>
@@ -90,7 +110,7 @@
         </div>
         <div class="demo-panel" role="tabpanel" aria-labelledby="tab-planner" id="panel-planner" hidden>
           <div class="demo-copy">
-            <span class="chapter-index">03 <span></span> 08</span>
+            <span class="chapter-index">05 <span></span> 10</span>
             <h3>이번 주 공부 계획</h3>
             <p>요일별로 공부할 과목과 시간을 정하세요. 계획한 시간과 실제 집중 시간을 비교할 수 있습니다.</p>
             <a href="guide/#planner" class="text-link">공부 계획 세우기 <span aria-hidden="true">↗</span></a>
@@ -99,7 +119,7 @@
         </div>
         <div class="demo-panel" role="tabpanel" aria-labelledby="tab-focus" id="panel-focus" hidden>
           <div class="demo-copy">
-            <span class="chapter-index">04 <span></span> 08</span>
+            <span class="chapter-index">06 <span></span> 10</span>
             <h3>과목별 집중 시간</h3>
             <p>과목이나 과제별로 공부한 시간을 기록합니다. 뽀모도로를 켜면 휴식 시간도 정할 수 있습니다.</p>
             <a href="guide/#focus-1" class="text-link">집중 타이머 사용법 <span aria-hidden="true">↗</span></a>
@@ -108,7 +128,7 @@
         </div>
         <div class="demo-panel" role="tabpanel" aria-labelledby="tab-stats" id="panel-stats" hidden>
           <div class="demo-copy">
-            <span class="chapter-index">05 <span></span> 08</span>
+            <span class="chapter-index">07 <span></span> 10</span>
             <h3>월간 학습 기록</h3>
             <p>달력에서 과목별 공부 시간을 확인하고, 원하는 기간의 기록을 이미지로 저장하세요.</p>
             <a href="guide/#study-gallery" class="text-link">기록 카드 만들기 <span aria-hidden="true">↗</span></a>
@@ -117,7 +137,7 @@
         </div>
         <div class="demo-panel" role="tabpanel" aria-labelledby="tab-exam" id="panel-exam" hidden>
           <div class="demo-copy">
-            <span class="chapter-index">06 <span></span> 08</span>
+            <span class="chapter-index">08 <span></span> 10</span>
             <h3>실전 모의고사</h3>
             <p>수능이나 어학 시험을 교시별로 연습하면 실제 풀이 시간만 학습 기록에 반영됩니다.</p>
             <a href="guide/#practice" class="text-link">모의고사 설정 방법 <span aria-hidden="true">↗</span></a>
@@ -126,7 +146,7 @@
         </div>
         <div class="demo-panel" role="tabpanel" aria-labelledby="tab-research" id="panel-research" hidden>
           <div class="demo-copy">
-            <span class="chapter-index">07 <span></span> 08</span>
+            <span class="chapter-index">09 <span></span> 10</span>
             <h3>논문 서재</h3>
             <p>자주 읽는 논문은 서재 상단에 고정하고, 여러 논문의 연구 방법과 결과는 표로 비교하세요.</p>
             <a href="guide/#research-library" class="text-link">논문 서재 사용법 <span aria-hidden="true">↗</span></a>
@@ -135,7 +155,7 @@
         </div>
         <div class="demo-panel" role="tabpanel" aria-labelledby="tab-orchard" id="panel-orchard" hidden>
           <div class="demo-copy">
-            <span class="chapter-index">08 <span></span> 08</span>
+            <span class="chapter-index">10 <span></span> 10</span>
             <h3>과일 키우기와 소꿉집</h3>
             <p>집중 포인트로 과일에게 먹이를 주고, 달빛 상자에서 얻은 가구로 소꿉집을 꾸미세요.</p>
             <a href="guide/#starlit-orchard" class="text-link">과일 키우는 법 <span aria-hidden="true">↗</span></a>
