@@ -80,11 +80,14 @@
       content.scrollTo(0,0);
     });
   });
-  const jumps = { "#planner":"planner","#exam":"exam","#studio":"studio" };
   const viaHash = () => {
-    const target = jumps[location.hash];
-    if (!target) return;
-    select(tabs.indexOf(document.getElementById("tab-"+target)));
+    const key = location.hash.slice(1);
+    if (!key || document.getElementById(key)) return;
+    // Record cards now live in the study statistics chapter.
+    const id = key === "studio" ? "stats" : key;
+    const index = tabs.findIndex(tab => tab.id === "tab-" + id);
+    if (index < 0) return;
+    select(index);
     q(".tour").scrollIntoView();
   };
   window.addEventListener("hashchange",viaHash);
