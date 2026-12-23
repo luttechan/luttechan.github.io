@@ -283,8 +283,33 @@ html,body.card,body.card.nightMode{margin:0;padding:0;background:transparent;min
     document.addEventListener('click',resize);
     addEventListener('resize',resize);
   }
-  window.irisCards={render,theme,size:word=>data[word].length,height:()=>root.getBoundingClientRect().height,onLayout};
-  if(window.parent===window)render('run',0,false,false);
+  if(window.parent===window){render('run',0,false,false);return;}
+  const origin=location.protocol==='file:'?'*':location.origin;
+  const send=message=>parent.postMessage({app:'iris',...message},origin);
+  let kind='', last='';
+  const layout=()=>{
+    if(!kind)return;
+    send({op:'layout',kind,height:Math.ceil(root.getBoundingClientRect().height)});
+  };
+  onLayout(layout);
+  window.addEventListener('message',event=>{
+    if(event.source!==parent || (origin!=='*'&&event.origin!==origin) || event.data?.app!=='iris')return;
+    const {op,word,n,back,dark}=event.data;
+    if(op==='theme')theme(!!dark);
+    if(op==='render' && Object.prototype.hasOwnProperty.call(data,word) && Number.isInteger(n) && data[word][n]){
+      const id=word+':'+n+':'+Number(back);
+      if(id!==last){kind=render(word,n,!!back,!!dark);last=id;}
+      else theme(!!dark);
+    }
+    layout();
+  });
+  document.addEventListener('keydown',e=>{
+    if(e.defaultPrevented || e.isComposing || e.ctrlKey || e.altKey || e.metaKey || e.repeat || e.target.closest('input,select,textarea,summary,button,a,[contenteditable]'))return;
+    if(['ArrowRight','ArrowLeft','Space'].includes(e.code)){
+      e.preventDefault();send({op:'key',key:e.code});
+    }
+  });
+
 })();
 </script>
 </body>

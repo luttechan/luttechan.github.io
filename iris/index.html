@@ -18,10 +18,10 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../lutte.css">
-  <link rel="stylesheet" href="iris.css">
+  <link rel="stylesheet" href="iris.css?v=2">
   <link rel="preload" as="image" href="bloom.webp">
   <script defer src="../lutte.js"></script>
-  <script defer src="iris.js"></script>
+  <script defer src="iris.js?v=2"></script>
 </head>
 <body id="top" data-site="iris">
   <a class="skip" href="#main">본문으로 이동</a>
@@ -30,7 +30,6 @@
     <symbol id="in" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
     <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7"/></symbol>
     <symbol id="next" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></symbol>
-    <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
     <symbol id="theme" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18Z" fill="currentColor"/></symbol>
   </svg>
   <main id="main" class="wrap">
@@ -39,19 +38,16 @@
         <p class="label" lang="en">TOEIC &amp; TEPS</p>
         <h1 lang="en">iris</h1>
         <p class="tagline">문맥으로 익히는 영어 단어장</p>
-        <p class="lead">한 단어의 여러 뜻을 짧은 문장으로 연습하세요.</p>
         <div class="actions">
-          <a class="get" href="iris.apkg" download="iris.apkg">Anki 덱 받기 <svg aria-hidden="true"><use href="#in"/></svg></a>
-          <a class="try" href="#preview">카드 미리보기 <svg aria-hidden="true"><use href="#down"/></svg></a>
+          <a class="get" href="iris.apkg" download="iris.apkg" title="새 카드 5,745장">Anki 덱 받기 <svg aria-hidden="true"><use href="#in"/></svg></a>
+          <a class="try" href="#preview">미리보기 <svg aria-hidden="true"><use href="#down"/></svg></a>
         </div>
       </div>
       <figure class="bloom"><img width="1800" height="1800" fetchpriority="high" src="bloom.webp" alt="얇은 보랏빛 실이 겹쳐 피어난 붓꽃"></figure>
     </header>
     <section class="preview block" id="preview" aria-labelledby="trytitle">
       <div class="explainer">
-        <p class="label">카드 미리보기</p>
         <h2 id="trytitle">여기서 <em lang="en" id="prompt">run</em><span id="particle">은</span><br>무슨 뜻일까요?</h2>
-        <p id="instructions">먼저 뜻을 떠올려 보세요. 막힐 때는 <strong>의미 참고</strong>를 누르면 한국어 힌트가 나옵니다.</p>
         <div class="choose" role="group" aria-label="연습할 단어">
           <button type="button" aria-pressed="true" lang="en" data-word="run">run</button>
           <button type="button" aria-pressed="false" lang="en" data-word="charge">charge</button>
@@ -64,7 +60,7 @@
           <button id="tone" type="button" title="카드 화면 전환" aria-label="어두운 카드로 보기" aria-pressed="false"><svg aria-hidden="true"><use href="#theme"/></svg></button>
         </div>
         <div id="sheet">
-          <iframe title="iris 영어 카드" src="cards.html" id="cards" height="360" loading="eager"></iframe>
+          <iframe title="iris 영어 카드" src="cards.html?v=2" id="cards" height="360" loading="eager"></iframe>
         </div>
         <div class="controls">
           <button type="button" id="prev" aria-label="이전 카드"><svg aria-hidden="true"><use href="#next"/></svg><span>이전</span></button>
@@ -72,35 +68,13 @@
           <button type="button" id="more" aria-label="다음 카드"><span>다음</span><svg aria-hidden="true"><use href="#next"/></svg></button>
         </div>
       </div>
-      <noscript>카드를 직접 넘기려면 브라우저에서 자바스크립트를 켜세요. 덱 파일은 바로 받을 수 있습니다.</noscript>
-    </section>
-    <section id="install" class="block install" aria-labelledby="start-title">
-      <div class="intro">
-        <p class="label">사용 방법</p>
-        <h2 id="start-title">Anki에서<br> 시작하기</h2>
-        <a class="get" href="iris.apkg" download="iris.apkg">iris.apkg 받기 <svg aria-hidden="true"><use href="#in"/></svg></a>
-        <p class="size">5,745장 <span>1.29 MB</span></p>
-      </div>
-      <div class="setup">
-        <ol>
-          <li><h3>파일 열기</h3><p><a href="https://apps.ankiweb.net/" target="_blank" rel="noopener noreferrer">Anki<svg aria-hidden="true"><use href="#out"/></svg></a>에서 내려받은 <b>iris.apkg</b>를 엽니다. 서식이 포함돼 있어 따로 설정할 필요가 없습니다.</p></li>
-          <li><h3>덱 찾기</h3><p>최상위 덱 이름은 <b>Deck</b>입니다. <span class="path">Deck → 2026 → 영어 → TOEIC &amp; TEPS</span> 순서로 열어 주세요. 처음 가져오면 모두 새 카드입니다.</p></li>
-          <li><h3>뜻 떠올리기</h3><p>기본 카드 3,823장에서는 단어나 표현을 보고 뜻을 떠올립니다. 문맥 카드 1,922장에서는 굵게 표시된 말이 문장에서 어떤 뜻인지 맞혀 보세요. 뒷면에서 <b>다른 뜻</b>을 열면 쓰임을 비교할 수 있습니다.</p></li>
-        </ol>
-        <div class="faqs">
-          <details><summary>공부할 분량을 줄이려면?</summary>
-            <p>덱 옵션에서 하루에 볼 새 카드 수를 줄여 보세요. 보충 용법 634장을 나중에 공부하려면 탐색기에서 <code>tag:다의어::문맥::보충</code>을 검색해 해당 카드를 일시 중지할 수 있습니다.</p>
-          </details>
-          <details><summary>발음을 들으려면?</summary>
-            <p>스피커를 눌러 보세요. 녹음 파일은 포함하지 않았습니다. 기기와 앱에서 영어 읽기 음성을 지원해야 소리가 납니다. 카드 오른쪽 위에서 재생 속도와 자동 재생을 조절할 수 있습니다.</p>
-          </details>
-          <details><summary>같은 덱을 이미 쓰고 있다면?</summary>
-            <p>기존에 공부하던 카드를 다시 가져와도 진도는 초기화되지 않습니다. 이름이 같은 다른 덱과 섞이지 않게 하려면 새 프로필에 가져오세요. <a href="https://docs.ankiweb.net/manual/importing/packaged-decks" target="_blank" rel="noopener noreferrer">가져오기 안내<svg aria-hidden="true"><use href="#out"/></svg></a></p>
-          </details>
-        </div>
-      </div>
+      <noscript>미리보기에는 자바스크립트가 필요합니다.</noscript>
     </section>
   </main>
-  <footer class="wrap"><a href="../">© Lutté</a><a href="../contact.html">Contact</a><a href="#top">맨 위로 <svg aria-hidden="true"><use href="#down"/></svg></a></footer>
+  <footer class="wrap">
+    <a href="../">© Lutté</a>
+    <a class="footer-file" href="iris.apkg" download="iris.apkg"><span>새 카드 5,745장</span> iris.apkg <svg aria-hidden="true"><use href="#in"/></svg></a>
+    <a class="up" href="#top" aria-label="맨 위로"><svg aria-hidden="true"><use href="#down"/></svg></a>
+  </footer>
 </body>
 </html>
