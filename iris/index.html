@@ -6,22 +6,22 @@
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#080808">
   <title>iris — TOEIC &amp; TEPS 영어 단어장 | Lutté</title>
-  <meta name="description" content="문장에서 달라지는 영어 단어의 뜻을 익히는 Anki 덱. 기본 카드 3,917장과 문맥 카드 2,018장을 담았습니다.">
+  <meta name="description" content="한 단어의 여러 뜻을 한 장에 모은 TOEIC &amp; TEPS 영어 단어장. Anki 카드 3,917장.">
   <link rel="canonical" href="https://luttechan.github.io/iris/">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ko_KR">
   <meta property="og:title" content="iris — TOEIC &amp; TEPS 영어 단어장">
-  <meta property="og:description" content="Anki로 공부하는 영어 단어장. 같은 단어가 문장에서 어떻게 다르게 쓰이는지 직접 읽고 풀어 보세요.">
+  <meta property="og:description" content="여러 뜻을 한 장에. Anki로 공부하는 영어 단어장.">
   <meta property="og:url" content="https://luttechan.github.io/iris/">
   <meta property="og:image" content="https://luttechan.github.io/iris/cover.jpg">
   <meta property="og:image:alt" content="iris 로고와 보랏빛 붓꽃">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../lutte.css">
-  <link rel="stylesheet" href="iris.css?v=2">
+  <link rel="stylesheet" href="iris.css?v=4.0">
   <link rel="preload" as="image" href="bloom.webp">
   <script defer src="../lutte.js"></script>
-  <script defer src="iris.js?v=2"></script>
+  <script defer src="iris.js?v=4.0"></script>
 </head>
 <body id="top" data-site="iris">
   <a class="skip" href="#main">본문으로 이동</a>
@@ -37,30 +37,32 @@
       <div class="hero-copy">
         <p class="label" lang="en">TOEIC &amp; TEPS</p>
         <h1 lang="en">iris</h1>
-        <p class="tagline">문맥으로 익히는 영어 단어장</p>
+        <p class="tagline">한 단어의 여러 뜻을 한 장에</p>
         <div class="actions">
-          <a class="get" href="iris.apkg?v=20261225" download="iris.apkg" title="새 카드 5,935장">Anki 덱 받기 <svg aria-hidden="true"><use href="#in"/></svg></a>
-          <a class="try" href="#preview">미리보기 <svg aria-hidden="true"><use href="#down"/></svg></a>
+          <a class="get" href="iris.apkg?v=4.0" download="iris.apkg" title="새 덱 3,917장">새 덱 받기 <svg aria-hidden="true"><use href="#in"/></svg></a>
+          <button type="button" class="try" id="migrate" aria-haspopup="dialog">기존 덱 전환 <svg aria-hidden="true"><use href="#next"/></svg></button>
         </div>
+        <a class="quick" href="#preview">카드 미리보기 <svg aria-hidden="true"><use href="#down"/></svg></a>
       </div>
       <figure class="bloom"><img width="1800" height="1800" fetchpriority="high" src="bloom.webp" alt="얇은 보랏빛 실이 겹쳐 피어난 붓꽃"></figure>
     </header>
     <section class="preview block" id="preview" aria-labelledby="trytitle">
       <div class="explainer">
-        <h2 id="trytitle">여기서 <em lang="en" id="prompt">run</em><span id="particle">은</span><br>무슨 뜻일까요?</h2>
+        <h2 id="trytitle">카드 미리보기</h2>
         <div class="choose" role="group" aria-label="연습할 단어">
-          <button type="button" aria-pressed="true" lang="en" data-word="run">run</button>
+          <button type="button" aria-pressed="true" lang="en" data-word="account for">account for</button>
+          <button type="button" aria-pressed="false" lang="en" data-word="run">run</button>
           <button type="button" aria-pressed="false" lang="en" data-word="charge">charge</button>
           <button type="button" aria-pressed="false" lang="en" data-word="sanction">sanction</button>
         </div>
       </div>
       <div class="sample">
         <div class="pagebar">
-          <div aria-live="polite" aria-atomic="true" class="counter"><span id="position">1 / 8</span><span id="kind">문맥 카드</span></div>
+          <div aria-live="polite" aria-atomic="true" class="counter"><span id="position">1 / 4</span><span id="kind">앞면</span></div>
           <button id="tone" type="button" title="카드 화면 전환" aria-label="어두운 카드로 보기" aria-pressed="false"><svg aria-hidden="true"><use href="#theme"/></svg></button>
         </div>
         <div id="sheet">
-          <iframe title="iris 영어 카드" src="cards.html?v=2" id="cards" height="360" loading="eager"></iframe>
+          <iframe title="iris 영어 카드" src="cards.html?v=4.0" id="cards" height="360" loading="eager"></iframe>
         </div>
         <div class="controls">
           <button type="button" id="prev" aria-label="이전 카드"><svg aria-hidden="true"><use href="#next"/></svg><span>이전</span></button>
@@ -73,8 +75,21 @@
   </main>
   <footer class="wrap">
     <a href="../">© Lutté</a>
-    <a class="footer-file" href="iris.apkg?v=20261225" download="iris.apkg"><span>새 카드 5,935장</span> iris.apkg <svg aria-hidden="true"><use href="#in"/></svg></a>
+    <span class="total">Anki 카드 3,917장</span>
     <a class="up" href="#top" aria-label="맨 위로"><svg aria-hidden="true"><use href="#down"/></svg></a>
   </footer>
+  <dialog id="guide" aria-labelledby="how">
+    <form method="dialog"><button aria-label="닫기" autofocus><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button></form>
+    <p class="label">Windows 64비트 / Anki</p>
+    <h2 id="how">기존 덱 전환</h2>
+    <p>이곳에서 받은 덱을 그대로 두세요. 표제어 진도를 유지하고 문맥 카드를 정리합니다.</p>
+    <ol>
+      <li>도구 → 추가 기능 → 파일에서 설치</li>
+      <li>Anki를 다시 열고 도구 → iris 덱 재설치 (홈페이지용)</li>
+      <li>삭제 목록을 확인하고 ‘백업 후 적용’ 선택</li>
+    </ol>
+    <a class="get" href="iris.ankiaddon?v=4.0" download="iris.ankiaddon">전환 도구 받기 <svg aria-hidden="true"><use href="#in"/></svg></a>
+    <p class="format">iris.ankiaddon / Tauri 앱 포함</p>
+  </dialog>
 </body>
 </html>

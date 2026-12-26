@@ -12,14 +12,13 @@
     $('.bloom').style.setProperty('--turn', (4.6*(a-.5) + 1.5*(b-.5))+'deg');
   }, {passive:true});
   hero.addEventListener('pointerleave', () => $('.bloom').style.removeProperty('--turn'));
-  let word='run', n=0, back=false, dark=false;
+  let word='account for', n=0, back=false, dark=false;
   const origin=location.protocol==='file:'?'*':location.origin;
-  const sizes={run:8,charge:6,sanction:4};
+  const words=tabs.map(b=>b.dataset.word);
   const send=(op) => frame.contentWindow.postMessage({app:'iris',op,word,n,back,dark},origin);
   function labels(){
-    $('#position').textContent=(n+1)+' / '+sizes[word];
-    $('#prompt').textContent=word;
-    $('#particle').textContent=word==='charge'?'는':'은';
+    $('#position').textContent=(n+1)+' / '+words.length;
+    $('#kind').textContent=back?'뒷면':'앞면';
     $('#reveal').textContent=back?'앞면 보기':'정답 보기';
     $('#tone').setAttribute('aria-label',dark?'밝은 카드로 보기':'어두운 카드로 보기');
     $('#tone').setAttribute('aria-pressed',String(dark));
@@ -27,9 +26,9 @@
     for(const b of tabs)b.setAttribute('aria-pressed',String(b.dataset.word===word));
   }
   function repaint(scroll=false){
-    const count=sizes[word];
+    const count=words.length;
     n=((n%count)+count)%count;
-    labels();send('render');
+    word=words[n];labels();send('render');
     if(scroll && frame.getBoundingClientRect().top < -10) $('.pagebar').scrollIntoView({block:'start'});
   }
   function go(step){n+=step;back=false;repaint(true);}
@@ -50,7 +49,7 @@
   });
   for(const b of tabs)b.addEventListener('click',()=>{
     if(b.dataset.word===word)return;
-    word=b.dataset.word;n=0;back=false;repaint();
+    word=b.dataset.word;n=words.indexOf(word);back=false;repaint();
   });
   $('#prev').addEventListener('click',()=>go(-1));
   $('#more').addEventListener('click',()=>go(1));
@@ -64,5 +63,12 @@
     if(['ArrowRight','ArrowLeft','Space'].includes(e.code)){e.preventDefault();navigate(e.code);}
   });
   frame.addEventListener('load',()=>repaint());
+  const guide=$('#guide');
+  $('#migrate').addEventListener('click',()=>guide.showModal());
+  guide.addEventListener('click',e=>{
+    if(e.target!==guide)return;
+    const r=guide.getBoundingClientRect();
+    if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)guide.close();
+  });
   repaint();
 })();

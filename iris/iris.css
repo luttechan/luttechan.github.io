@@ -62,7 +62,7 @@ footer .up{width:44px;justify-content:center}
 @media(hover:hover){
   .get:hover{background:#d7cdff}
   .try:hover,.choose button:hover,footer a:hover,.controls button:hover,#tone:hover{color:var(--petal)}
-  .try:hover svg{transform:translateY(3px)}
+  .try:hover svg{transform:translateX(3px)}
   .controls #reveal:hover{background:#39383e}
   #tone:hover{background:#232127}
 }
@@ -121,3 +121,28 @@ footer .up{width:44px;justify-content:center}
  html{scroll-behavior:auto}
  .bloom img{transition:none;transform:none}
 }
+
+.quick{font-size:14px;display:inline-flex;gap:7px;color:#c4c0cd;font-weight:500;padding:12px 0;align-items:center;margin-top:11px}
+.quick svg{width:15px;height:15px}
+.quick:hover{color:var(--petal)}
+.total{color:#bbb7c6;font-size:14px}
+.choose{column-gap:clamp(14px,1.65vw,25px);row-gap:0}
+.choose button{font-size:clamp(16px,1.44vw,19px)}
+.try:focus-visible,.quick:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--petal);outline-offset:5px}
+#guide{--pad:clamp(25px,5vw,43px);background:#17161e;color:#f9f8ff;border:1px solid #3e3b4a;border-radius:20px;width:min(92vw,465px);padding:var(--pad);text-align:left;overflow:auto;max-height:92svh}
+#guide::backdrop{background:#04030ac9;backdrop-filter:blur(8px)}
+#guide form{position:absolute;right:14px;top:14px}
+#guide form button{width:42px;height:42px;display:grid;place-items:center;border-radius:50%;color:#ddd9ec}
+#guide form button:hover{background:#34313d}
+#guide h2{font-size:clamp(25px,5vw,32px);letter-spacing:-.055em;margin:7px 0 12px}
+#guide p:not(.label),#guide li{font-size:15px;letter-spacing:-.02em;line-height:1.65;color:#d9d6e5}
+#guide ol{margin:20px 0 26px 1.25em;display:grid;gap:10px}
+#guide li{padding-left:3px;color:#f9f8ff}
+#guide li::marker{color:var(--petal);font-weight:600}
+#guide .get{width:100%;background:var(--petal);gap:10px}
+#guide .get:hover{background:#dcd3ff}
+#guide p.format{font-size:13px;color:#b7b4c2;text-align:center;margin-top:11px}
+html:has(dialog[open]){overflow:hidden}
+@media(max-width:720px){.quick{margin-top:6px}.hero .actions{gap:26px}.choose{column-gap:18px}}
+@media(max-width:390px){.choose{column-gap:14px}.choose button{font-size:15px}.hero .actions{gap:19px}.total{font-size:13px}}
+@media(max-width:355px){.choose{column-gap:11px}.choose button{font-size:14px}.hero .actions{gap:16px}}
