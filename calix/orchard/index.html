@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#10251f">
   <meta name="description" content="과일을 키우고 소꿉집을 꾸미는 Calix Aurora의 별빛 과수원.">
   <meta property="og:title" content="별빛 과수원">
-  <meta property="og:image" content="https://luttechan.github.io/calix/assets/orchard-group-photo.webp">
+  <meta property="og:image" content="https://luttechan.github.io/calix/assets/aurora-1105/orchard-sky.webp">
   <link rel="canonical" href="https://luttechan.github.io/calix/orchard/">
   <link rel="icon" href="../assets/calix.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../editions.css?v=196a">
@@ -14,7 +14,9 @@
   <link rel="stylesheet" href="orchard.css?v=20">
   <link rel="stylesheet" href="../privacy/privacy.css?v=20">
   <script src="../privacy/privacy.js?v=20" defer></script>
+  <script src="../assets/aurora-1105/scene.js" data-host="aurora"></script>
   <title>별빛 과수원 | Calix Aurora</title>
+  <link rel="stylesheet" href="../assets/aurora-1105/scene.css">
 </head>
 <body class="orchard-page">
   <a class="skip" href="#main">본문으로</a>
@@ -26,7 +28,7 @@
         <a href="./" aria-current="page">별빛 과수원</a>
         <a href="../guide/#starlit-orchard">사용 설명서</a>
       </div>
-    </nav>
+    <div class="site-tools"><button type="button" data-hide-toggle aria-label="공공장소 모드" aria-pressed="false" aria-keyshortcuts="Control+Shift+P Meta+Shift+P"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 4 5v6c0 5 4 9 8 11 4-2 8-6 8-11V5Z"/><path d="m8.5 12 2.3 2.3 4.7-5"/></svg></button></div></nav>
   </header>
   <main id="main" class="frame">
     <section class="orchard-hero" aria-labelledby="orchard-title">
@@ -36,18 +38,17 @@
         <a class="button orchard-visit" href="../aurora/#download">Calix 다운로드 <span aria-hidden="true">→</span></a>
       </div>
       <figure class="orchard-photo-card">
-        <img src="../assets/orchard-group-photo.webp" width="1536" height="1024" alt="밤 과수원에서 클로네가 토마토, 바나나, 키위, 파인애플과 찍은 단체 셀카" fetchpriority="high" decoding="async">
+        <img src="../assets/aurora-1105/orchard-sky.webp" width="1672" height="941" alt="공책을 펴고 종이비행기를 바라보는 짝꿍 토마토" fetchpriority="high" decoding="async">
         <figcaption><img src="../assets/calix.svg" width="19" height="19" alt="">Calix</figcaption>
       </figure>
     </section>
-    <section class="orchard-parade orchard-path" aria-label="클로네와 과일 친구들">
-      <input class="orchard-parade-pause" id="orchard-pause" type="checkbox" aria-label="클로네와 과일 행진 일시 정지">
+    <section class="orchard-parade orchard-path" aria-label="과일 친구들">
+      <input class="orchard-parade-pause" id="orchard-pause" type="checkbox" aria-label="과일 행진 일시 정지">
       <label for="orchard-pause" aria-hidden="true" title="행진 일시 정지 또는 재생"></label>
       <div class="orchard-parade-stage" aria-hidden="true">
         <div class="orchard-parade-line">
           <span class="orchard-step"></span><span class="orchard-step"></span><span class="orchard-step"></span>
           <span class="orchard-step"></span><span class="orchard-step"></span><span class="orchard-step"></span>
-          <span class="orchard-step orchard-step--clone"></span>
         </div>
       </div>
     </section>
@@ -71,7 +72,7 @@
   </main>
   <footer class="frame site-footer">
     <span>© 2026 Lutté Laurent</span>
-    <nav aria-label="보조 메뉴"><a href="../privacy/" data-privacy-dialog>개인정보처리방침</a><a href="../credits/">크레딧</a></nav>
+    <nav aria-label="보조 메뉴"><a data-companion href="/calix-companion/">Calix Companion</a><a href="../privacy/" data-privacy-dialog>개인정보처리방침</a><a href="../credits/">크레딧</a></nav>
   </footer>
 </body>
 </html>

@@ -1,0 +1,44 @@
+/* Calix 1.10.5 — site settings. Character artwork is only loaded from Companion. */
+.mast nav { gap:clamp(14px,2vw,34px) }
+.mast #navlinks {gap:clamp(16px,2.65vw,48px)}
+.site-tools {display:flex;gap:3px;align-items:center}
+.site-tools button {display:grid;place-items:center;width:40px;height:40px;color:#31405c;border-radius:50%;transition:color .2s,background .2s}
+.site-tools button:hover {background:#e8ecf8}
+.site-tools [aria-pressed=true] {color:white;background:#283f9d}
+#site-settings {background:white;color:#17203b;border:0;border-radius:22px;padding:24px;width:min(calc(100% - 32px),400px);box-shadow:0 16px 80px #10173926;margin:auto;max-height:calc(100dvh - 44px)}
+#site-settings::backdrop {background:#08153077;backdrop-filter:blur(8px)}
+#site-settings header,#site-settings a {display:flex;align-items:center;justify-content:space-between}
+#site-settings header {background:transparent;padding:0;position:static;color:inherit}
+#site-settings h2 {font-size:21px;font-weight:760;letter-spacing:-.05em}
+#site-settings header button {width:36px;height:36px;display:grid;place-items:center;border-radius:50%;background:#f2f4fa}
+#site-settings p {margin:18px 0 8px;color:#46536d;font-size:14px;font-weight:700}
+.web-places {display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.web-places button {display:flex;align-items:center;justify-content:center;gap:6px;font-weight:690;font-size:14px;min-height:48px;padding:6px;border-radius:12px;background:#f0f3fa;border:1px solid transparent}
+.web-places [aria-pressed=true] {background:#e7edff;color:#173d97;border-color:#687cdc}
+#site-settings a {padding:18px 0 2px;border-top:1px solid #e0e4ef;margin-top:24px;font-weight:670}
+#site-settings a svg {color:#3751ae}
+:root[data-scene=cottage] .sky {background:#15215e}
+:root[data-scene=cottage] .sky h1 i {color:#ffd4ac}
+:root[data-public] :is([data-illustration],.keyart,.orchard-parade,.orchard-tile,.see-film,.film-poster,#orchard,.theme-screen,.theme-header,.theme-group,.get-art img,.screen,.spot,.pair,.orchard-photo-card,.orchard-feature-icon,.get-art,.extra-frames,.contest-laurel,#themes,.demo-panel .screen,.stardust){display:none!important}
+:root[data-public] .sky {background:linear-gradient(118deg,#182357,#3458a4);min-height:auto;padding-top:30px}
+:root[data-public] .sky-text {padding-block:48px}
+:root[data-public] .demo-panel {grid-template-columns:1fr}
+:root[data-public] .demo-panel[hidden] {display:none}
+:root[data-public] .demo-panel .demo-copy {max-width:660px}
+:root[data-public] .orchard-hero {grid-template-columns:1fr}
+:root[data-public] .get-copy {max-width:600px}
+@media(max-width:970px) and (min-width:731px){
+ .mast nav{gap:12px}.mast #navlinks{gap:13px;font-size:14px}.mast .nav-cta{font-size:14px;padding-inline:14px}
+ .site-tools button{width:34px}.mast .logo{font-size:23px}
+ .sky .keyart{object-position:49% center}
+}
+@media(max-width:730px){
+ .mast nav{gap:8px}.mast .site-tools{margin-left:auto;gap:0}.mast .site-tools button{width:36px}.mast .nav-cta{margin-left:1px}
+ .sky .keyart{object-position:93% center;aspect-ratio:1.15;mask-image:linear-gradient(to bottom,black 54%,transparent 95%)}
+ .sky{padding-top:62vw}
+}
+@media(max-width:398px){
+ .mast nav{gap:4px}.mast .nav-cta{font-size:13px;min-height:34px;padding-inline:11px}.mast .nav-cta svg{display:none}
+ .mast .site-tools button,.mast .menu{width:32px}.mast .logo{font-size:20px;gap:5px}.mast .logo img{width:26px}
+}
+@media(forced-colors:active){.site-tools [aria-pressed=true],.web-places [aria-pressed=true]{outline:2px solid Highlight}}

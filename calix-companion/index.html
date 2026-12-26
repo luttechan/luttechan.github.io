@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <script src="preferences.js" data-host="companion"></script>
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Calix Companion | 클로네와 가나</title>
+  <meta name="description" content="별빛 과수원에서 소꿉집까지. 클로네와 가나의 이야기와 함께 모은 추억을 Calix Companion에서 만나세요.">
+  <meta name="theme-color" content="#111b46">
+  <meta property="og:title" content="Calix Companion">
+  <meta property="og:description" content="클로네와 가나, 별빛 과수원에 찾아온 두 동료.">
+  <meta property="og:image" content="https://luttechan.github.io/calix-companion/media/orchard.webp">
+  <meta property="og:url" content="https://luttechan.github.io/calix-companion/">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://luttechan.github.io/calix-companion/">
+  <link rel="icon" href="media/mark.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/WantedSansVariable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/InstrumentSerif-Italic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="scene.css">
+  <script src="companion.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#cast">동료 소개로</a>
+  <header class="navline">
+    <a class="mark" href="#top"><img src="media/mark.svg" width="38" height="38" alt=""><span>Calix <i>Companion</i></span></a>
+    <button class="menu" type="button" aria-controls="nav" aria-expanded="false" aria-label="메뉴 열기"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+    <nav id="nav" aria-label="주 메뉴">
+      <a href="#cast">동료</a><a href="#story">스토리</a><a href="#gallery">갤러리</a><a href="#archive">기록 보관소</a>
+      <button type="button" data-preferences>설정</button>
+    </nav>
+    <button class="shield" aria-label="공공장소 모드" type="button" data-hide-toggle aria-pressed="false" aria-keyshortcuts="Control+Shift+P Meta+Shift+P"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 4 5v6c0 5 4 9 8 11 4-2 8-6 8-11V5Z"/><path d="m8.5 12 2.3 2.3 4.7-5"/></svg></button>
+    <a class="back" href="/calix/"><span>Calix</span><span>로 돌아가기</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+  </header>
+  <section data-shield><img src="media/calix.svg" alt="" width="48" height="48"><h1>공공장소 모드</h1><a class="cta" href="/calix/">Calix 열기 <svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg></a><button type="button" data-hide-toggle>모드 해제</button></section>
+  <main id="top">
+    <section class="intro" aria-label="Calix Companion">
+      <img class="hero" width="1672" height="941" data-orchard="media/orchard.webp" data-cottage="media/cottage.webp" alt="" fetchpriority="high">
+      <div class="air" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b></div>
+      <div class="lead">
+        <h1><span>Calix</span><i>Companion</i>
+          <svg viewBox="0 0 520 190" fill="none" aria-hidden="true"><path d="M26 176C176 188 455 110 499 37C510 19 473 17 435 26M14 171c38 11 101 0 149-10" stroke="currentColor" stroke-width="1.8"/><path d="M456 85q25-3 28-28 3 25 28 28-25 3-28 28-3-25-28-28M86 169q12-2 14-15 2 13 14 15-12 2-14 15-2-13-14-15" fill="currentColor"/></svg>
+        </h1>
+        <p><span data-word>별빛 과수원</span>에서 만난 두 동료</p>
+        <div class="actions"><a class="cta" href="https://github.com/luttechan/Calix/releases/download/companion-v1.0.1/Calix-Companion-1.0.1-Setup-x64.exe"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 15v5h18v-5M12 3v12m-5-5 5 5 5-5"/></svg>Companion 설치하기</a><button class="open" data-route="home">설치 후 열기 <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg></button></div>
+        <small>Windows x64 <b></b> Calix Aurora 1.10.6 이상 <b></b> 40.72 MiB</small>
+      </div>
+      <div class="switch"><div class="web-places" role="group" aria-label="배경 전환"><button type="button" data-choose="orchard" aria-pressed="true"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 1 4 4 1-4 1-1 4-1-4-4-1 4-1 1-4ZM18 12v4m-2-2h4M4 21h16m-14 0v-5m-3-2a3 3 0 1 0 6 0 3 3 0 1 0-6 0Z"/></svg>별빛 과수원</button><button type="button" data-choose="cottage" aria-pressed="false"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7v11H3ZM10 21v-7h4v7"/></svg>소꿉집</button></div></div>
+      <a class="scroll" href="#cast"><span></span>SCROLL</a>
+    </section>
+    <section id="cast" class="paper">
+      <div class="wrap">
+        <div class="folio"><span>01</span> 동료 <b lang="en">Companions</b></div>
+        <div class="duet">
+          <div class="deck">
+            <button class="frame" aria-label="동료 일러스트 크게 보기" data-zoom="cast"><img width="1672" height="941" alt="" data-picture loading="lazy"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16M4 12h16"/></svg></button>
+            <div class="character" role="group" aria-label="동료 선택">
+              <button data-who="clone" aria-pressed="true"><em>01</em> 클로네</button>
+              <button data-who="gana" aria-pressed="false"><em>02</em> 가나</button>
+            </div>
+          </div>
+          <div class="profile" aria-live="polite">
+            <i lang="en" data-latin>Cloné Laurent</i>
+            <h2 data-name>클로네 로랑</h2>
+            <p data-blurb></p>
+            <button class="underline" data-route="bond">호감도 열기 <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg></button>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="story" class="story">
+      <div class="wrap">
+        <div class="folio"><span>02</span> 스토리 <b lang="en">Story</b></div>
+        <div class="feature">
+          <div>
+            <h2>추억 서랍</h2>
+            <p>첫 만남부터 사과나무 아래에서 보낸 봄까지.<br>서랍 속 물건을 하나씩 꺼내 보세요.</p>
+            <div role="group" class="stops" aria-label="이야기 미리보기">
+              <button data-story="lamp" aria-pressed="true">밤의 책상</button>
+              <button data-story="rain" aria-pressed="false">정류장</button>
+              <button data-story="blossom" aria-pressed="false">사과나무 아래</button>
+            </div>
+            <button class="underline" data-route="story">스토리 열기 <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg></button>
+          </div>
+          <button class="frame" aria-label="추억 삽화 크게 보기" data-zoom="story"><img data-memory width="1672" height="941" alt="" loading="lazy"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16M4 12h16"/></svg></button>
+        </div>
+      </div>
+    </section>
+    <section class="gallery paper" id="gallery">
+      <div class="wrap">
+        <div class="folio"><span>03</span> 갤러리 <b lang="en">Gallery</b></div>
+        <div class="stills"></div>
+        <button class="underline" data-route="gallery">내 갤러리 열기 <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg></button>
+      </div>
+    </section>
+    <section id="archive" class="catalog">
+      <div class="wrap">
+        <div class="folio"><span>04</span> 기록 보관소 <b lang="en">Archive</b></div>
+        <div class="trail">
+          <div>
+            <h2>Calix에서 이어 보기</h2>
+            <p>공부하며 쌓은 호감도, 함께 꾸민 방,<br>마지막으로 읽은 장면을 한곳에서.</p>
+            <div class="stops" role="group" aria-label="실제 화면 선택">
+              <button data-screen="01-lounge" aria-pressed="true">동료</button>
+              <button data-screen="03-bond" aria-pressed="false">호감도</button>
+              <button data-screen="07-archive" aria-pressed="false">기록 보관소</button>
+              <button data-screen="08-settings" aria-pressed="false">설정</button>
+            </div>
+            <button class="underline" data-route="archive">기록 보관소 열기 <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg></button>
+          </div>
+          <button class="frame" aria-label="앱 화면 확대" data-zoom="desk"><img data-screen-preview width="1366" height="768" alt="" loading="lazy"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16M4 12h16"/></svg></button>
+        </div>
+      </div>
+    </section>
+    <section class="get" id="install">
+      <img src="media/mark.svg" width="65" height="65" alt="">
+      <h2>Calix <i>Companion</i></h2>
+      <div class="actions"><a class="cta" href="https://github.com/luttechan/Calix/releases/download/companion-v1.0.1/Calix-Companion-1.0.1-Setup-x64.exe"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 15v5h18v-5M12 3v12m-5-5 5 5 5-5"/></svg>Companion 설치하기</a><button class="open" data-route="home">설치 후 열기 <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg></button></div>
+      <a href="/calix/aurora/#download">Calix Aurora 다운로드 <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+    </section>
+  </main>
+  <footer><span>© 2026 Lutein Studio</span><nav aria-label="하단 메뉴"><a href="/calix/">Calix로 돌아가기</a><a href="/calix/privacy/">개인정보처리방침</a><a href="/calix/credits/">크레딧</a><a href="https://github.com/luttechan/Calix/releases/tag/companion-v1.0.1">1.0.1</a></nav></footer>
+  <dialog id="site-settings" aria-labelledby="config-name">
+    <div class="row"><h2 id="config-name">화면 설정</h2><button data-dismiss aria-label="닫기"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div>
+    <p>미리보기 테마</p><div class="web-places" role="group" aria-label="미리보기 테마"><button type="button" data-choose="orchard" aria-pressed="true"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 1 4 4 1-4 1-1 4-1-4-4-1 4-1 1-4ZM18 12v4m-2-2h4M4 21h16m-14 0v-5m-3-2a3 3 0 1 0 6 0 3 3 0 1 0-6 0Z"/></svg>별빛 과수원</button><button type="button" data-choose="cottage" aria-pressed="false"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7v11H3ZM10 21v-7h4v7"/></svg>소꿉집</button></div>
+    <button class="underline" data-route="settings">앱에서 어시스턴트 설정 <svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg></button>
+  </dialog>
+  <dialog id="opener" aria-labelledby="target-name">
+    <div class="row"><h2 id="target-name">Companion 열기</h2><button data-dismiss aria-label="닫기"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div>
+    <p>Calix Aurora 1.10.6 이상과 Companion이 필요합니다.</p>
+    <a class="cta" id="deep" href="calix-companion://open/home">앱에서 열기 <svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+    <a class="cta" href="https://github.com/luttechan/Calix/releases/download/companion-v1.0.1/Calix-Companion-1.0.1-Setup-x64.exe"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 15v5h18v-5M12 3v12m-5-5 5 5 5-5"/></svg>Companion 설치하기</a>
+    <a class="underline" href="/calix/aurora/#download">Aurora 다운로드 <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+  </dialog>
+  <dialog id="viewer" aria-label="그림 크게 보기">
+    <img alt="" data-large>
+    <div class="row"><button data-prev aria-label="이전 그림"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12H3m6-6-6 6 6 6"/></svg></button><span aria-live="polite"></span><button data-next aria-label="다음 그림"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></button><button data-dismiss aria-label="닫기"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div>
+  </dialog>
+</body>
+</html>
