@@ -13,17 +13,18 @@
   document.addEventListener("keydown", e => {
     if (e.key==="Escape" && menu.getAttribute("aria-expanded")==="true") {expand(false);menu.focus()}
   });
-  const friends = {
-    clone:["클로네 로랑","Cloné Laurent","“이쪽 자리 비워 뒀어. 오늘 한 페이지는 나랑 같이 넘겨.”"],
-    gana:["가나","Gana","“왔어? 초콜릿 녹여서 코코아 만들어 뒀어. 네 잔은 여기.”"]
-  };
   const paths = new Map(Object.entries({
     home:"동료", orchard:"별빛 과수원", story:"스토리", gallery:"갤러리", archive:"기록 보관소",
     settings:"어시스턴트 설정", room:"소꿉집", bond:"호감도", map:"지도",
     "world-end":"적색종말", genesis:"창세", "return-route":"귀환", graduation:"졸업 기록"
   }));
-  let actor="clone", scene="lamp", screen="01-lounge", current=0, slides=[];
-  const stills=[["clone-spring","클로네와 보낸 봄"],["gana-rain","가나와 정류장에서"],["gana-lamp","가나와 밤의 책상"],["clone-blossom","클로네와 사과나무 아래"]];
+  let scene="lamp", screen="companion-lounge", current=0, slides=[];
+  const stills=[
+    ["clone-spring", "사과나무 울타리에서"],
+    ["clone-stars", "별똥별이 지는 밤"],
+    ["clone-recall", "봄날의 일기장"],
+    ["clone-cottage", "잠들기 전"]
+  ];
   const viewer=$("#viewer"), prompt=$("#opener");
   const setImage=(node,key,alt)=>{
     const url="media/"+key+".webp";
@@ -34,13 +35,8 @@
     if(quiet()) {expand(false);return}
     const cottage=document.documentElement.dataset.scene==="cottage";
     $("[data-word]").textContent=cottage?"소꿉집":"별빛 과수원";
-    const [name,english,text]=friends[actor];
-    $("#cast").dataset.actor=actor;
-    $("[data-name]").textContent=name;
-    $("[data-latin]").textContent=english;
-    $("[data-blurb]").textContent=text;
-    setImage($("[data-picture]"),actor+"-hello",name);
-    setImage($("[data-memory]"),actor+"-"+scene,name+" / "+$("[data-story="+scene+"]").textContent);
+    setImage($("[data-picture]"),"clone-hello","클로네 로랑과의 첫 만남");
+    setImage($("[data-memory]"),"clone-"+scene,$("[data-story="+scene+"]").textContent);
     setImage($("[data-screen-preview]"),screen,"Companion "+$("[data-screen='"+screen+"']").textContent);
     if (!$(".stills").children.length) for(const [i,[file,label]] of stills.entries()){
       const b=document.createElement("button");
@@ -58,7 +54,7 @@
   };
   document.addEventListener("calix-preview",paint);
   paint();
-  const groups = {who:v=>actor=v, story:v=>scene=v, screen:v=>screen=v};
+  const groups = {story:v=>scene=v, screen:v=>screen=v};
   for(const [name,update] of Object.entries(groups)){
     const group=many("[data-"+name+"]");
     for(const element of group) element.addEventListener("click",()=>{
@@ -106,10 +102,12 @@
     if(button.dataset.route)open(button.dataset.route);
     const key=button.dataset.zoom;
     if(key===undefined)return;
-    if(key==="cast"||key==="story"){
-      const part=key==="cast"?"hello":scene;
-      slides=Object.entries(friends).map(([id,profile])=>[id+"-"+part,profile[0]]);
-      current=actor==="clone"?0:1;
+    if(key==="cast"){
+      slides=[["clone-hello","클로네 로랑"]];
+      current=0;
+    }else if(key==="story"){
+      slides=many("[data-story]").map(b=>["clone-"+b.dataset.story,b.textContent]);
+      current=slides.findIndex(([k])=>k==="clone-"+scene);
     }else if(key==="desk"){
       slides=many("[data-screen]").map(b=>[b.dataset.screen,b.textContent]);
       current=slides.findIndex(([k])=>k===screen);
