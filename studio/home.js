@@ -58,7 +58,7 @@
     const resources = document.querySelector('#resources');
     const faq = document.querySelector('#faq');
     const count = document.querySelector('#count');
-    const clear = document.querySelectorAll('[data-clear]');
+    const clear = search.querySelector('[data-clear]');
     search.hidden = false;
     const normalize = s => s.normalize('NFKC').toLocaleLowerCase('ko-KR').replace(/[\s·.]+/g, '');
     const matches = (value, words) => words.every(word => normalize(value).includes(word));
@@ -68,10 +68,13 @@
       let links = 0, questions = 0;
       resources.querySelectorAll('.manual').forEach(group => {
         const name = group.querySelector('h3').textContent;
-        const alias = {calix:'캘릭스 오로라 Aurora',companion:'캘릭스 컴패니언',lexift:'렉시프트', 'anv-extended':'Anki 앙키'}[group.id];
+        const alias = {calix:'캘릭스 오로라 Aurora',companion:'캘릭스 컴패니언 확장팩',lexift:'렉시프트', 'anv-extended':'Anki 앙키 AnkiVoice'}[group.id] || '';
         const targets = group.querySelectorAll('a');
         targets.forEach(link => {
-          const extra = link.href.includes('vesper') ? '베스퍼 Vesper iOS iPhone 아이폰' : '';
+          let extra = link.href.includes('vesper') ? '베스퍼 Vesper iOS iPhone 아이폰' : '';
+          if (link.textContent.includes('배포 버전') || link.href.includes('#install')) extra += ' 설치 다운로드';
+          if (group.id === 'lexift' && link.textContent === '사용 설명서') extra += ' 한글 발음 변환 일본어 중국어 러시아어';
+          if (link.textContent === '오류 제보') extra += ' 오류를 발견 버그 신고';
           link.hidden = !matches(name + alias + link.textContent + extra, words);
           if (!link.hidden) links++;
         });
@@ -84,14 +87,14 @@
       faq.hidden = !questions;
       resources.hidden = !links;
       document.querySelector('#empty').hidden = Boolean(links + questions);
-      search.querySelector('[data-clear]').hidden = !query;
+      clear.hidden = !input.value;
       count.textContent = query ? '검색 결과 ' + (links + questions) + '건' : '';
     }
-    clear.forEach(button => button.addEventListener('click', () => {
+    clear.addEventListener('click', () => {
       input.value = '';
       update();
       input.focus();
-    }));
+    });
     input.addEventListener('input', update);
     window.addEventListener('pageshow', update);
     update();
@@ -110,9 +113,16 @@
       if (option) select.value = option.value;
     }
     function updateMail() {
-      const subject = '[' + (product.value ? product.selectedOptions[0].text : 'Lutein Studio') + '] ' + topic.selectedOptions[0].text;
-      link.href = address.href + '?subject=' + encodeURIComponent(subject);
-      document.querySelector('#tech').hidden = topic.value !== 'tech';
+      const type = topic.selectedOptions[0].text;
+      const project = product.value ? product.selectedOptions[0].text : '';
+      const subject = '[' + (project || 'Lutein Studio') + '] ' + type;
+      const technical = topic.value === 'tech';
+      const fields = ['문의 유형 | ' + type];
+      if (project) fields.push('관련 프로젝트 | ' + project);
+      if (technical) fields.push('', '제품 버전', '운영체제', '문제 발생 과정');
+      fields.push('', '문의 내용', '');
+      link.href = address.href + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(fields.join('\r\n'));
+      document.querySelector('#tech').hidden = !technical;
     }
     [topic, product].forEach(el => el.addEventListener('change', updateMail));
     window.addEventListener('pageshow', updateMail);
