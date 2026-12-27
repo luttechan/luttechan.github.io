@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="2026년 운행망부터 2040년까지 공개된 계획을 연도별로 비교하는 전국 도시·광역철도 노선도입니다.">
+<title>전국 지하철 노선도 · 2040</title>
+<link rel="icon" href="./mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./style.css">
+<script src="./network.js" defer></script>
+<script src="./projects.js" defer></script>
+<script src="./sources.js" defer></script>
+<script src="./draw.js" defer></script>
+<script src="./palette.js" defer></script>
+<script src="./curves.js" defer></script>
+<script src="./regions.js" defer></script>
+<script src="./capital.js" defer></script>
+<script src="./paint.js" defer></script>
+<script src="./app.js" defer></script>
+</head>
+<body>
+<header class="top">
+  <div class="identity"><a href="./" aria-label="전국 지하철 노선도 초기 화면"><img src="./mark.svg" width="37" height="37" alt=""><h1>전국 지하철 노선도</h1></a><span class="beta">BETA</span></div>
+  <nav aria-label="권역 선택" id="regions"></nav>
+  <div class="top-actions">
+    <button id="share" class="btn clear" aria-label="현재 화면 공유" title="현재 화면 공유"><i data-icon="share"></i><span>공유</span></button>
+    <button id="save" class="btn blue" aria-label="노선도 저장" title="노선도 저장"><i data-icon="download"></i><span>노선도 저장</span></button>
+  </div>
+</header>
+<main>
+  <div class="shade" id="shade" hidden></div>
+  <aside class="rail" id="rail" aria-label="노선도 설정">
+    <div class="handle"><button id="sheetClose" aria-label="설정 닫기"><i data-icon="close"></i></button></div>
+    <div class="search-block">
+      <label class="search-box" for="search">
+        <i data-icon="search"></i><input id="search" type="search" placeholder="역 또는 노선 검색" autocomplete="off" spellcheck="false" aria-label="전국 역 또는 노선 검색" aria-controls="searchResults">
+        <kbd>/</kbd><button type="button" id="clearSearch" title="검색 지우기" hidden><i data-icon="xCircle"></i></button>
+      </label>
+    </div>
+    <div class="search-content" id="searchResults" hidden></div>
+    <div class="settings" id="settings">
+      <section class="year-block">
+        <div class="row"><h2>기준 연도</h2><div class="year-links"><button id="schedule" class="link"><i data-icon="calendar"></i>사업 일정</button><button id="resetYear" class="link"><i data-icon="reset"></i>현재로</button></div></div>
+        <div class="year-row">
+          <div><output id="yearValue" for="year">2040</output><span>년</span></div>
+          <div class="steps"><button id="prev" aria-label="1년 전" title="1년 전"><i data-icon="left"></i></button><button id="next" aria-label="1년 후" title="1년 후"><i data-icon="right"></i></button></div>
+        </div>
+        <div class="slider">
+          <div class="ticks" aria-hidden="true"></div>
+          <input type="range" id="year" min="2026" max="2040" step="1" value="2040" aria-label="기준 연도">
+        </div>
+        <div class="year-ticks"><button data-year="2026">2026</button><button data-year="2030">2030</button><button data-year="2035">2035</button><button data-year="2040">2040</button></div>
+      </section>
+      <section class="layers">
+        <div class="row"><h2>표시 설정</h2><button id="legendInfo" class="mini" aria-label="표시 기준 안내" title="표시 기준 안내"><i data-icon="info"></i></button></div>
+        <label><i class="sample solid"></i>운행 중<small id="actualCount"></small><input type="checkbox" role="switch" id="open" checked></label>
+        <label><i class="sample dash"></i>개통 계획<small id="futureCount"></small><input type="checkbox" role="switch" id="future" checked></label>
+        <label><i class="sample dot"></i>시기 미정<small id="laterCount"></small><input type="checkbox" role="switch" id="uncertain"></label>
+      </section>
+      <div class="line-heading row">
+        <h2>노선 목록 <span id="count"></span></h2>
+        <button id="sort" class="link" aria-label="노선 정렬 바꾸기"><span>기본순</span><i data-icon="sort"></i></button>
+      </div>
+      <div class="line-list" id="list" aria-label="노선 및 사업 선택"></div>
+    </div>
+    <article class="detail" id="detail" aria-label="선택 정보" hidden></article>
+    <footer><button id="guide"><i data-icon="book"></i>이용 안내 및 출처<i data-icon="right"></i></button></footer>
+  </aside>
+  <section id="board" aria-label="지하철 노선도" tabindex="0">
+    <button id="fold" aria-label="설정 접기" aria-expanded="true" title="설정 접기"><i data-icon="left"></i></button>
+    <div id="mobileDock">
+      <button id="showPanel"><i data-icon="sliders"></i> <span id="mobileYear"></span>년 <i data-icon="down"></i></button>
+      <button id="mobileFind"><i data-icon="search"></i> 역 · 노선 검색</button>
+    </div>
+    <div id="stage">
+      <svg id="drawing" role="group" xmlns="http://www.w3.org/2000/svg" aria-label="권역별 주요 역과 노선"></svg>
+    </div>
+    <div class="map-footer">
+      <div class="key">
+        <span><i class="ordinary"></i>일반역</span>
+        <span><i class="junction"></i>환승역</span>
+        <span class="plan-key"><i class="sample dash"></i>계획 구간</span>
+        <span id="optionalKey" hidden><i class="sample dot"></i>시기 미정</span>
+      </div>
+      <div class="map-actions">
+        <button id="enToggle" title="영문 역명 함께 표시" aria-pressed="false">한·영</button>
+        <div class="group scale-controls">
+          <button id="minus" title="축소" aria-label="축소"><i data-icon="minus"></i></button>
+          <button id="percent" title="화면에 맞추기" aria-label="기본 배율로">100%</button>
+          <button id="plus" title="확대" aria-label="확대"><i data-icon="plus"></i></button>
+        </div>
+        <div class="group">
+          <button id="orient" hidden title="노선도 방향 바꾸기" aria-label="노선도 방향 바꾸기"><i data-icon="rotate"></i></button>
+          <button id="fit" title="가운데 맞추기" aria-label="가운데 맞추기"><i data-icon="fit"></i></button>
+          <button id="fullscreen" title="전체 화면" aria-label="전체 화면"><i data-icon="full"></i></button>
+        </div>
+      </div>
+    </div>
+    <button class="focus-close" id="unfocus" hidden></button>
+    <div id="tooltip" hidden></div>
+    <div id="empty" class="empty" hidden><strong>표시할 노선이 없습니다</strong><span>연도나 표시 설정을 바꿔 보세요.</span><button id="restore" class="btn blue">전체 노선 보기</button></div>
+    <div role="status" id="notice" hidden></div>
+  </section>
+</main>
+<dialog id="modal" aria-labelledby="modalTitle">
+  <div class="modal-top"><h2 id="modalTitle"></h2><button id="dismiss" aria-label="닫기"><i data-icon="close"></i></button></div>
+  <div id="modalContent"></div>
+</dialog>
+<noscript>이 노선도는 JavaScript를 켜야 작동합니다.</noscript>
+</body>
+</html>
