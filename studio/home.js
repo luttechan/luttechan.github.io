@@ -1,60 +1,133 @@
-const works = document.querySelector('.works');
-const views = document.querySelector('.views');
-views.hidden = false;
-for (const button of views.querySelectorAll('button')) {
-  button.addEventListener('click', () => {
-    works.dataset.layout = button.dataset.mode;
-    for (const option of views.querySelectorAll('button')) {
-      option.setAttribute('aria-pressed', String(option === button));
-    }
+(() => {
+  const toggle = document.querySelector('.toggle');
+  const header = toggle.closest('header');
+  const menu = document.querySelector('#global');
+  const small = matchMedia('(max-width: 980px)');
+  const setOpen = (open, restore = false) => {
+    toggle.setAttribute('aria-expanded', String(open));
+    toggle.firstChild.textContent = open ? '닫기' : '메뉴';
+    menu.hidden = small.matches && !open;
+    if (restore && !toggle.hidden) toggle.focus();
+  };
+  function reset() {
+    toggle.hidden = !small.matches;
+    setOpen(false, small.matches && menu.contains(document.activeElement));
+  }
+  reset();
+  header.classList.add('enhanced');
+  small.addEventListener('change', reset);
+  toggle.addEventListener('click', () => setOpen(menu.hidden, !menu.hidden));
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && small.matches && !menu.hidden) setOpen(false, true);
   });
-}
+  document.addEventListener('click', event => {
+    if (small.matches && !menu.hidden && !header.contains(event.target)) setOpen(false, !event.target.closest('a, button, input, select'));
+  });
+  header.addEventListener('focusout', event => {
+    if (event.relatedTarget && !header.contains(event.relatedTarget)) setOpen(false);
+  });
+  window.addEventListener('pageshow', reset);
 
-const player = document.querySelector('#player');
-const video = player.querySelector('video');
-const contact = document.querySelector('#contact');
-const copy = contact.querySelector('.copy');
-const address = contact.querySelector('.email');
+  for (const img of document.querySelectorAll('main img')) {
+    function fallback() {
+      img.hidden = true;
+      const art = img.closest('.art');
+      if (art && !art.classList.contains('laminae')) art.hidden = true;
+      const label = img.closest('.screen')?.querySelector('.fallback');
+      if (label) label.hidden = false;
+    }
+    img.addEventListener('error', fallback, {once:true});
+    if (img.complete && !img.naturalWidth) fallback();
+  }
 
-function enableDialog(dialog, selector, onOpen) {
-  if (!dialog.showModal) return;
-  for (const link of document.querySelectorAll(selector)) {
-    link.addEventListener('click', event => {
-      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-      event.preventDefault();
-      dialog.showModal();
-      onOpen();
+  const filter = document.querySelector('.filters');
+  if (filter) {
+    filter.hidden = false;
+    const options = filter.querySelectorAll('button');
+    const rows = document.querySelectorAll('li[data-category]');
+    options.forEach(option => option.addEventListener('click', () => {
+      const chosen = option.dataset.filter;
+      options.forEach(button => button.setAttribute('aria-pressed', String(button === option)));
+      rows.forEach(row => row.hidden = chosen !== '전체' && row.dataset.category !== chosen);
+    }));
+  }
+
+  const input = document.querySelector('#search');
+  if (input) {
+    const search = document.querySelector('.lookup');
+    const resources = document.querySelector('#resources');
+    const faq = document.querySelector('#faq');
+    const count = document.querySelector('#count');
+    const clear = document.querySelectorAll('[data-clear]');
+    search.hidden = false;
+    const normalize = s => s.normalize('NFKC').toLocaleLowerCase('ko-KR').replace(/[\s·.]+/g, '');
+    const matches = (value, words) => words.every(word => normalize(value).includes(word));
+    function update() {
+      const query = input.value.trim();
+      const words = query ? query.split(/\s+/).map(normalize) : [];
+      let links = 0, questions = 0;
+      resources.querySelectorAll('.manual').forEach(group => {
+        const name = group.querySelector('h3').textContent;
+        const alias = {calix:'캘릭스 오로라 Aurora',companion:'캘릭스 컴패니언',lexift:'렉시프트', 'anv-extended':'Anki 앙키'}[group.id];
+        const targets = group.querySelectorAll('a');
+        targets.forEach(link => {
+          const extra = link.href.includes('vesper') ? '베스퍼 Vesper iOS iPhone 아이폰' : '';
+          link.hidden = !matches(name + alias + link.textContent + extra, words);
+          if (!link.hidden) links++;
+        });
+        group.hidden = ![...targets].some(link => !link.hidden);
+      });
+      faq.querySelectorAll('details').forEach(item => {
+        item.hidden = !matches(item.textContent, words);
+        if (!item.hidden) questions++;
+      });
+      faq.hidden = !questions;
+      resources.hidden = !links;
+      document.querySelector('#empty').hidden = Boolean(links + questions);
+      search.querySelector('[data-clear]').hidden = !query;
+      count.textContent = query ? '검색 결과 ' + (links + questions) + '건' : '';
+    }
+    clear.forEach(button => button.addEventListener('click', () => {
+      input.value = '';
+      update();
+      input.focus();
+    }));
+    input.addEventListener('input', update);
+    window.addEventListener('pageshow', update);
+    update();
+  }
+
+  const topic = document.querySelector('#topic');
+  if (topic) {
+    const product = document.querySelector('#product');
+    const link = document.querySelector('#mail');
+    const address = document.querySelector('.address');
+    const copy = document.querySelector('#copy');
+    const status = document.querySelector('#copied');
+    const params = new URLSearchParams(location.search);
+    for (const [select, key] of [[topic, 'type'], [product, 'product']]) {
+      const option = [...select.options].find(el => el.value === params.get(key));
+      if (option) select.value = option.value;
+    }
+    function updateMail() {
+      const subject = '[' + (product.value ? product.selectedOptions[0].text : 'Lutein Studio') + '] ' + topic.selectedOptions[0].text;
+      link.href = address.href + '?subject=' + encodeURIComponent(subject);
+      document.querySelector('#tech').hidden = topic.value !== 'tech';
+    }
+    [topic, product].forEach(el => el.addEventListener('change', updateMail));
+    window.addEventListener('pageshow', updateMail);
+    document.querySelector('.choices').hidden = false;
+    updateMail();
+    copy.hidden = false;
+    copy.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(address.textContent);
+        status.textContent = '주소를 복사했습니다.';
+      } catch {
+        const selection = window.getSelection();
+        if (selection) selection.selectAllChildren(address);
+        status.textContent = '자동 복사가 되지 않았습니다. 주소를 직접 복사해 주세요.';
+      }
     });
   }
-  dialog.querySelector('[data-close]').addEventListener('click', () => dialog.close());
-  dialog.addEventListener('click', event => {
-    if (event.target !== dialog) return;
-    const box = dialog.getBoundingClientRect();
-    if (event.clientX < box.left || event.clientX > box.right ||
-        event.clientY < box.top || event.clientY > box.bottom) dialog.close();
-  });
-}
-
-enableDialog(player, '.film', () => {
-  video.play().catch(() => {
-    // Keep native controls available when playback requires another gesture.
-    if (player.open) video.focus();
-  });
-});
-player.addEventListener('close', () => {
-  video.pause();
-  video.currentTime = 0;
-});
-enableDialog(contact, '[data-contact]', () => {
-  copy.textContent = '주소 복사';
-});
-copy.addEventListener('click', async () => {
-  try {
-    await navigator.clipboard.writeText(address.textContent);
-    copy.textContent = '복사 완료';
-  } catch {
-    const selection = window.getSelection();
-    selection.selectAllChildren(address);
-    copy.textContent = '주소 선택됨';
-  }
-});
+})();
