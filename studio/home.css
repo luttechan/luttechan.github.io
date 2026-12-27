@@ -71,6 +71,21 @@ p { text-wrap: pretty }
 .line:hover, .return:hover { color: var(--ink); text-decoration-thickness: 2px }
 .button:hover { background: var(--ink) }
 
+/* Product artwork sits beside a text label at every size. */
+.product-name { display: inline-flex; align-items: center; gap: .48em; max-width: 100%; vertical-align: middle }
+.product-name > span { min-width: 0 }
+.product-mark { flex: none; width: var(--mark-size, 1.6em); height: var(--mark-size, 1.6em); object-fit: contain }
+.product-mark[src$="vesper-icon.webp"] { border-radius: 22% }
+.intro h1 .product-name { --mark-size: 1.2em; gap: .32em }
+.feature-text > .product-mark { --mark-size: clamp(52px, 5vw, 72px); margin-bottom: 18px }
+.rows strong .product-name { --mark-size: 1.5em; gap: .65em }
+.column h1 > .product-mark { --mark-size: 1.24em; margin-bottom: .38em }
+.prose > a:has(.product-name) { display: inline-block; margin-bottom: .72em; font-weight: 660; font-size: 1.15em }
+.prose > a .product-name > span, .actions .product-name > span { text-decoration: underline; text-underline-offset: .24em }
+.actions .product-name { --mark-size: 1.48em; color: var(--accent); font-weight: 670; padding-block: 9px }
+.actions a:hover .product-name { color: var(--ink) }
+.prose > a:hover { color: var(--accent) }
+
 /* Masthead and stage share the flat crimson from the Vesper title plate. */
 .mast, .hero, .call, .sample { color: var(--ivory); background-color: var(--crimson) }
 .mast { position: relative; z-index: 5 }
@@ -79,7 +94,7 @@ p { text-wrap: pretty }
 .top { min-height: 88px; justify-content: space-between; gap: 22px }
 .home .top { border-bottom: 1px solid #fff9f44d }
 .brand { flex-shrink: 0; width: fit-content; gap: 9px; font-size: clamp(1.42rem,2.05vw,1.875rem); font-weight: 665; letter-spacing: -.054em; line-height: 1.1; white-space: nowrap }
-.brand span {
+.brand span, .studio-sign {
   width: 1.86em;
   aspect-ratio: 1.18;
   margin-left: -.13em;
@@ -87,6 +102,7 @@ p { text-wrap: pretty }
   mask: url(mark.png) center / contain no-repeat;
   -webkit-mask: url(mark.png) center / contain no-repeat;
 }
+.studio-sign { display: block; width: clamp(54px, 5vw, 74px); color: var(--crimson); margin: 0 0 18px -.3em }
 .top nav { gap: clamp(18px,2.45vw,42px); font-size: clamp(.958rem,1.18vw,1.0625rem); font-weight: 650 }
 .nav-link { display: flex; align-items: center; min-height: 46px }
 .nav-link:hover, .nav-link[aria-current], footer a:not(.brand):hover { text-decoration: underline; text-underline-offset: .4em }
@@ -102,8 +118,7 @@ p { text-wrap: pretty }
 .hero { position: relative; isolation: isolate; overflow: hidden }
 .hero .split { padding-block: clamp(74px,7.1vw,112px) clamp(92px,8vw,132px) }
 .lead { container-type: inline-size; min-width: 0 }
-.lead .eyebrow, .call .eyebrow { color: inherit }
-.lead .eyebrow { font-size: clamp(.8rem,1.04vw,.9375rem); line-height: 1.5; letter-spacing: .084em }
+.lead .eyebrow { color: inherit; font-size: clamp(.8rem,1.04vw,.9375rem); line-height: 1.5; letter-spacing: .084em }
 .lead h1 { font-size: clamp(2.125rem,4.15vw,3.75rem); font-size: clamp(2.125rem,11.73cqw,3.875rem); margin-block: 24px; line-height: 1.32; letter-spacing: -.065em; font-weight: 660 }
 .lead p { max-width: 26em; font-weight: 540; line-height: 1.8; letter-spacing: -.027em }
 .lead .button, .call .button { color: var(--accent); background: var(--ivory) }
@@ -152,7 +167,6 @@ p { text-wrap: pretty }
 .portfolio > .actions a, .catalog > .actions a { font-size: 1.0625rem }
 .stories { padding-block: var(--rhythm) }
 .portfolio + .stories { padding-top: 0 }
-.stories .head + p { margin-top: -20px; margin-bottom: 2.3em; color: var(--muted) }
 .stories .actions { justify-content: flex-end }
 .rows { list-style: none; padding: 0; border-top: 1px solid var(--ink) }
 .rows li { border-bottom: 1px solid var(--line) }
@@ -162,12 +176,11 @@ time, .rows small, .byline { font-size: .9375rem; color: var(--muted); font-vari
 .rows strong { font-size: clamp(1.05rem,1.65vw,1.42rem); line-height: 1.5; font-weight: 640; letter-spacing: -.036em }
 .rows a:hover strong { color: var(--accent) }
 .about { background: #ebe8e2; padding-block: var(--rhythm) }
-.about .split { align-items: start; grid-template-columns: 1fr 1fr }
+.about .split { grid-template-columns: 1fr 1fr }
 .about h2, .call h2 { font: 650 clamp(2rem,3vw,2.85rem)/1.4 var(--serif); letter-spacing: -.062em }
 .about h2 { max-width: 12em }
 .about p { max-width: 31em }
 .call .wrap { display: flex; align-items: center; justify-content: space-between; gap: 36px; padding-block: clamp(58px,6vw,86px) }
-.call p { max-width: 38em; margin-top: 16px }
 .call .button { flex-shrink: 0 }
 
 /* Long-form reading and product pages */
@@ -219,7 +232,9 @@ dd { font-weight: 620 }
 #count { display: block; min-height: 28px; margin-top: 8px; font-size: .94rem; color: var(--muted) }
 #empty { min-height: 240px }
 #empty button { margin-top: 22px }
-.manual { display: grid; grid-template-columns: minmax(200px, 26%) 1fr; align-items: baseline; gap: 12px; border-top: 1px solid var(--line); padding-block: 25px }
+.manual { display: grid; grid-template-columns: minmax(248px, 26%) 1fr; align-items: start; gap: 12px; border-top: 1px solid var(--line); padding-block: 25px }
+.manual h3 { display: flex; align-items: center; min-height: 42px }
+.manual .product-name { --mark-size: 36px }
 .manual > div { display: flex; flex-wrap: wrap; gap: 0 26px }
 .manual .line { color: var(--ink); text-decoration: none }
 .manual .line:hover { color: var(--accent); text-decoration: underline }
@@ -251,14 +266,18 @@ details .line { margin-block: 9px 26px }
 .contact-layout p { color: var(--muted); font-size: 1rem }
 #tech { margin-bottom: 15px }
 .sample { padding: clamp(40px, 6vw, 95px) 15px; display: grid; place-items: center }
-.logos, .logos a { display: flex; align-items: center; flex-wrap: wrap; gap: 23px }
-.logos a { gap: 12px; font-weight: 690 }
+.logos { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 28px 20px }
+.logos a { display: flex; align-items: center; width: fit-content; max-width: 100%; font-weight: 690 }
+.logos .product-name { --mark-size: clamp(44px, 4vw, 56px); gap: .78em }
+.logos a:hover { color: var(--accent); text-decoration: underline; text-underline-offset: .26em }
 
 /* Common directory */
 footer { background: var(--ink); color: var(--ivory) }
 .directory { display: grid; grid-template-columns: 1fr 2.3fr; gap: clamp(32px,5vw,78px); padding-block: 72px }
 .directory p { font-size: .91rem; line-height: 1.7; letter-spacing: -.012em; color: #ccc9c8; margin-top: 20px }
-.directory nav { display: grid; grid-template-columns: 1fr 1.15fr 1.38fr 1fr; gap: 20px }
+.directory nav { display: grid; grid-template-columns: 1fr 1.24fr 1.38fr 1fr; gap: 20px }
+.directory nav .product-name { --mark-size: 20px; gap: 7px }
+.directory nav a:hover .product-name > span { color: var(--ivory); text-decoration: underline; text-underline-offset: .27em }
 .directory nav a { display: block; width: fit-content; font-size: .9375rem; line-height: 1.5; letter-spacing: -.02em; padding-block: 7px; color: #d5d1cf }
 .directory nav .group-title { font-weight: 680; font-size: 1rem; color: var(--ivory); margin-bottom: .55em }
 .legal { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 24px; border-top: 1px solid #555356; font-size: .875rem; color: #ccc9c8 }
@@ -297,6 +316,7 @@ footer { background: var(--ink); color: var(--ivory) }
   .lead .button { margin-top: 26px }
   .lead .eyebrow { letter-spacing: .018em; font-size: .8rem }
   .feature > a { grid-template-columns: 1.05fr .95fr; gap: 35px }
+  .feature-text > .product-mark { --mark-size: 45px; margin-bottom: 12px }
   .feature :is(h2,h3) { font-size: 1.84rem }
   .feature p { margin-top: 11px }
   .feature .line { margin-top: 15px }
@@ -319,6 +339,9 @@ footer { background: var(--ink); color: var(--ivory) }
   .screen::before { inset: -30% -26% -50% 20% }
   .head { margin-bottom: 26px }
   .feature > a { gap: 24px; padding-block: 30px 26px }
+  .feature-text:has(> .product-mark:not([hidden])) { display: grid; grid-template-columns: auto minmax(0,1fr); align-items: center; column-gap: 12px }
+  .feature-text > .product-mark { --mark-size: clamp(38px,10vw,48px); margin-bottom: 0 }
+  .feature-text p, .feature-text .line { grid-column: 1 / -1; justify-self: start }
   .feature :is(h2,h3) { font-size: clamp(1.68rem,6.5vw,2.4rem) }
   .feature small + :is(h2,h3) { margin-top: 7px }
   .feature p { margin-top: 10px }
@@ -333,10 +356,10 @@ footer { background: var(--ink); color: var(--ivory) }
   .rows li a { grid-template-columns: auto 1fr; gap: 7px 14px; padding-block: 19px }
   .rows strong { grid-column: 1 / -1 }
   .rows time, .rows small { font-size: .875rem }
-  .stories .head + p { margin-top: -11px; margin-bottom: 22px }
   .intro { padding-block: 43px 36px }
   .intro p { margin-top: 18px }
   .intro h1 { font-size: clamp(2.125rem,7vw,3.1rem) }
+  .intro h1 .product-name { font-size: clamp(1.76rem, 8vw, 3.1rem) }
   .chapter h2 { font-size: 1.62rem }
   .chapter { padding-block: 38px }
   .chapter:last-child { padding-bottom: 60px }
@@ -353,10 +376,13 @@ footer { background: var(--ink); color: var(--ivory) }
   .contact-layout { padding-top: 34px; gap: 34px }
   .contact-layout h2 { margin-bottom: 12px }
   .directory { padding-block: 52px; gap: 32px }
-  .directory nav { grid-template-columns: 1fr 1fr; gap: 24px 16px }
+  .directory nav { grid-template-columns: .86fr 1.14fr; gap: 24px 16px }
   .directory nav a { font-size: .9rem; padding-block: 9px }
   .directory nav .group-title { margin-bottom: 2px }
   .legal { flex-direction: column-reverse; align-items: flex-start }
+}
+@media (max-width: 530px) {
+  .logos { grid-template-columns: 1fr; gap: 18px }
 }
 @media (max-width: 369px) {
   .lead .eyebrow { font-size: .76rem; letter-spacing: .01em }

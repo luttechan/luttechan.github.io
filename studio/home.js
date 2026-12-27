@@ -28,7 +28,7 @@
   });
   window.addEventListener('pageshow', reset);
 
-  for (const img of document.querySelectorAll('main img')) {
+  for (const img of document.querySelectorAll('main img, footer img')) {
     function fallback() {
       img.hidden = true;
       const art = img.closest('.art');
