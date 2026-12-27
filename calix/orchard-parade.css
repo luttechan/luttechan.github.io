@@ -1,7 +1,7 @@
 @font-face {
-  font-family: "Orchard Pixel";
-  src: url("assets/orchard-title.woff2") format("woff2");
-  font-weight: 700;
+  font-family: "Orchard Sans";
+  src: url("assets/aurora-198/WantedSansVariable.woff2") format("woff2");
+  font-weight: 100 1000;
   font-display: swap;
 }
 
@@ -21,7 +21,7 @@
   margin: 0;
   padding-inline: 2.6rem;
   color: #fff0c9;
-  font: 700 clamp(.875rem, 2.1vw, 1.125rem)/1.45 "Orchard Pixel", monospace;
+  font: 700 clamp(.875rem, 2.1vw, 1.125rem)/1.45 "Orchard Sans", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
   text-wrap: balance;
 }
 .orchard-parade h2 a { display: inline-block; border-radius: .25rem; }

@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
   <meta charset="utf-8">
-  <script src="preferences.js" data-host="companion"></script>
+  <script src="preferences.js?v=sky2" data-host="companion"></script>
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <title>Calix Companion | 오늘도 너의 궤도에서.</title>
   <meta name="description" content="오늘도 너의 궤도에서. 클로네 로랑과 리제트 로셰, 두 사람의 추억 서랍과 외전 「리제트 로셰는 퇴근하고 싶다!」">
@@ -24,8 +24,9 @@
   <link rel="preload" as="font" type="font/woff2" href="fonts/SUITE-Variable.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff" href="fonts/Dunggeunmiso-B.woff" crossorigin>
   <link rel="stylesheet" href="fonts/companion-type.css?v=codex5">
-  <script src="companion.js?v=codex5" defer></script>
+  <script src="companion.js?v=sky2" defer></script>
   <script src="comedy.js?v=orb1" defer></script>
+  <link rel="stylesheet" href="/calix/assets/aurora-1105/scene.css?v=sky2">
 </head>
 <body>
   <a class="skip" href="#cast">동료 소개로</a>
@@ -34,12 +35,12 @@
     <button class="menu" type="button" aria-controls="nav" aria-expanded="false" aria-label="메뉴 열기"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
     <nav id="nav" aria-label="주 메뉴">
       <a href="#cast">동료</a><a href="wiki/">위키</a><a href="#story">스토리</a><a href="#comedy">블랙코미디</a><a href="#gallery">갤러리</a><a href="#archive">기록</a>
-      <button type="button" data-preferences>설정</button>
+      
     </nav>
-    <button class="shield" aria-label="공공장소 모드" type="button" data-hide-toggle aria-pressed="false" aria-keyshortcuts="Control+Shift+P Meta+Shift+P"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 4 5v6c0 5 4 9 8 11 4-2 8-6 8-11V5Z"/><path d="m8.5 12 2.3 2.3 4.7-5"/></svg></button>
-    <a class="back" href="/calix/"><span>Calix</span><span>로 돌아가기</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+
+    <a class="sibling" aria-label="Calix" href="/calix/"><img src="/calix/assets/calix.svg" width="28" height="28" alt="">Calix</a>
   </header>
-  <section data-shield><img src="media/calix.svg" alt="" width="48" height="48"><h1>공공장소 모드</h1><a class="cta" href="/calix/">Calix 열기 <svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg></a><button type="button" data-hide-toggle>모드 해제</button></section>
+
   <main id="top">
     <section class="intro" aria-label="Calix Companion">
       <img class="hero" width="1672" height="941" data-orchard="media/orbit-orchard.webp" data-cottage="media/orbit-cottage.webp" alt="" fetchpriority="high">
@@ -53,7 +54,7 @@
         <div class="actions"><a class="cta" href="https://github.com/luttechan/Calix/releases/download/companion-v1.0.2/Calix-Companion-1.0.2-Setup-x64.exe"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 15v5h18v-5M12 3v12m-5-5 5 5 5-5"/></svg>Companion 설치하기</a><button class="open" data-route="home">설치 후 열기 <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg></button></div>
         <small>Windows x64 <b></b> Calix Aurora 1.10.7 이상 <b></b> v1.0.2&nbsp; (40.72 MiB)</small>
       </div>
-      <div class="switch"><div class="web-places" role="group" aria-label="배경 전환"><button type="button" data-choose="orchard" aria-pressed="true"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 1 4 4 1-4 1-1 4-1-4-4-1 4-1 1-4ZM18 12v4m-2-2h4M4 21h16m-14 0v-5m-3-2a3 3 0 1 0 6 0 3 3 0 1 0-6 0Z"/></svg>별빛 과수원</button><button type="button" data-choose="cottage" aria-pressed="false"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7v11H3ZM10 21v-7h4v7"/></svg>소꿉집</button></div></div>
+      
       <a class="scroll" href="#cast"><span></span>SCROLL</a>
     </section>
     <section id="cast" class="paper">
@@ -210,12 +211,8 @@
       <a href="/calix/aurora/#download">Calix Aurora 다운로드 <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
     </section>
   </main>
-  <footer><span>© 2026 Lutein Studio</span><nav aria-label="하단 메뉴"><a href="/calix/">Calix로 돌아가기</a><a href="/calix/privacy/">개인정보처리방침</a><a href="/calix/credits/">크레딧</a><a href="https://github.com/luttechan/Calix/releases/tag/companion-v1.0.2">1.0.2</a></nav></footer>
-  <dialog id="site-settings" aria-labelledby="config-name">
-    <div class="row"><h2 id="config-name">화면 설정</h2><button data-dismiss aria-label="닫기"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div>
-    <p>미리보기 테마</p><div class="web-places" role="group" aria-label="미리보기 테마"><button type="button" data-choose="orchard" aria-pressed="true"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 1 4 4 1-4 1-1 4-1-4-4-1 4-1 1-4ZM18 12v4m-2-2h4M4 21h16m-14 0v-5m-3-2a3 3 0 1 0 6 0 3 3 0 1 0-6 0Z"/></svg>별빛 과수원</button><button type="button" data-choose="cottage" aria-pressed="false"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7v11H3ZM10 21v-7h4v7"/></svg>소꿉집</button></div>
-    <button class="underline" data-route="settings">앱에서 어시스턴트 설정 <svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg></button>
-  </dialog>
+  <footer><span>© 2026 Lutein Studio</span><nav aria-label="하단 메뉴"><button type="button" data-route="settings">앱에서 어시스턴트 설정</button><a href="/calix/">Calix로 돌아가기</a><a href="/calix/privacy/">개인정보처리방침</a><a href="/calix/credits/">크레딧</a><a href="https://github.com/luttechan/Calix/releases/tag/companion-v1.0.2">1.0.2</a></nav></footer>
+  <div class="scene-dock"><div class="scene-options" role="group" aria-label="배경 전환"><button type="button" data-choose="orchard" aria-pressed="true"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 1 4 4 1-4 1-1 4-1-4-4-1 4-1 1-4ZM18 12v4m-2-2h4M4 21h16m-14 0v-5m-3-2a3 3 0 1 0 6 0 3 3 0 1 0-6 0Z"/></svg>별빛 과수원</button><button type="button" data-choose="cottage" aria-pressed="false"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7v11H3ZM10 21v-7h4v7"/></svg>소꿉집</button></div></div>
   <dialog id="opener" aria-labelledby="target-name">
     <div class="row"><h2 id="target-name">Companion 열기</h2><button data-dismiss aria-label="닫기"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div>
     <p>Calix Aurora 1.10.7 이상과 Companion이 필요합니다.</p>

@@ -256,8 +256,6 @@
   };
   const open = target => {
     if(!paths.has(target)||quiet())return;
-    const config=$("#site-settings");
-    if(config.open)config.close();
     $("#target-name").textContent=paths.get(target);
     $("#deep").href="calix-companion://open/"+target;
     if(location.hash!=="#open/"+target)history.replaceState(null,"","#open/"+target);
