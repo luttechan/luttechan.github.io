@@ -1,17 +1,20 @@
 (()=>{ "use strict";
 const exports={};
+/** The signed Companion payload and the public reader share one release list.
+ * Only a published issue can supply readable pages. */
 const episodeTitles = [
-    "살아 계실 때 잘해 드립시다",
-    "선배, 저랑 결혼하실래요?",
-    "산소는 누구의 것인가",
-    "민주주의의 꽃",
-    "신은 존재하는가",
-    "병아리 금융그룹",
-    "제1차 식당 혁명",
-    "선배는 얼마짜리 인간이에요?",
-    "우주개척공사 파산 신청",
-    "여러분 덕분입니다"
-];
+  "살아 계실 때 잘해 드립시다",
+  "선배, 저랑 결혼하실래요?",
+  "산소는 누구의 것인가",
+  "민주주의의 꽃",
+  "신은 존재하는가",
+  "병아리 금융그룹",
+  "제1차 식당 혁명",
+  "선배는 얼마짜리 인간이에요?",
+  "우주개척공사 파산 신청",
+  "여러분 덕분입니다"
+]         ;
+
 const issueOne = `## EP.01　살아 계실 때 잘해 드립시다
 
 **리제트**　「선배는 혹시 장례식에 몇 명 정도 올 것 같으세요?」
@@ -721,316 +724,355 @@ const issueOne = `## EP.01　살아 계실 때 잘해 드립시다
 > 금일부로 모든 경조사 관련 복리후생 제도의 신규 신청을 잠정 중단합니다.
 >
 > 아울러 총무부에서는 리제트 로셰 사원의 문의에 개별적으로 답변하지 마시기 바랍니다.`;
-const artwork = [
-    "lunch",
-    "note",
-    "lift",
-    "posterday",
-    "cutlets",
-    "podium",
-    "soup",
-    "speech",
-    "spread",
-    "directors",
-    "waiting",
-    "door"
-];
-function pagesOf(source) {
-    return source.trim().split(/^### \d+\. /m).map((section, index)=>{
-        const [name, ...lines] = section.trim().split("\n");
-        const blocks = [];
-        for(let i = 0; i < lines.length; i++){
-            const line = lines[i].trim();
-            if (!line) continue;
-            if (line.startsWith(">")) {
-                const body = [
-                    line.slice(1).trim()
-                ];
-                while(lines[i + 1]?.startsWith(">"))body.push(lines[++i].slice(1).trim());
-                blocks.push({
-                    kind: "notice",
-                    lines: body
-                });
-                continue;
-            }
-            if (line === "***" || line === "---") {
-                blocks.push({
-                    kind: "pause"
-                });
-                continue;
-            }
-            const match = line.match(/^\*\*(.+?)\*\*\s*(「.*」)$/);
-            if (match) {
-                blocks.push({
-                    kind: "dialogue",
-                    speaker: match[1],
-                    text: match[2]
-                });
-                continue;
-            }
-            if (line.startsWith("두 사람이 인사를 마치고 나가려던 순간")) blocks.push({
-                kind: "illustration",
-                image: "door"
-            });
-            blocks.push({
-                kind: "prose",
-                text: line
-            });
-        }
-        return {
-            title: name.replace(/^## EP\.01\s+/, ""),
-            image: artwork[index],
-            blocks
-        };
+const artwork = ["lunch","note","lift","posterday","cutlets","podium","soup","speech","spread","directors","waiting","door"]         ;
+
+function pagesOf(source       )        {
+  return source.trim().split(/^### \d+\. /m).map((section,index)=>{
+    const [name,...lines]=section.trim().split("\n");
+    const blocks        =[];
+    for(let i=0;i<lines.length;i++){
+      const line=lines[i].trim();
+      if(!line)continue;
+      if(line.startsWith(">")){
+        const body=[line.slice(1).trim()];
+        while(lines[i+1]?.startsWith(">"))body.push(lines[++i].slice(1).trim());
+        blocks.push({kind:"notice",lines:body});
+        continue;
+      }
+      if(line==="***"||line==="---"){blocks.push({kind:"pause"});continue;}
+      const match=line.match(/^\*\*(.+?)\*\*\s*(「.*」)$/);
+      if(match){blocks.push({kind:"dialogue",speaker:match[1],text:match[2]});continue;}
+      if(line.startsWith("두 사람이 인사를 마치고 나가려던 순간"))blocks.push({kind:"illustration",image:"door"});
+      blocks.push({kind:"prose",text:line});
+    }
+    return {title:name.replace(/^## EP\.01\s+/,""),image:artwork[index],blocks};
+  });
+}
+const first=pagesOf(issueOne);
+function publishedEpisode(number       )                      {
+  return number===1?first:null;
+}
+
+// A page is a chapter. Non-speaking cuts change the next shot instead of
+// creating a blank textbox. Bookmarks continue to reference original blocks.
+
+function episodeCues(issue       )      {
+  const sequence      =[];
+  publishedEpisode(issue)?.forEach((section,page)=>{
+    let image=section.image, cut=true;
+    section.blocks.forEach((line,block)=>{
+      if(line.kind==="pause"){cut=true;return}
+      if(line.kind==="illustration"){image=line.image;cut=true;return}
+      sequence.push({page,block,image,cut,line});
+      cut=false;
     });
+  });
+  return sequence;
 }
-const first = pagesOf(issueOne);
-function publishedEpisode(number) {
-    return number === 1 ? first : null;
+function cueIndex(cues      , page       , block       ){
+  const next=cues.findIndex(c=>c.page===page&&c.block>=block);
+  if(next>=0)return next;
+  for(let i=cues.length-1;i>=0;i--)if(cues[i].page===page)return i;
+  return 0;
 }
-const numberOf = (n)=>String(n).padStart(2, "0");
-function node(tag, cls, copy) {
-    const elem = document.createElement(tag);
-    elem.className = cls;
-    if (copy !== undefined) elem.textContent = copy;
-    return elem;
+
+const numberOf=(n       )=>String(n).padStart(2,"0");
+function node                                       (tag  ,cls       ,copy        ){
+  const elem=document.createElement(tag);
+  elem.className=cls;
+  if(copy!==undefined)elem.textContent=copy;
+  return elem;
 }
-function button(cls, copy) {
-    const btn = node("button", cls, copy);
-    btn.type = "button";
-    return btn;
+function button(cls       ,copy        ){
+  const btn=node("button",cls,copy);
+  btn.type="button";
+  return btn;
 }
-function notice(lines) {
-    const block = node("div", "lr-memo");
-    let table;
-    for (const line of lines){
-        if (line.startsWith("|")) {
-            if (/^\|\s*---/.test(line)) continue;
-            const heading = !table;
-            if (!table) {
-                table = node("table", "lr-table");
-                block.append(table);
-            }
-            const row = heading ? table.createTHead().insertRow() : (table.tBodies[0] ?? table.createTBody()).insertRow();
-            line.slice(1, -1).split("|").forEach((cell, j)=>{
-                if (heading || j === 0) {
-                    const th = node("th", "", cell.trim());
-                    th.scope = heading ? "col" : "row";
-                    row.append(th);
-                } else row.insertCell().textContent = cell.trim();
-            });
-        } else if (line) {
-            const head = line.startsWith("**") && line.endsWith("**");
-            block.append(node(head ? "strong" : "p", "", head ? line.slice(2, -2) : line));
-        }
+function notice(lines         ){
+  const block=node("div","lr-memo");
+  let table                           ;
+  for(const line of lines){
+    if(line.startsWith("|")){
+      if(/^\|\s*---/.test(line))continue;
+      const heading=!table;
+      if(!table){table=node("table","lr-table");block.append(table)}
+      const row=heading?table.createTHead().insertRow():(table.tBodies[0]??table.createTBody()).insertRow();
+      line.slice(1,-1).split("|").forEach((cell,j)=>{
+        if(heading||j===0){
+          const th=node("th","",cell.trim());th.scope=heading?"col":"row";row.append(th);
+        }else row.insertCell().textContent=cell.trim();
+      });
+    }else if(line){
+      const head=line.startsWith("**")&&line.endsWith("**");
+      block.append(node(head?"strong":"p","",head?line.slice(2,-2):line));
     }
-    return block;
+  }
+  return block;
 }
-function readingPlace(raw, page) {
-    try {
-        const mark = JSON.parse(raw || "null");
-        if (mark?.page === page && Number.isSafeInteger(mark.block) && mark.block >= 0 && Number.isFinite(mark.ratio) && mark.ratio >= 0 && mark.ratio <= 1) {
-            return {
-                block: mark.block,
-                ratio: mark.ratio
-            };
-        }
-    } catch  {}
-    return undefined;
+
+// Older readers stored just a section number. Keep that key intact and
+// retain the original block number even for the one-line reader.
+function readingPlace(raw            , page       ) {
+  try {
+    const mark=JSON.parse(raw || "null");
+    if(mark?.page===page && Number.isSafeInteger(mark.block) && mark.block>=0 &&
+       Number.isFinite(mark.ratio) && mark.ratio>=0 && mark.ratio<=1) {
+      return {block:mark.block          ,ratio:mark.ratio          };
+    }
+  } catch { /* A partial bookmark does not prevent opening the chapter. */ }
+  return undefined;
 }
-function mountComedy(root, images, storageKey, t = (s)=>s) {
-    const book = node("div", "lr-book");
-    const art = (id)=>{
-        const image = node("img", "lr-art");
-        image.width = 1672;
-        image.height = 941;
-        image.alt = "";
-        image.decoding = "async";
-        image.loading = "lazy";
-        if (images[id]) image.src = images[id];
-        return image;
+
+function mountComedy(root            ,images                      ,storageKey       ,t          =s=>s){
+  const book=node("div","lr-book");
+  const art=(id        )=>{
+    const image=node("img","lr-art");
+    image.width=1672;image.height=941;image.alt="";image.decoding="async";image.loading="lazy";
+    if(images[id])image.src=images[id];
+    return image;
+  };
+  const available=publishedEpisode(1) ;
+  const positionKey=storageKey+".position";
+  const resume=()=>{
+    try{
+      const i=Number(localStorage.getItem(storageKey));
+      if(Number.isInteger(i)&&available[i])return {page:i,at:readingPlace(localStorage.getItem(positionKey),i)};
+    }catch{/* Private mode */}
+    return {page:0,at:undefined};
+  };
+  const cover=button("lr-cover");
+  const copy=node("span","lr-copy");
+  const read=node("span","lr-read");
+  const setCaption=()=>{
+    const mark=resume();
+    read.textContent=(mark.page||mark.at?t("이어 읽기"):t("1화 읽기"))+"　→";
+  };
+  setCaption();
+  copy.append(node("span","lr-label","EP. 01"),node("strong","",episodeTitles[0]),read);
+  cover.append(art("lunch"),copy);
+  const list=node("ol","lr-upcoming");
+  list.start=2;
+  episodeTitles.slice(1).forEach((name,i)=>{
+    const row=node("li","");
+    const locked=button("lr-locked");
+    locked.disabled=true;
+    locked.append(node("span","lr-num",numberOf(i+2)),node("strong","",name),node("span","lr-key",t("출시 예정")));
+    row.append(locked);list.append(row);
+  });
+  const shelf=node("div","lr-shelf");
+  shelf.append(cover,list);book.append(shelf);
+  const dialog=node("dialog","lr-dialog");
+  dialog.setAttribute("aria-label",episodeTitles[0]);dialog.lang="ko";
+  const top=node("div","lr-top");
+  const close=button("lr-close");
+  close.setAttribute("aria-label",t("닫기"));
+  const select=node("select","lr-picker");
+  select.setAttribute("aria-label",t("목차"));
+  available.forEach((part,i)=>select.add(new Option((i?numberOf(i)+"　":"")+part.title,String(i))));
+  top.append(node("b","lr-label","EP. 01"),select,close);
+  const body=node("div","lr-body");
+  body.tabIndex=0;
+  body.setAttribute("aria-label",t("다음 대사"));
+  body.setAttribute("role","group");
+  const scene=node("div","lr-scene");
+  const focus=node("div","lr-current");
+  const caption=node("div","lr-caption");
+  const speaker=node("b","lr-speaker");
+  const text=node("span","lr-words");
+  text.setAttribute("aria-hidden","true");
+  const live=node("span","lr-live");
+  live.setAttribute("aria-live","polite");
+  live.setAttribute("aria-atomic","true");
+  const cueMark=node("i","lr-arrow");
+  cueMark.setAttribute("aria-hidden","true");
+  const footer=node("div","lr-foot");
+  const previous=button("lr-step","←　"+t("이전"));
+  const progress=node("span","lr-progress");
+  const auto=button("lr-auto",t("자동 재생"));
+  const speed=button("lr-speed",t("즉시 표시"));
+  const next=button("lr-step");
+  const timeline=node("div","lr-track");
+  timeline.append(node("i",""));
+  const cues=episodeCues(1);
+  const restart=button("lr-restart",t("처음부터"));
+  restart.hidden=true;
+  top.insertBefore(restart,close);
+  const actions=node("div","lr-modes");
+  actions.append(speed,auto);
+  caption.append(speaker,text,cueMark);
+  focus.append(caption);
+  body.append(scene,focus,live,timeline);
+  footer.append(previous,progress,actions,next);
+  dialog.append(top,body,footer);
+  root.replaceChildren(book,dialog);
+
+  let index=0, frame=0, timer=0, currentArt="", revision=0;
+  let autoplay=false, instant=false, writing=false, full="";
+  const reduced=()=>document.documentElement.hasAttribute("data-reduce-motion")||
+    document.documentElement.dataset.performance==="low"||
+    matchMedia("(prefers-reduced-motion:reduce)").matches;
+  const suspended=()=>!dialog.open||document.hidden||document.documentElement.hasAttribute("data-public");
+  try{instant=localStorage.getItem(storageKey+".instant")==="yes"}catch{/* private */}
+  const pressed=(el                  ,on        )=>el.setAttribute("aria-pressed",String(on));
+  pressed(auto,false);pressed(speed,instant);
+  function markPosition(){
+    if(!dialog.open)return;
+    const {page,block}=cues[index];
+    try{
+      localStorage.setItem(storageKey,String(page));
+      localStorage.setItem(positionKey,JSON.stringify({page,block,ratio:0}));
+    }catch{/* private */}
+  }
+  function stopAuto(){
+    clearTimeout(timer);
+    autoplay=false;pressed(auto,false);
+  }
+  function queue(){
+    clearTimeout(timer);
+    if(!autoplay||suspended()||writing)return;
+    if(index===cues.length-1||cues[index].line.kind==="notice"){stopAuto();return}
+    timer=window.setTimeout(()=>{
+      if(autoplay&&!suspended())show(index+1);
+    },1400+Math.min(5300,full.length*58));
+  }
+  function finish(){
+    if(!writing)return;
+    cancelAnimationFrame(frame);
+    text.textContent=full;writing=false;
+    body.removeAttribute("data-writing");queue();
+  }
+  function reveal(words       ){
+    full=words;
+    writing=true;
+    body.dataset.writing="";
+    if(instant||reduced()){finish();return}
+    const units=Array.from(words);
+    const started=performance.now();
+    let last=0;
+    const step=(now       )=>{
+      const n=1+Math.floor((now-started)/27);
+      if(n>=units.length||reduced()){finish();return}
+      if(n>last){text.textContent=units.slice(0,n).join("");last=n}
+      frame=requestAnimationFrame(step);
     };
-    const available = publishedEpisode(1);
-    const positionKey = storageKey + ".position";
-    const resume = ()=>{
-        try {
-            const i = Number(localStorage.getItem(storageKey));
-            if (Number.isInteger(i) && available[i]) return {
-                page: i,
-                at: readingPlace(localStorage.getItem(positionKey), i)
-            };
-        } catch  {}
-        return {
-            page: 0,
-            at: undefined
-        };
+    step(started);
+  }
+  function paint(key        ){
+    if(currentArt===key)return;
+    currentArt=key;
+    const token=++revision;
+    const image=art(key);
+    image.dataset.shot=key;
+    image.loading="eager";
+    const replace=()=>{
+      if(token!==revision||!root.isConnected)return;
+      scene.replaceChildren(image);
     };
-    const cover = button("lr-cover");
-    const copy = node("span", "lr-copy");
-    const read = node("span", "lr-read");
-    const setCaption = ()=>{
-        const mark = resume();
-        read.textContent = (mark.page || mark.at ? t("이어 읽기") : t("1화 읽기")) + "　→";
-    };
-    setCaption();
-    copy.append(node("span", "lr-label", "EP. 01"), node("strong", "", episodeTitles[0]), read);
-    cover.append(art("lunch"), copy);
-    const list = node("ol", "lr-upcoming");
-    list.start = 2;
-    episodeTitles.slice(1).forEach((name, i)=>{
-        const row = node("li", "");
-        const locked = button("lr-locked");
-        locked.disabled = true;
-        locked.append(node("span", "lr-num", numberOf(i + 2)), node("strong", "", name), node("span", "lr-key", t("출시 예정")));
-        row.append(locked);
-        list.append(row);
+    // Keep the old composition while the next bitmap decodes.
+    void image.decode().then(replace,()=>{
+      if(token!==revision)return;
+      scene.replaceChildren(node("span","lr-no-art",t("그림을 불러오지 못했습니다.")));
+      currentArt="";
     });
-    const shelf = node("div", "lr-shelf");
-    shelf.append(cover, list);
-    book.append(shelf);
-    const dialog = node("dialog", "lr-dialog");
-    dialog.setAttribute("aria-label", episodeTitles[0]);
-    dialog.lang = "ko";
-    const top = node("div", "lr-top");
-    const close = button("lr-close");
-    close.setAttribute("aria-label", t("닫기"));
-    const select = node("select", "lr-picker");
-    select.setAttribute("aria-label", t("목차"));
-    available.forEach((part, i)=>select.add(new Option((i ? numberOf(i) + "　" : "") + part.title, String(i))));
-    top.append(node("b", "lr-label", "EP. 01"), select, close);
-    const body = node("div", "lr-body");
-    body.tabIndex = 0;
-    const footer = node("div", "lr-foot");
-    const previous = button("lr-step", "←　" + t("이전"));
-    const progress = node("span", "lr-progress");
-    progress.setAttribute("aria-live", "polite");
-    const next = button("lr-step");
-    footer.append(previous, progress, next);
-    dialog.append(top, body, footer);
-    root.replaceChildren(book, dialog);
-    let page = 0;
-    let lastWrite = "";
-    function blockSpan(node, rect) {
-        const next = node.nextElementSibling;
-        return next ? next.getBoundingClientRect().top - rect.top : rect.height;
+  }
+  function show(i       ,fromMenu=false){
+    const cue=cues[i];
+    if(!cue)return;
+    cancelAnimationFrame(frame); clearTimeout(timer);
+    index=i;writing=false;body.removeAttribute("data-writing");
+    const {line,page,image,cut}=cue;
+    select.value=String(page);
+    previous.disabled=i===0;
+    progress.textContent=String(i+1)+" / "+String(cues.length);
+    timeline.style.setProperty("--lr-time",((i+1)/cues.length*100)+"%");
+    next.textContent=i===cues.length-1?t("목록으로"):t("다음")+"　→";
+    restart.hidden=!i;paint(image);
+    focus.replaceChildren();
+    focus.dataset.shot=image;
+    focus.dataset.kind=line.kind;focus.toggleAttribute("data-cut",cut);
+    focus.scrollTop=0;
+    if(line.kind==="notice"){
+      stopAuto();
+      const message=notice(line.lines);
+      message.tabIndex=0;
+      focus.append(message);
+      full="";live.textContent="";
+    }else{
+      const who=line.kind==="dialogue"?line.speaker:"";
+      const role=who==="리제트"?"lemon":who==="클로네"?"rose":who?"crew":"narrator";
+      speaker.textContent=who;
+      speaker.hidden=!who;
+      caption.dataset.role=role;
+      focus.append(caption);caption.scrollTop=0;
+      live.textContent=(who?who+"　":"")+line.text;
+      text.textContent="";
+      reveal(line.text);
     }
-    function markPosition() {
-        const article = body.firstElementChild;
-        if (!dialog.open || !article || !body.clientHeight) return;
-        const top = body.getBoundingClientRect().top;
-        const blocks = article.children;
-        let block = 0, end = blocks.length;
-        while(block + 1 < end){
-            const mid = block + end >> 1;
-            if (blocks[mid].getBoundingClientRect().top <= top) block = mid;
-            else end = mid;
-        }
-        const rect = blocks[block].getBoundingClientRect();
-        const span = blockSpan(blocks[block], rect);
-        const value = body.scrollTop > 1 && span > 0 ? JSON.stringify({
-            page,
-            block,
-            ratio: Math.min(1, Math.max(0, (top - rect.top) / span))
-        }) : "";
-        if (lastWrite === value) return;
-        try {
-            if (value) localStorage.setItem(positionKey, value);
-            else localStorage.removeItem(positionKey);
-            lastWrite = value;
-            if (!page) setCaption();
-        } catch  {}
+    markPosition();
+    if(!fromMenu&&dialog.open)body.focus({preventScroll:true});
+  }
+  function advance(){
+    if(writing){finish();return}
+    if(index<cues.length-1){show(index+1);return}
+    stopAuto();
+    try{localStorage.removeItem(storageKey);localStorage.removeItem(positionKey)}catch{/* private */}
+    dialog.close();
+  }
+  function clear(){
+    ++revision;currentArt="";stopAuto();
+    cancelAnimationFrame(frame);writing=false;scene.replaceChildren();
+    focus.replaceChildren();live.textContent="";setCaption();
+  }
+  cover.onclick=()=>{
+    if(document.documentElement.hasAttribute("data-public")||dialog.open)return;
+    const mark=resume();
+    dialog.showModal();
+    show(cueIndex(cues,mark.page,mark.at?.block??0));
+  };
+  dialog.onkeydown=e=>{
+    if(e.altKey||e.ctrlKey||e.metaKey||e.target===select||e.isComposing)return;
+    if(e.key==="ArrowLeft"||e.key==="ArrowRight"){
+      e.preventDefault();if(e.repeat)return;stopAuto();
+      if(e.key==="ArrowLeft")show(index-1);else advance();
+      return;
     }
-    function restorePosition(mark) {
-        const block = mark && body.firstElementChild?.children[mark.block];
-        body.scrollTop = 0;
-        if (!block || !mark) return;
-        const rect = block.getBoundingClientRect();
-        body.scrollTop = rect.top - body.getBoundingClientRect().top + blockSpan(block, rect) * mark.ratio;
+    if((e.key==="Enter"||e.key===" ")&&!(e.target instanceof HTMLButtonElement)){
+      if(e.key===" "&&e.target instanceof Element&&e.target.closest(".lr-memo"))return;
+      e.preventDefault();
+      if(!e.repeat){stopAuto();advance()}
     }
-    body.onscroll = markPosition;
-    function show(i, fromMenu = false) {
-        const part = available[i];
-        if (!part) return;
-        page = i;
-        const article = node("article", "lr-part");
-        article.lang = "ko";
-        article.append(art(part.image), node("h3", "", part.title));
-        for (const item of part.blocks){
-            if (item.kind === "pause") article.append(node("hr", "lr-pause"));
-            if (item.kind === "prose") article.append(node("p", "lr-prose", item.text));
-            if (item.kind === "notice") article.append(notice(item.lines));
-            if (item.kind === "illustration") article.append(art(item.image));
-            if (item.kind === "dialogue") {
-                const line = node("p", "lr-line");
-                line.dataset.role = item.speaker === "리제트" ? "lemon" : item.speaker === "클로네" ? "rose" : "crew";
-                line.append(node("b", "", item.speaker), node("span", "", item.text));
-                article.append(line);
-            }
-        }
-        body.replaceChildren(article);
-        body.scrollTop = 0;
-        select.value = String(i);
-        progress.textContent = numberOf(i + 1) + " / " + numberOf(available.length);
-        previous.disabled = !i;
-        next.textContent = i === available.length - 1 ? t("목록으로") : t("다음") + "　→";
-        try {
-            localStorage.setItem(storageKey, String(i));
-            if (dialog.open) localStorage.removeItem(positionKey);
-        } catch  {}
-        lastWrite = "";
-        setCaption();
-        if (dialog.open && !fromMenu) body.focus({
-            preventScroll: true
-        });
-    }
-    function advance() {
-        if (page < available.length - 1) return show(page + 1);
-        try {
-            localStorage.removeItem(storageKey);
-            localStorage.removeItem(positionKey);
-        } catch  {}
-        setCaption();
-        dialog.close();
-    }
-    cover.onclick = ()=>{
-        if (document.documentElement.hasAttribute("data-public")) return;
-        const mark = resume();
-        show(mark.page);
-        dialog.showModal();
-        body.focus({
-            preventScroll: true
-        });
-        restorePosition(mark.at);
-    };
-    dialog.onkeydown = (event)=>{
-        if (event.altKey || event.ctrlKey || event.metaKey || event.target === select) return;
-        if (event.key === "ArrowLeft" && page) {
-            event.preventDefault();
-            show(page - 1);
-        }
-        if (event.key === "ArrowRight" && page + 1 < available.length) {
-            event.preventDefault();
-            show(page + 1);
-        }
-    };
-    select.onchange = ()=>show(Number(select.value), true);
-    previous.onclick = ()=>show(page - 1);
-    next.onclick = advance;
-    close.onclick = ()=>{
-        markPosition();
-        dialog.close();
-    };
-    dialog.oncancel = markPosition;
-    dialog.onclose = setCaption;
-    window.addEventListener("pagehide", markPosition);
-    return ()=>{
-        window.removeEventListener("pagehide", markPosition);
-        if (dialog.open) {
-            markPosition();
-            dialog.close();
-        }
-        root.replaceChildren();
-    };
+  };
+  body.onclick=e=>{
+    if(e.target instanceof Element&&e.target.closest(".lr-memo"))return;
+    if(document.getSelection()?.toString())return;
+    stopAuto();advance();
+  };
+  select.onchange=()=>{stopAuto();show(cueIndex(cues,Number(select.value),0),true)};
+  previous.onclick=()=>{stopAuto();show(index-1)};
+  next.onclick=()=>{stopAuto();advance()};
+  restart.onclick=()=>{stopAuto();show(0)};
+  auto.onclick=()=>{
+    if(autoplay){stopAuto();return}
+    autoplay=true;pressed(auto,true);
+    if(cues[index].line.kind==="notice"&&index<cues.length-1)show(index+1);
+    else queue();
+  };
+  speed.onclick=()=>{
+    instant=!instant;pressed(speed,instant);
+    if(instant)finish();
+    try{localStorage.setItem(storageKey+".instant",instant?"yes":"no")}catch{/* private */}
+  };
+  close.onclick=()=>{markPosition();dialog.close()};
+  dialog.oncancel=markPosition;dialog.onclose=()=>{if(!dialog.open)clear()};
+  const visibility=()=>{if(document.hidden)stopAuto()};
+  window.addEventListener("pagehide",markPosition);
+  document.addEventListener("visibilitychange",visibility);
+  return ()=>{
+    window.removeEventListener("pagehide",markPosition);
+    document.removeEventListener("visibilitychange",visibility);
+    if(dialog.open){markPosition();dialog.close()}
+    clear();root.replaceChildren();
+  };
 }
 
 Object.assign(exports,{artwork,mountComedy});
