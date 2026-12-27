@@ -138,8 +138,8 @@ dialog .cta:hover{background:var(--stripe)}
  .navline{clip-path:none;border-radius:13px;top:17px;left:3%;right:3%;padding:0 13px;height:62px;gap:10px}
  .mark{margin-right:auto;font-size:22px;gap:8px}.mark img{width:32px}
  .menu{display:grid;order:3}#nav{display:none}
- .menu[aria-expanded=true]+#nav{display:flex;position:absolute;top:calc(100% + 8px);right:0;flex-direction:column;background:#fff;padding:12px 16px;min-width:180px;gap:3px;box-shadow:0 10px 50px #0b103a44;border-radius:12px}
- #nav>*{width:100%;padding:10px;text-align:left}
+ .menu[aria-expanded=true]+#nav{display:flex;max-height:calc(100dvh - 96px);overflow-y:auto;overscroll-behavior:contain;justify-content:flex-start;position:absolute;top:calc(100% + 8px);right:0;flex-direction:column;background:#fff;padding:12px 16px;min-width:180px;gap:3px;box-shadow:0 10px 50px #0b103a44;border-radius:12px}
+ #nav>*{flex:none;width:100%;padding:10px;text-align:left}
  .lead .actions{gap:6px 18px}.lead .cta{font-size:15px}.lead .open{font-size:14px}
  .lead small{font-size:11px;gap:8px}
  .wrap{width:90%}.feature,.trail{grid-template-columns:1fr 1.18fr}.portrait{grid-template-columns:1.2fr 1fr;gap:5%}
@@ -196,4 +196,37 @@ dialog .cta:hover{background:var(--stripe)}
 @media(forced-colors:active){
  button:focus-visible, a:focus-visible,button[aria-pressed=true]{outline:2px solid Highlight}
  .navline,.back{clip-path:none}button,.cta,.back{border:1px solid ButtonText}
+}
+.portrait.second{margin-top:clamp(54px,8vw,128px);scroll-margin-top:90px}
+.second .deck:before{inset:0 2% 0 -2%;transform:rotate(3deg);background:#ffe383}
+.second .frame{border-radius:36px 6px 36px 6px}
+.second .profile p{margin-bottom:10px;min-height:0}
+.second .underline{width:fit-content}
+.trail .stops{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));max-width:392px}
+.trail .stops button{padding-inline:6px;white-space:nowrap}
+@media(max-width:385px){.trail .stops{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.role,.role div{display:flex;flex-wrap:wrap;gap:8px 17px;align-items:center;font-size:15px}
+.role{margin:18px 0}
+.role div{gap:8px}
+.role dt{font-size:13px;opacity:.75}
+.role dd{margin:0;font-weight:700}
+.story .authors{margin:0 0 14px;gap:20px}
+.authors button{font-size:17px;min-height:40px;padding:0 1px;border-radius:0;border:0;border-bottom:2px solid transparent;color:#d5ddf8}
+.authors [aria-pressed=true]{border-color:var(--shine);background:none;color:var(--shine)}
+.story [data-excerpt]{min-height:3.64em;max-width:23em;word-break:keep-all;text-wrap:pretty}
+.offduty{padding:clamp(65px,7vw,118px) 0;background:linear-gradient(167deg,#fff 48%,#fff9e9)}
+.offduty h2{margin-bottom:clamp(24px,3.2vw,54px)}
+@media(min-width:761px){
+ .portrait.second{grid-template-columns:1fr 1.53fr}
+ .second .deck{grid-area:1/2}
+ .second .profile{grid-area:1/1}
+ .stills{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(min-width:981px) and (max-width:1280px){#nav{gap:18px}}
+@media(max-width:760px){.second .deck{margin-left:auto}}
+
+@media(max-width:355px){
+ .mark{font-size:16px;white-space:nowrap}
+ .navline .back{padding-inline:9px}
+ .navline .back svg{display:none}
 }

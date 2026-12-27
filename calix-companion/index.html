@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <script src="preferences.js" data-host="companion"></script>
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <title>Calix Companion | 클로네 로랑</title>
-  <meta name="description" content="별빛 과수원과 소꿉집에서 클로네와 함께한 이야기를 추억 서랍에 모아 보세요.">
+  <title>Calix Companion | 클로네 로랑과 리제트 로셰</title>
+  <meta name="description" content="클로네 로랑과 리제트 로셰의 추억 서랍, 블랙코미디 외전, 별빛 과수원과 소꿉집.">
   <meta name="theme-color" content="#111b46">
   <meta property="og:title" content="Calix Companion">
-  <meta property="og:description" content="별빛 과수원에서 만난 클로네 로랑. 첫 만남부터 사과나무 아래에서 보낸 봄까지.">
+  <meta property="og:description" content="클로네 로랑과 리제트 로셰. 블랙코미디 1화 「살아 계실 때 잘해 드립시다」">
   <meta property="og:image" content="https://luttechan.github.io/calix-companion/media/cover-orchard.webp">
   <meta property="og:image:alt" content="별빛 과수원에서 토마토를 안고 웃는 클로네">
   <meta property="og:url" content="https://luttechan.github.io/calix-companion/">
@@ -18,16 +18,18 @@
   <link rel="icon" href="media/mark.svg" type="image/svg+xml">
   <link rel="preload" href="fonts/WantedSansVariable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/InstrumentSerif-Italic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="scene.css?v=cl1">
-  <script src="companion.js?v=cl1" defer></script>
+  <link rel="stylesheet" href="scene.css?v=lr2">
+  <link rel="stylesheet" href="comedy.css?v=lr2">
+  <script src="companion.js?v=lr2" defer></script>
+  <script src="comedy.js?v=lr2" defer></script>
 </head>
 <body>
-  <a class="skip" href="#cast">클로네 소개로</a>
+  <a class="skip" href="#cast">동료 소개로</a>
   <header class="navline">
     <a class="mark" href="#top"><img src="media/mark.svg" width="38" height="38" alt=""><span>Calix <i>Companion</i></span></a>
     <button class="menu" type="button" aria-controls="nav" aria-expanded="false" aria-label="메뉴 열기"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
     <nav id="nav" aria-label="주 메뉴">
-      <a href="#cast">클로네</a><a href="#story">스토리</a><a href="#gallery">갤러리</a><a href="#archive">기록 보관소</a>
+      <a href="#cast">동료</a><a href="#story">스토리</a><a href="#comedy">블랙코미디</a><a href="#gallery">갤러리</a><a href="#archive">기록 보관소</a>
       <button type="button" data-preferences>설정</button>
     </nav>
     <button class="shield" aria-label="공공장소 모드" type="button" data-hide-toggle aria-pressed="false" aria-keyshortcuts="Control+Shift+P Meta+Shift+P"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 4 5v6c0 5 4 9 8 11 4-2 8-6 8-11V5Z"/><path d="m8.5 12 2.3 2.3 4.7-5"/></svg></button>
@@ -42,7 +44,7 @@
         <h1><span>Calix</span><i>Companion</i>
           <svg viewBox="0 0 520 190" fill="none" aria-hidden="true"><path d="M26 176C176 188 455 110 499 37C510 19 473 17 435 26M14 171c38 11 101 0 149-10" stroke="currentColor" stroke-width="1.8"/><path d="M456 85q25-3 28-28 3 25 28 28-25 3-28 28-3-25-28-28M86 169q12-2 14-15 2 13 14 15-12 2-14 15-2-13-14-15" fill="currentColor"/></svg>
         </h1>
-        <p><span data-word>별빛 과수원</span>에서 만난 클로네</p>
+        <p><span data-word>별빛 과수원</span>에서 만난 두 사람</p>
         <div class="actions"><a class="cta" href="https://github.com/luttechan/Calix/releases/download/companion-v1.0.2/Calix-Companion-1.0.2-Setup-x64.exe"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 15v5h18v-5M12 3v12m-5-5 5 5 5-5"/></svg>Companion 설치하기</a><button class="open" data-route="home">설치 후 열기 <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg></button></div>
         <small>Windows x64 <b></b> Calix Aurora 1.10.7 이상 <b></b> 40.72 MiB</small>
       </div>
@@ -63,6 +65,18 @@
             <button class="underline" data-route="bond">호감도 열기 <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg></button>
           </div>
         </div>
+        <div class="portrait second" id="lisette">
+          <div class="deck">
+            <button class="frame" aria-label="리제트 일러스트 크게 보기" data-zoom="lisette"><img width="1672" height="941" alt="" data-lisette loading="lazy"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16M4 12h16"/></svg></button>
+          </div>
+          <div class="profile">
+            <i lang="en">Lisette Rocher</i>
+            <h2>리제트 로셰</h2>
+            <p>“평범하게 취직해서 안정적인 직장생활을 하는 거요.”</p>
+            <dl class="role"><div><dt>애칭</dt><dd>리제</dd></div><div><dt>담당</dt><dd>항법 보조 및 통신</dd></div></dl>
+            <a class="underline" href="#comedy">블랙코미디 1화 <span aria-hidden="true">↓</span></a>
+          </div>
+        </div>
       </div>
     </section>
     <section id="story" class="story">
@@ -71,39 +85,52 @@
         <div class="feature">
           <div>
             <h2>추억 서랍</h2>
-            <p>첫 만남부터 사과나무 아래에서 보낸 봄까지.<br>서랍 속 물건을 하나씩 꺼내 보세요.</p>
+            <p data-excerpt>첫 만남부터 사과나무 아래에서 보낸 봄까지.</p>
+            <div role="group" class="stops authors" aria-label="추억 속 동료">
+              <button data-owner="clone" aria-pressed="true">클로네</button>
+              <button data-owner="lisette" aria-pressed="false">리제트</button>
+            </div>
             <div role="group" class="stops" aria-label="이야기 미리보기">
               <button data-story="lamp" aria-pressed="true">밤의 책상</button>
               <button data-story="rain" aria-pressed="false">정류장</button>
               <button data-story="blossom" aria-pressed="false">사과나무 아래</button>
             </div>
-            <button class="underline" data-route="story">스토리 열기 <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg></button>
+            <button class="underline" data-story-action data-route="story"><span>스토리 열기</span> <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg></button>
           </div>
           <button class="frame" aria-label="추억 삽화 크게 보기" data-zoom="story"><img data-memory width="1672" height="941" alt="" loading="lazy"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16M4 12h16"/></svg></button>
         </div>
       </div>
     </section>
+    <section id="comedy" class="offduty" aria-labelledby="comedy-title">
+      <div class="wrap">
+        <div class="folio"><span>03</span> 외전 <b lang="en">Black Comedy</b></div>
+        <h2 id="comedy-title">블랙코미디</h2>
+        <div data-comedy></div>
+      </div>
+    </section>
     <section class="gallery paper" id="gallery">
       <div class="wrap">
-        <div class="folio"><span>03</span> 갤러리 <b lang="en">Gallery</b></div>
+        <div class="folio"><span>04</span> 갤러리 <b lang="en">Gallery</b></div>
         <div class="stills"></div>
         <button class="underline" data-route="gallery">내 갤러리 열기 <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg></button>
       </div>
     </section>
     <section id="archive" class="catalog">
       <div class="wrap">
-        <div class="folio"><span>04</span> 기록 보관소 <b lang="en">Archive</b></div>
+        <div class="folio"><span>05</span> 기록 보관소 <b lang="en">Archive</b></div>
         <div class="trail">
           <div>
             <h2>Calix에서 이어 보기</h2>
             <p>공부하며 쌓은 호감도, 함께 꾸민 방,<br>마지막으로 읽은 장면을 한곳에서.</p>
             <div class="stops" role="group" aria-label="실제 화면 선택">
-              <button data-screen="companion-lounge" aria-pressed="true">동료</button>
+              <button data-screen="companion-lounge" aria-pressed="true">클로네</button>
+              <button data-screen="companion-lisette" aria-pressed="false">리제트</button>
               <button data-screen="companion-heart" aria-pressed="false">호감도</button>
+              <button data-screen="companion-comedy" aria-pressed="false">블랙코미디</button>
               <button data-screen="companion-memories" aria-pressed="false">기록 보관소</button>
               <button data-screen="companion-options" aria-pressed="false">설정</button>
             </div>
-            <button class="underline" data-route="archive">기록 보관소 열기 <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg></button>
+            <button class="underline" data-screen-action data-route="home"><span>동료 열기</span> <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg></button>
           </div>
           <button class="frame" aria-label="앱 화면 확대" data-zoom="desk"><img data-screen-preview width="1366" height="768" alt="" loading="lazy"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16M4 12h16"/></svg></button>
         </div>
