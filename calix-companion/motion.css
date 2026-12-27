@@ -1,0 +1,57 @@
+/* Transient effects never own a hit target. Leave the reader and the
+   original crops of the character sheets in their final coordinates. */
+:root:not([data-public]) {
+  --lens-accent: #65d6ff;
+  --lens-second: #ffc2cd;
+}
+:root:not([data-public]):not([data-night]):has(.mast) {
+  --lens-accent: #308bc6;
+  --lens-second: #e4729a;
+}
+@media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  :root:not([data-public]) .catalog-head h1,
+  :root:not([data-public]) .catalog-head .category-tape {
+    animation: sky-ink 430ms cubic-bezier(.16,.76,.21,1) backwards;
+  }
+  :root:not([data-public]) .actor-file:not([hidden]) .crew-id,
+  :root:not([data-public]) .actor-file:not([hidden]) .standee,
+  :root:not([data-public]) .catalog-head .catalog-search {
+    animation: sky-ink 445ms 42ms cubic-bezier(.16,.76,.21,1) backwards;
+  }
+  :root:not([data-public]) #speech[open] #now strong,
+  :root:not([data-public]) #speech[open] #now p {
+    animation: sky-read 205ms cubic-bezier(.22,.85,.2,1);
+  }
+  :root:not([data-public]) #speech .track i {
+    transition: width 240ms cubic-bezier(.22,.85,.2,1);
+  }
+  :root:not([data-public]) .switch-pages a,
+  :root:not([data-public]) .pick-person button,
+  :root:not([data-public]) .series-tabs button,
+  :root:not([data-public]) .voice,
+  :root:not([data-public]) .story-start,
+  :root:not([data-public]) .playback button,
+  :root:not([data-public]) .mast button {
+    transition: border-color .18s, color .18s, background-color .22s, box-shadow .28s;
+  }
+  :root:not([data-public]) .shelf .pin[aria-pressed=true] svg {
+    animation: sky-pin 390ms cubic-bezier(.27,.9,.32,1);
+    transform-origin: center;
+  }
+}
+@keyframes sky-ink {
+  from { opacity:.48; translate: 0 4px }
+  to { opacity:1; translate: 0 0 }
+}
+@keyframes sky-read {
+  from { opacity:.55 }
+  to { opacity:1 }
+}
+@keyframes sky-pin {
+  0% { rotate: -26deg }
+  66% { rotate: 9deg }
+  100% { rotate: 0deg }
+}
+@media print {
+  canvas[data-calix-light] { display: none !important }
+}
