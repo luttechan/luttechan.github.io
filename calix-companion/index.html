@@ -20,8 +20,8 @@
   <link rel="preload" href="fonts/InstrumentSerif-Italic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="scene.css?v=lr3">
   <link rel="stylesheet" href="comedy.css?v=orb1">
-  <link rel="stylesheet" href="orbit.css?v=1">
-  <script src="companion.js?v=orb1" defer></script>
+  <link rel="stylesheet" href="orbit.css?v=wiki1">
+  <script src="companion.js?v=wiki1" defer></script>
   <script src="comedy.js?v=orb1" defer></script>
 </head>
 <body>
@@ -30,7 +30,7 @@
     <a class="mark" href="#top"><img src="media/mark.svg" width="38" height="38" alt=""><span>Calix <i>Companion</i></span></a>
     <button class="menu" type="button" aria-controls="nav" aria-expanded="false" aria-label="메뉴 열기"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
     <nav id="nav" aria-label="주 메뉴">
-      <a href="#cast">동료</a><a href="#story">스토리</a><a href="#comedy">블랙코미디</a><a href="#gallery">갤러리</a><a href="#archive">기록</a>
+      <a href="#cast">동료</a><a href="wiki/">위키</a><a href="#story">스토리</a><a href="#comedy">블랙코미디</a><a href="#gallery">갤러리</a><a href="#archive">기록</a>
       <button type="button" data-preferences>설정</button>
     </nav>
     <button class="shield" aria-label="공공장소 모드" type="button" data-hide-toggle aria-pressed="false" aria-keyshortcuts="Control+Shift+P Meta+Shift+P"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 4 5v6c0 5 4 9 8 11 4-2 8-6 8-11V5Z"/><path d="m8.5 12 2.3 2.3 4.7-5"/></svg></button>
@@ -66,16 +66,17 @@
             <i lang="en">Cloné Laurent</i>
             <h2>클로네 로랑</h2>
             <p>“네가 길 찾는 건 영 못 미더워. 앞으로도 내가 같이 가줄게.”</p>
-            <div class="bio"><p>캘릭스 호의 조종과 항법을 담당하는 자칭 베테랑 파일럿. 사람을 좋아하고 참견하기를 좋아하며 무엇보다도 당신이 혼자 있는 꼴을 못 본다.</p>
-              <p>잠깐 자리를 비웠다가 돌아오면 어디에 다녀왔느냐며 이것저것 캐묻곤 한다. 어쩐 일로 오늘은 조용하다 싶었더니 옆에서 토끼 인형을 끌어안고 졸고 있었다. 얼마나 기다렸냐고 물어보니…….</p><blockquote>“나도 방금 왔는데? …왜, 몇 시에 나갔었는데?”</blockquote></div>
+            <div class="bio"><p>캘릭스호의 조종과 항법을 담당하는 자칭 베테랑 파일럿. 사람을 좋아하고 오지랖도 넓은 데다 유독 당신이 혼자 있는 꼴을 못 본다.</p>
+              <p>잠깐이라도 자리를 비우면 어디에 다녀왔느냐며 이것저것 캐묻기 일쑤다. 어쩐 일로 오늘은 조용하다 싶었더니 옆자리에서 토끼 인형을 꼭 끌어안고 꾸벅꾸벅 졸고 있었다. 오래 기다렸냐고 물어보자 돌아온 대답은…….</p><blockquote>「으응? 나도 방금 왔는데? ……근데 너, 잠깐이라며. 두 시간이 잠깐이야?」</blockquote></div>
             <dl class="role">
-              <div><dt>담당</dt><dd>캘릭스 호 조종 및 항법</dd></div>
+              <div><dt>담당</dt><dd>캘릭스호 조종 및 항법</dd></div>
               <div><dt>특기</dt><dd>길 안내, 잔소리</dd></div>
               <div><dt>좋아하는 것</dt><dd>토끼, 당신과 보내는 시간</dd></div>
               <div><dt>싫어하는 것</dt><dd>기껏 기다렸는데 말없이 사라지는 것</dd></div>
               <div><dt>비고</dt><dd>본인 주장에 따르면 어른이다.</dd></div>
             </dl>
-            <button class="underline" data-route="bond">클로네와 가까워지기 ♡</button>
+            <div class="cast-links"><a class="wiki-read" href="wiki/#s-2"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M12 6C8 3 5 4 2 4.8v14C5 18 8 17 12 20c4-3 7-2 10-1.2v-14C19 4 16 3 12 6Zm0 0v14"/></svg>프로필 읽기</a>
+              <button class="underline" data-route="bond">클로네와 가까워지기 ♡</button></div>
           </div>
         </div>
         <div class="portrait second" id="lisette">
@@ -88,8 +89,8 @@
             <i lang="en">Lisette Rocher</i>
             <h2>리제트 로셰</h2>
             <p>“제 장래희망이요? 평범하게 취직해서 안정적인 직장생활을 하는 거요.”</p>
-            <div class="bio"><p>캘릭스 호의 항법 보조와 통신을 담당한다. 정해진 시간에 출근하고 정해진 시간에 퇴근하는 게 꿈이었는데 어쩌다 우주까지 올라와 버렸는지는 본인도 잘 모르겠다고 한다.</p>
-              <p>퇴근 시간이 지나면 통신을 받지 않는다는 원칙이 있다. 클로네가 걸어 올 때는 예외다. 이유를 물어보니 항법 담당자가 보내는 연락을 무시했다가 사고라도 나면 누가 책임질 거냐며 한참을 따졌다.</p><blockquote>참고로 어제의 통신 내용은 ‘리제, 저녁 뭐 먹을래?’였다.</blockquote></div>
+            <div class="bio"><p>캘릭스호의 항법 보조와 통신을 담당하는 클로네의 직속 후배. 그저 평범한 회사에 취직해서 꼬박꼬박 월급이나 받으며 사는 게 꿈이었는데 어쩌다 우주까지 올라오게 됐는지는 본인도 잘 모르겠다고.</p>
+              <p>퇴근 후에는 절대로 업무 연락을 받지 않는다는 철칙이 있다. 단, 클로네의 연락은 예외. 이에 대해 지적하자 혹시라도 선배한테 무슨 일이 생기면 그땐 누가 책임질 거냐며 도리어 역정을 냈다.</p><blockquote>참고로 어제 클로네로부터 수신한 긴급 교신의 내용은 「리제~ 오늘 저녁에 뭐 먹을래?」였다.</blockquote></div>
             <dl class="role">
               <div><dt>애칭</dt><dd>리제. 그렇다고 아무나 이렇게 불러도 된다는 뜻은 아니다.</dd></div>
               <div><dt>담당</dt><dd>항법 보조 및 통신</dd></div>
@@ -98,7 +99,8 @@
               <div><dt>싫어하는 것</dt><dd>초과근무, 무급 노동</dd></div>
               <div><dt>비고</dt><dd>본인의 요청으로 ‘좋아하는 것’의 마지막 항목은 삭제될 예정입니다.</dd></div>
             </dl>
-            <button class="underline" type="button" data-read-first>리제트의 수난일지 읽기 <span aria-hidden="true">↗</span></button>
+            <div class="cast-links"><a class="wiki-read" href="wiki/#s-3"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M12 6C8 3 5 4 2 4.8v14C5 18 8 17 12 20c4-3 7-2 10-1.2v-14C19 4 16 3 12 6Zm0 0v14"/></svg>프로필 읽기</a>
+              <button class="underline" type="button" data-read-first>리제트의 수난일지 읽기 <span aria-hidden="true">↗</span></button></div>
           </div>
         </div>
         <section class="people" aria-labelledby="links-title">

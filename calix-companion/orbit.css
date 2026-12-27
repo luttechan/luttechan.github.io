@@ -191,3 +191,10 @@
  .little-crew i{animation:none}
  .lamp img+img,.special-strip{transition:none}
 }
+
+.cast-links{display:flex;align-items:center;flex-wrap:wrap;gap:10px 22px}
+.cast-links>*{min-height:44px;font-size:clamp(14px,1.08vw,16px)}
+.wiki-read{display:inline-flex;align-items:center;gap:8px;justify-content:center;background:var(--frost);color:var(--lead);padding:8px 15px;font-weight:750;border-radius:8px;border:1px solid var(--edge)}
+.wiki-read:hover{border-color:currentColor}
+@media(min-width:981px) and (max-width:1280px){#nav{gap:clamp(14px,1.65vw,19px)}}
+@media(max-width:980px){.cast-links{column-gap:15px}.wiki-read{padding:7px 11px;gap:6px}.cast-links .underline{font-size:14px;gap:4px}}

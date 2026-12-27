@@ -3,6 +3,7 @@
   const $ = q => document.querySelector(q);
   const many = q => [...document.querySelectorAll(q)];
   const quiet = () => document.documentElement.hasAttribute("data-public");
+  if(location.protocol==="file:")for(const a of many('a[href^="wiki/"]'))a.setAttribute("href",a.getAttribute("href").replace("wiki/","wiki/index.html"));
   const menu = $(".menu");
   function expand(on) {
     menu.setAttribute("aria-expanded",String(on));
@@ -123,7 +124,7 @@
       [0,"오늘도 먼저 왔네. 딱히 기다린 건 아니지만, 한 바퀴 돌래?"],
       [1,"이 리본, 내 거야. 잘 어울리는 건… 알고 있었거든?"],
       [0,"이쪽 자리 비워 뒀어. 오늘 한 페이지는 나랑 같이 넘겨."],
-      [3,"나도 방금 왔는데? …왜, 몇 시에 나갔었는데?"]
+      [3,"으응? 나도 방금 왔는데? ……근데 너, 잠깐이라며. 두 시간이 잠깐이야?"]
     ],
     lisette:[
       [1,"감도는 어떠세요? ……아, 바로 옆에 계시지. 헤헤."],
@@ -287,7 +288,7 @@
       slides=[["clone-hello","클로네 로랑"],["lisette-hello","리제트 로셰"]];
       current=key==="lisette"?1:0;
     }else if(key==="comic"){
-      slides=[["day-off","리제, 저녁 뭐 먹을래?"]]; current=0;
+      slides=[["day-off","리제~ 오늘 저녁에 뭐 먹을래?"]]; current=0;
     }else if(key==="story"){
       slides=many("[data-story]").map(b=>[owner+"-"+b.dataset.story,b.textContent]);
       current=slides.findIndex(([k])=>k===owner+"-"+scene);
