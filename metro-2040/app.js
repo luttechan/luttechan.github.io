@@ -504,6 +504,8 @@ $("legendInfo").onclick=$("guide").onclick=describe;
 const boardTitle=()=>(regions[state.z]?.name||"전국")+" 지하철 노선도";
 const filename=ext=>boardTitle().replaceAll(" ","_")+"_"+state.year+"."+ext;
 function artSize(z){
+  if(state.uncertain&&z==="s")return [6500,5370];
+  if(state.uncertain&&z==="b")return [3100,2080];
   return z==="all"?[7900,4530]:z==="s"?[5800,4823]:z==="j"?[2200,1060]:[2500,1570];
 }
 function exportDrawing(){

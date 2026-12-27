@@ -16,6 +16,7 @@ const starStations={
 const nick={인천공항2터미널:"인천공항T2",인천공항1터미널:"인천공항T1",디지털미디어시티:"DMC",동대문역사문화공원:"동대문역사문화공원",대전역_혁신도시:"대전역"};
 const onlyShort={인천공항2터미널:"인천공항",송도달빛축제공원:"송도달빛축제공원",다대포해수욕장:"다대포해수욕장",정부과천청사:"정부과천청사"};
 const labelSides={
+ "s:호구포":[0,1],"s:인천논현":[0,-1],
  "c:정부청사":[-1,-1],"c:오정":[1,-1],"c:샘머리공원":[0,-1],
  "d:동대구역":[-1,-1],"b:태화강":[-1,1],"b:하단":[-1,-1],"b:서면":[1,-1]
 };
@@ -323,7 +324,14 @@ function drawBoard(b,options){
     }else{
       const stroke=clamp(lw*(e.end?.32:.25),.76,2.7);
       const rad=Math.max(.72,dotR-stroke*.45);
-      mark=circle(p,rad,'fill="#fff" stroke="'+main.l.color+'" stroke-width="'+round(stroke)+'"');
+      // Parallel express proposals share local stops but do not imply a transfer.
+      const express=e.where.find(d=>d!==main&&(d.l.id==="b1q"||d.l.id==="b2q")&&dist(p,d.p)>rad*1.65);
+      if(express&&!quiet){
+        mark+='<path d="M'+fmt(p)+'L'+fmt(express.p)+'" fill="none" stroke="'+main.l.color+'" stroke-width="'+round(stroke)+'"/>';
+        mark+=circle(express.p,rad*.84,'fill="#fff" stroke="'+main.l.color+'" stroke-width="'+round(stroke)+'"');
+        space.insert(box(express.p,dotR*2+1.2),4);
+      }
+      mark+=circle(p,rad,'fill="#fff" stroke="'+main.l.color+'" stroke-width="'+round(stroke)+'"');
     }
     if(e.focus)mark=circle(e.p,Math.max(wide,high)+9,'fill="#2763ff" fill-opacity=".16" stroke="#2162F2" stroke-width="2.5"')+mark;
     const symbol=quiet?'<g opacity=".14">'+mark+'</g>':'<g class="station" data-station="'+esc(e.k)+'" opacity="'+(isOuter&&!strong?outerAlpha:1)+'">'+mark+circle(e.p,Math.max(size+2,5.5),'fill="transparent"')+'</g>';
@@ -395,6 +403,25 @@ function drawBoard(b,options){
       space.insert(box(center,w+3,h+2.5));
       for(let i=.12;i<1;i+=.13)space.insert(box(mix(from,to,i),2),3);
       return center;
+    }
+    // In the full vector sheet keep a hard exclusion zone around labels, symbols
+    // and guide lines. Allow a short leader to cross a track in a dense corridor.
+    if(options.print||scale>1.9){
+      for(let step=10;step<=95;step+=5)for(const [dx,dy] of order){
+        const f=step/Math.hypot(dx,dy);
+        const from=[p[0]+dx*(e.wide+1.2),p[1]+dy*(e.high+1.2)];
+        const to=[from[0]+dx*f,from[1]+dy*f];
+        const center=[to[0]+dx*(w*.5+2),to[1]+dy*(h*.5+2)];
+        const bounds=box(center,w+3.5,h+2.5);
+        if(!inView(bounds)||space.hit(bounds))continue;
+        let clear=true;
+        for(let i=.04;i<1;i+=1.5/step)if(space.hit(box(mix(from,to,i),1.4),3)){clear=false;break}
+        if(!clear)continue;
+        connectors.push('<path d="M'+fmt(from)+'L'+fmt(to)+'" stroke="#8191A4" fill="none" stroke-linecap="round" stroke-width=".92"/>');
+        space.insert(bounds);
+        for(let i=.05;i<1;i+=1.5/step)space.insert(box(mix(from,to,i),1.8),3);
+        return center;
+      }
     }
   }
   const locationsNamed=[];

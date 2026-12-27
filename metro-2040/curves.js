@@ -136,23 +136,26 @@ function composeStroke(z,key,values,positions,settings,lookup,reserve){
     lookup.set(k,{key:k,line,shape:segment,stops:own,poly:segment.pts,rounded:segment.samples,length:segment.total});
   }
 }
+const extraBoards={};
+function extraPaths(z,items){extraBoards[z]=items}
 const boardsByRegion={};
-function boardDesign(z,width,height,inkRoutes,plannedPins={},settings={}){
-  boardsByRegion[z]={width,height,inkRoutes,plannedPins,settings};
+function boardDesign(z,width,height,inkRoutes,settings={}){
+  boardsByRegion[z]={width,height,inkRoutes,settings};
 }
 function draftRoutes(){
   for(const [z,board] of Object.entries(boardsByRegion)){
-    const {inkRoutes,plannedPins,width,height,settings}=board;
+    const {inkRoutes,width,height,settings}=board;
     artboards[z]=[width,height];
-    const positions={},shared={},lookup=new Map();
+    const positions={},lookup=new Map();
     const local=lines.filter(l=>l.zone===z);
     maps[z]={positions,...settings};
-    for(const l of local)for(const n of new Set(l.paths.flat()))shared[n]=(shared[n]||0)+1;
     const reserve=(n,p)=>{if(!positions[n])positions[n]=p};
     for(const [k,values] of Object.entries(inkRoutes)){
       composeStroke(z,k,values,positions,settings,lookup,reserve);
     }
-    for(const [n,p] of Object.entries(plannedPins))reserve(n,p);
+    for(const [k,values] of Object.entries(extraBoards[z]||{})){
+      composeStroke(z,k,values,positions,settings,lookup,reserve);
+    }
     for(const line of local){
       line.tracks=line.paths.map((path,i)=>{
         const k=line.id+(i?"/"+i:"");
@@ -160,20 +163,7 @@ function draftRoutes(){
         if(line.year!==null&&line.year!==0&&line.paths.length===1&&path.length===1&&positions[path[0]]){
           return spreadStops(k,line,path,routeCurve([positions[path[0]]],0),[]);
         }
-        if(line.year!==null)throw Error("직접 그린 선형 누락 "+k);
-        const anchors=[];
-        for(const [j,n] of path.entries()){
-          if(positions[n]||!j||j===path.length-1||shared[n]>1){
-            const p=positions[n];
-            if(!p)throw Error("경유지 누락 "+k+"/"+n);
-            anchors.push({i:j,p});reserve(n,p);
-          }
-        }
-        const {pts}=octagonal(anchors.map(a=>a.p));
-        const shape=routeCurve(pts,settings.proposalRadius||settings.radius||18);
-        const track=spreadStops(k,line,path,shape,anchors);
-        for(const pt of track.stops)reserve(pt.n,pt.p);
-        return track;
+        throw Error("직접 그린 선형 누락 "+k);
       })
     }
   }
