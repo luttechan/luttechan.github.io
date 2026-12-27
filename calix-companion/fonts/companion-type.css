@@ -1,0 +1,81 @@
+/* Shared by the landing page, the character reference and both collections. */
+@font-face {
+  font-family: SUITE;
+  src: url("./SUITE-Variable.woff2") format("woff2");
+  font-weight: 300 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "School Miso";
+  src: url("./Dunggeunmiso-B.woff") format("woff");
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: Galmuri11;
+  src: url("./Galmuri11.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+:root {
+  --reading: SUITE, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --caption: "School Miso", var(--reading);
+  --pixel: Galmuri11, var(--reading);
+  font-family: var(--reading);
+}
+:root :is(.mark, .lead h1, .wiki-mark) {
+  font-family: Wanted, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+}
+.lr-label,
+.lr-num,
+.lr-dialog .lr-label,
+.lr-dialog .lr-progress,
+.tones i,
+#now p.direction {
+  font-family: var(--reading);
+}
+:root :is(.motto, [data-shield] h1, h2, h3, .cta, #doc h1, .hd .fold, .profile-head strong, .mark-page) {
+  font-family: var(--caption);
+  font-weight: 700;
+  font-synthesis: none;
+  letter-spacing: -0.018em;
+}
+:root .motto em,
+:root .get [lang="ja"] {
+  font-family: "Hiragino Maru Gothic ProN", "Yu Gothic", Meiryo, sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.045em;
+}
+:root .lead .motto {
+  line-height: 1.16;
+}
+#speech[data-sd] #now :is(p, strong) {
+  font-family: var(--pixel);
+  font-weight: 400;
+  letter-spacing: normal;
+  font-synthesis: none;
+}
+#speech[data-sd] #now p {
+  font-size: clamp(19px, calc(var(--body-size) + 5px), 26px);
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+#speech[data-sd] #now strong {
+  border-radius: 2px;
+  padding: 4px 15px;
+  font-size: 16px;
+  box-shadow:
+    0 2px #08091a,
+    inset 0 -2px #13133f22;
+}
+@media (max-width: 620px), (max-height: 520px) {
+  #speech[data-sd] #now p {
+    font-size: clamp(17px, calc(var(--body-size) + 2px), 22px);
+  }
+}
+
+:root .chat :is(p,.chat-measure) {
+  font: 400 clamp(15px, 1.1vw, 18px)/1.7 var(--pixel);
+  letter-spacing: normal;
+  overflow-wrap: anywhere;
+}

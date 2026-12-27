@@ -49,269 +49,332 @@
   }
   system.addEventListener("change", appearance);
   appearance();
-  const parts = many(".part"),
-    toc = byId("toc"),
-    drawer = byId("index"),
-    finder = byId("search"),
-    q = one(".search-field input");
-  const titles = new Map(parts.map((s) => [s.id, one(".fold span", s).textContent]));
-  const nameOf = (s) => [s.id.slice(2) + ". ", titles.get(s.id)].join("");
-  const results = byId("results");
-  let toastTimer, marked;
-  function notify(text) {
-    const n = one(".message");
-    n.textContent = text;
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => {
-      n.textContent = "";
-    }, 2000);
-  }
-  async function copyAnchor(key) {
-    const url = new URL(location.href);
-    url.search = "";
-    url.hash = key === "top" ? "" : key;
-    try {
-      await navigator.clipboard.writeText(url.href);
-      notify("주소를 복사했습니다.");
-    } catch {
-      if (!quiet()) window.prompt("문서 주소", url.href);
-    }
-  }
-  function fold(button, show) {
-    button.setAttribute("aria-expanded", String(show));
-    byId(button.getAttribute("aria-controls")).hidden = !show;
-  }
-  const toggleAll = byId("toc-mode"),
-    branches = many(".branch button", toc);
-  function refreshToggle() {
-    const all = branches.every((b) => b.getAttribute("aria-expanded") === "true");
-    toggleAll.setAttribute("aria-expanded", String(all));
-    toggleAll.textContent = all ? "모두 접기" : "모두 펼치기";
-  }
-  toggleAll.onclick = () => {
-    const expand = toggleAll.getAttribute("aria-expanded") !== "true";
-    for (const b of branches) fold(b, expand);
-    refreshToggle();
-  };
-  const links = new Map(many(".branch a").map((a) => [a.hash.slice(1), a]));
-  const scrollBox = one(".toc-body");
-  function revealAnchor(a) {
-    const holder = scrollBox.getBoundingClientRect(),
-      pos = a.getBoundingClientRect();
-    if (pos.top < holder.top || pos.bottom > holder.bottom)
-      scrollBox.scrollTop += pos.top - holder.top - holder.height * 0.42;
-  }
-  let active = "",
-    beforeRoot = "",
-    frame = 0;
-  function marker(id, manual = false) {
-    if (id === active && !manual) return;
-    const a = links.get(id);
-    if (!a) return;
-    const num = id.split(".")[0].slice(2);
-    if (num !== beforeRoot && !drawer.open) {
-      for (const b of branches) {
-        const group = b.closest(".branch");
-        if (!group.dataset.manual) fold(b, group.dataset.branch === num);
-      }
-      refreshToggle();
-      beforeRoot = num;
-    }
-    const lead = a.closest(".branch");
-    const current = a.closest("[hidden]") ? one("a", lead) : a;
-    active = id;
-    for (const el of many("[aria-current]", toc)) el.removeAttribute("aria-current");
-    current.setAttribute("aria-current", "location");
-    if (!drawer.open && !scrollBox.matches(":hover") && !toc.contains(document.activeElement))
-      revealAnchor(current);
-  }
-  function updateScroll() {
-    frame = 0;
-    if (quiet() || drawer.open) return;
-    const top = one(".mast").offsetHeight + 48;
-    let activePart = parts[0];
-    for (const part of parts) {
-      if (!part.getClientRects().length) continue;
-      if (part.getBoundingClientRect().top > top) break;
-      activePart = part;
-    }
-    marker(activePart.id);
-  }
-  function nextFrame() {
-    if (!frame) frame = requestAnimationFrame(updateScroll);
-  }
-  window.addEventListener("scroll", nextFrame, { passive: true });
-  window.addEventListener("resize", nextFrame, { passive: true });
   const focus = (el) => el?.focus({ preventScroll: true });
-  function go(id, target, track = true) {
-    const el = byId(id);
-    if (!el || quiet()) return;
-    drawer.close();
-    finder.close();
-    const part = el.closest(".part");
-    if (part) {
-      for (let s = part; s; s = s.parentElement.closest(".part")) fold(one(".fold", s), true);
+  let refresh = () => {},
+    hideIndex = () => {};
+  if (!document.body.dataset.collection) {
+    const parts = many(".part"),
+      toc = byId("toc"),
+      drawer = byId("index"),
+      finder = byId("search"),
+      q = one(".search-field input");
+    const titles = new Map(parts.map((s) => [s.id, one(".fold span", s).textContent]));
+    const nameOf = (s) => [s.id.slice(2) + ". ", titles.get(s.id)].join("");
+    const results = byId("results");
+    let toastTimer, marked;
+    function notify(text) {
+      const n = one(".message");
+      n.textContent = text;
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        n.textContent = "";
+      }, 2000);
     }
-    if (track && location.hash !== "#" + id) {
+    async function copyAnchor(key) {
+      const url = new URL(location.href);
+      url.search = "";
+      url.hash = key === "top" ? "" : key;
       try {
-        history.pushState(null, "", "#" + id);
+        await navigator.clipboard.writeText(url.href);
+        notify("주소를 복사했습니다.");
       } catch {
-        location.hash = id;
+        if (!quiet()) window.prompt("문서 주소", url.href);
       }
     }
-    if (marked) marked.classList.remove("search-flash");
-    const scrollable = target || el;
-    if (target) {
-      marked = target;
-      target.classList.add("search-flash");
+    function fold(button, show) {
+      button.setAttribute("aria-expanded", String(show));
+      byId(button.getAttribute("aria-controls")).hidden = !show;
     }
-    if (id === "top") window.scrollTo({ top: 0, behavior: "instant" });
-    else scrollable.scrollIntoView({ block: target ? "center" : "start", behavior: "instant" });
-    focus(target?.matches("button") ? target : el);
-    if (part) marker(part.id, true);
-    else nextFrame();
-  }
-  function route() {
-    const id = location.hash.slice(1);
-    if (/^(s-\d+(?:\.\d+)*|doc|top|end|play-[\w-]+)$/.test(id)) go(id, null, false);
-  }
-  window.addEventListener("hashchange", route);
-  function showNav() {
-    if (quiet()) return;
-    if (compact.matches) {
-      drawer.append(toc);
-      if (!drawer.open) drawer.showModal();
+    const toggleAll = byId("toc-mode"),
+      branches = many(".branch button", toc);
+    function refreshToggle() {
+      const all = branches.every((b) => b.getAttribute("aria-expanded") === "true");
+      toggleAll.setAttribute("aria-expanded", String(all));
+      toggleAll.textContent = all ? "모두 접기" : "모두 펼치기";
     }
-    const a = links.get(active);
-    if (a) {
-      const b = one("button", a.closest(".branch"));
-      if (b) fold(b, true);
+    toggleAll.onclick = () => {
+      const expand = toggleAll.getAttribute("aria-expanded") !== "true";
+      for (const b of branches) fold(b, expand);
       refreshToggle();
-      marker(active, true);
-      revealAnchor(a);
+    };
+    const links = new Map(many(".branch a").map((a) => [a.hash.slice(1), a]));
+    const scrollBox = one(".toc-body");
+    function revealAnchor(a) {
+      const holder = scrollBox.getBoundingClientRect(),
+        pos = a.getBoundingClientRect();
+      if (pos.top < holder.top || pos.bottom > holder.bottom)
+        scrollBox.scrollTop += pos.top - holder.top - holder.height * 0.42;
     }
-    focus(a || toc);
-  }
-  drawer.addEventListener("close", () => {
-    if (!drawer.open) {
-      byId("toc-seat").append(toc);
-      nextFrame();
+    let active = "",
+      beforeRoot = "",
+      frame = 0;
+    function marker(id, manual = false) {
+      if (id === active && !manual) return;
+      const a = links.get(id);
+      if (!a) return;
+      const num = id.split(".")[0].slice(2);
+      if (num !== beforeRoot && !drawer.open) {
+        for (const b of branches) {
+          const group = b.closest(".branch");
+          if (!group.dataset.manual) fold(b, group.dataset.branch === num);
+        }
+        refreshToggle();
+        beforeRoot = num;
+      }
+      const lead = a.closest(".branch");
+      const current = a.closest("[hidden]") ? one("a", lead) : a;
+      active = id;
+      for (const el of many("[aria-current]", toc)) el.removeAttribute("aria-current");
+      current.setAttribute("aria-current", "location");
+      if (!drawer.open && !scrollBox.matches(":hover") && !toc.contains(document.activeElement))
+        revealAnchor(current);
     }
-  });
-  compact.addEventListener("change", () => {
-    if (drawer.open) drawer.close();
-  });
-  // Only headings, displayed prose and public scene titles are indexed. No spoilers.
-  const norm = (s) => s.normalize("NFC").toLowerCase().replace(/\s/g, "");
-  const catalog = many(
-    "article .hd,article [data-text],.profile tr,.speak,.pairs tbody tr,.callnames tbody tr",
-  ).map((el) => {
-    const part = el.closest(".part");
-    const top = part.closest(".d1");
-    const play = el.dataset.speak;
-    const type = play ? (el.matches(".voice") ? "상황" : "대화") : el.matches(".hd") ? "문단" : "본문";
-    const text = play
-      ? calixCompanionScenes[play].title
-      : el.matches(".hd")
-        ? nameOf(part)
-        : el.matches("tr")
-          ? Array.from(el.cells)
-              .map((x) => x.textContent)
-              .join("  ")
-          : el.textContent;
-    const category = top === part ? nameOf(top) : nameOf(top) + " / " + titles.get(part.id);
-    return { type, text, where: category, part, el, search: norm(text), context: norm(category) };
-  });
-  const shortcuts = ["s-1", "s-2", "s-3", "s-4", "s-5", "s-6", "s-7", "s-8"];
-  function search() {
-    const raw = q.value.trim(),
-      term = norm(raw);
-    const found = term
-      ? catalog
-          .flatMap((entry) => {
-            const { type, search, context } = entry;
-            if (
-              search.includes(term) ||
-              (type === "상황" && term.includes("가나") && (context + search).includes(term))
-            )
-              return [entry];
-            if (
-              raw.split(/\s+/).length > 1 &&
-              raw.split(/\s+/).every((w) => (context + search).includes(norm(w)))
-            )
-              return [entry];
-            return [];
-          })
-          .sort((a, b) => (a.type === "문단" ? 0 : 1) - (b.type === "문단" ? 0 : 1))
-      : shortcuts.map((id) => catalog.find((x) => x.type === "문단" && x.part.id === id));
-    one(".result-count").textContent = term ? "검색 결과 " + found.length + "건" : "바로가기";
-    const nodes = found.map((r) => {
-      const a = make("a");
-      a.href = "#" + (r.el.id && r.el.matches(".speak") ? r.el.id : r.part.id);
-      if (term) a.append(make("small", r.type + "  /  " + r.where));
-      const line = make("span"),
-        idx = r.text.toLowerCase().indexOf(raw.toLowerCase());
-      if (idx >= 0 && term) {
-        const left = Math.max(0, idx - 38),
-          end = Math.min(r.text.length, idx + raw.length + 65);
-        line.append(
-          (left ? "…" : "") + r.text.slice(left, idx),
-          make("mark", r.text.substr(idx, raw.length)),
-          r.text.slice(idx + raw.length, end) + (end < r.text.length ? "…" : ""),
-        );
-      } else line.textContent = r.text;
-      a.append(line);
-      a.addEventListener("click", (e) => {
-        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-        e.preventDefault();
-        e.stopPropagation();
-        go(a.hash.slice(1), r.type === "문단" ? null : r.el);
-      });
-      return a;
+    function updateScroll() {
+      frame = 0;
+      if (quiet() || drawer.open) return;
+      const top = one(".mast").offsetHeight + 48;
+      let activePart = parts[0];
+      for (const part of parts) {
+        if (!part.getClientRects().length) continue;
+        if (part.getBoundingClientRect().top > top) break;
+        activePart = part;
+      }
+      marker(activePart.id);
+    }
+    function nextFrame() {
+      if (!frame) frame = requestAnimationFrame(updateScroll);
+    }
+    window.addEventListener("scroll", nextFrame, { passive: true });
+    window.addEventListener("resize", nextFrame, { passive: true });
+    function go(id, target, track = true) {
+      const el = byId(id);
+      if (!el || quiet()) return;
+      drawer.close();
+      finder.close();
+      const part = el.closest(".part");
+      if (part) {
+        for (let s = part; s; s = s.parentElement.closest(".part")) fold(one(".fold", s), true);
+      }
+      if (track && location.hash !== "#" + id) {
+        try {
+          history.pushState(null, "", "#" + id);
+        } catch {
+          location.hash = id;
+        }
+      }
+      if (marked) marked.classList.remove("search-flash");
+      const scrollable = target || el;
+      if (target) {
+        marked = target;
+        target.classList.add("search-flash");
+      }
+      if (id === "top") window.scrollTo({ top: 0, behavior: "instant" });
+      else scrollable.scrollIntoView({ block: target ? "center" : "start", behavior: "instant" });
+      focus(target?.matches("button") ? target : el);
+      if (part) marker(part.id, true);
+      else nextFrame();
+    }
+    function route() {
+      const id = location.hash.slice(1);
+      const legacy = { "s-6.1": "clone", "s-6.2": "lisette", "s-6.3": "kana" };
+      if (Object.hasOwn(legacy, id)) return location.replace("voices.html#" + legacy[id]);
+      if (id.startsWith("play-") && Object.hasOwn(calixCompanionScenes, id.slice(5))) {
+        if (id.includes("-voice-")) return location.replace("voices.html#" + id);
+        if (id.startsWith("play-special-")) return location.replace("episodes.html#" + id);
+      }
+      if (/^(s-\d+(?:\.\d+)*|doc|top|end|play-[\w-]+)$/.test(id)) go(id, null, false);
+    }
+    window.addEventListener("hashchange", route);
+    function showNav() {
+      if (quiet()) return;
+      if (compact.matches) {
+        drawer.append(toc);
+        if (!drawer.open) drawer.showModal();
+      }
+      const a = links.get(active);
+      if (a) {
+        const b = one("button", a.closest(".branch"));
+        if (b) fold(b, true);
+        refreshToggle();
+        marker(active, true);
+        revealAnchor(a);
+      }
+      focus(a || toc);
+    }
+    drawer.addEventListener("close", () => {
+      if (!drawer.open) {
+        byId("toc-seat").append(toc);
+        nextFrame();
+      }
     });
-    results.replaceChildren(...nodes);
-    results.scrollTop = 0;
-  }
-  q.addEventListener("input", search);
-  q.form.addEventListener("submit", (e) => {
-    e.preventDefault();
-    if (!e.isComposing) one("a", results)?.click();
-  });
-  function openDialog(id) {
-    if (quiet()) return;
-    if (id === "index") return showNav();
-    if (id === "search") {
-      q.value = "";
-      search();
+    compact.addEventListener("change", () => {
+      if (drawer.open) drawer.close();
+    });
+    // Only headings, displayed prose and public scene titles are indexed. No spoilers.
+    const norm = (s) => s.normalize("NFC").toLowerCase().replace(/\s/g, "");
+    const catalog = many(
+      "article .hd,article [data-text],.profile tr,.speak,.pairs tbody tr,.callnames tbody tr",
+    ).map((el) => {
+      const part = el.closest(".part");
+      const top = part.closest(".d1");
+      const play = el.dataset.speak;
+      const type = play ? (el.matches(".voice") ? "상황" : "대화") : el.matches(".hd") ? "문단" : "본문";
+      const text = play
+        ? calixCompanionScenes[play].title
+        : el.matches(".hd")
+          ? nameOf(part)
+          : el.matches("tr")
+            ? Array.from(el.cells)
+                .map((x) => x.textContent)
+                .join("  ")
+            : el.textContent;
+      const category = top === part ? nameOf(top) : nameOf(top) + " / " + titles.get(part.id);
+      return { type, text, where: category, part, el, search: norm(text), context: norm(category) };
+    });
+    for (const [id, item] of Object.entries(calixCompanionScenes)) {
+      const voice = id.includes("-voice-");
+      if (!voice && !id.startsWith("special-")) continue;
+      const who = [...new Set(item.lines.map((l) => l[0]).filter(Boolean))].join(" ");
+      const name = voice ? "상호작용 대사" : "특별 에피소드";
+      const where = name + " / " + who;
+      catalog.push({
+        type: voice ? "상황" : "에피소드",
+        text: item.title,
+        where,
+        context: norm(where),
+        search: norm(item.title),
+        path: (voice ? "voices" : "episodes") + ".html#play-" + id,
+      });
     }
-    const d = byId(id);
-    if (!d.open) d.showModal();
-    if (id === "search") focus(q);
+    const shortcuts = ["s-1", "s-2", "s-3", "s-4", "s-5", "s-6", "s-7", "s-8"];
+    function search() {
+      const raw = q.value.trim(),
+        term = norm(raw);
+      const found = term
+        ? catalog
+            .flatMap((entry) => {
+              const { type, search, context } = entry;
+              if (
+                search.includes(term) ||
+                (type === "상황" && (context + search.replace("/", "")).includes(term))
+              )
+                return [entry];
+              if (
+                raw.split(/\s+/).length > 1 &&
+                raw.split(/\s+/).every((w) => (context + search).includes(norm(w)))
+              )
+                return [entry];
+              return [];
+            })
+            .sort((a, b) => (a.type === "문단" ? 0 : 1) - (b.type === "문단" ? 0 : 1))
+        : shortcuts.map((id) => catalog.find((x) => x.type === "문단" && x.part.id === id));
+      one(".result-count").textContent = term ? "검색 결과 " + found.length + "건" : "바로가기";
+      const nodes = found.map((r) => {
+        const a = make("a");
+        a.href = r.path || "#" + (r.el.id && r.el.matches(".speak") ? r.el.id : r.part.id);
+        if (term) a.append(make("small", r.type + "  /  " + r.where));
+        const line = make("span"),
+          idx = r.text.toLowerCase().indexOf(raw.toLowerCase());
+        if (idx >= 0 && term) {
+          const left = Math.max(0, idx - 38),
+            end = Math.min(r.text.length, idx + raw.length + 65);
+          line.append(
+            (left ? "…" : "") + r.text.slice(left, idx),
+            make("mark", r.text.substr(idx, raw.length)),
+            r.text.slice(idx + raw.length, end) + (end < r.text.length ? "…" : ""),
+          );
+        } else line.textContent = r.text;
+        a.append(line);
+        a.addEventListener("click", (e) => {
+          if (r.path) {
+            if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) finder.close();
+            return;
+          }
+          if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+          e.preventDefault();
+          e.stopPropagation();
+          go(a.hash.slice(1), r.type === "문단" ? null : r.el);
+        });
+        return a;
+      });
+      results.replaceChildren(...nodes);
+      results.scrollTop = 0;
+    }
+    q.addEventListener("input", search);
+    q.form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (!e.isComposing) one("a", results)?.click();
+    });
+    function openDialog(id) {
+      if (quiet()) return;
+      if (id === "index") return showNav();
+      if (id === "search") {
+        q.value = "";
+        search();
+      }
+      const d = byId(id);
+      if (!d.open) d.showModal();
+      if (id === "search") focus(q);
+    }
+    finder.addEventListener("keydown", (e) => {
+      if (e.isComposing || !["ArrowUp", "ArrowDown"].includes(e.key)) return;
+      const items = many("#results a"),
+        index = items.indexOf(document.activeElement);
+      e.preventDefault();
+      const el = items[index + (e.key === "ArrowDown" ? 1 : -1)] || q;
+      focus(el);
+      if (el !== q) el.scrollIntoView({ block: "nearest" });
+    });
+    document.addEventListener("keydown", (e) => {
+      if (
+        e.key !== "/" ||
+        e.isComposing ||
+        e.ctrlKey ||
+        e.altKey ||
+        e.metaKey ||
+        e.repeat ||
+        quiet() ||
+        one("dialog[open]")
+      )
+        return;
+      e.preventDefault();
+      openDialog("search");
+    });
+    document.addEventListener("click", (e) => {
+      if (quiet() || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      const a = e.target.closest('a[href^="#"]');
+      if (a) {
+        e.preventDefault();
+        go(a.hash.slice(1));
+        return;
+      }
+      const b = e.target.closest("button");
+      if (!b) return;
+      const k = b.dataset;
+      if (k.open && k.open !== "display") return openDialog(k.open);
+      if (k.copy) return void copyAnchor(k.copy);
+      if (b.hasAttribute("data-to-toc")) return showNav();
+      if (b.classList.contains("fold") || b.matches(".branch button")) {
+        fold(b, b.getAttribute("aria-expanded") !== "true");
+        if (b.closest(".branch")) {
+          b.closest(".branch").dataset.manual = "yes";
+          refreshToggle();
+          marker(active, true);
+        } else nextFrame();
+      }
+    });
+    refresh = nextFrame;
+    hideIndex = () => {
+      q.value = "";
+      results.replaceChildren();
+    };
+    if (!quiet() && location.hash) {
+      route();
+      document.fonts.ready.then(() => {
+        if (!quiet() && !one("dialog[open]") && window.scrollY < 2) route();
+      });
+    }
   }
-  finder.addEventListener("keydown", (e) => {
-    if (e.isComposing || !["ArrowUp", "ArrowDown"].includes(e.key)) return;
-    const items = many("#results a"),
-      index = items.indexOf(document.activeElement);
-    e.preventDefault();
-    const el = items[index + (e.key === "ArrowDown" ? 1 : -1)] || q;
-    focus(el);
-    if (el !== q) el.scrollIntoView({ block: "nearest" });
-  });
-  document.addEventListener("keydown", (e) => {
-    if (
-      e.key !== "/" ||
-      e.isComposing ||
-      e.ctrlKey ||
-      e.altKey ||
-      e.metaKey ||
-      e.repeat ||
-      quiet() ||
-      one("dialog[open]")
-    )
-      return;
-    e.preventDefault();
-    openDialog("search");
-  });
   const speech = byId("speech"),
     playback = one(".playback"),
     panels = one(".panels"),
@@ -381,6 +444,9 @@
     press = null;
   function stage(key, scene) {
     const cast = Array.from(new Set(scene.lines.map((l) => actors[l[0]]).filter(Boolean)));
+    const sd = scene.lines.length <= 4;
+    speech.toggleAttribute("data-sd", sd);
+    if (sd) calixDolls.set(speech, scene);
     speech.classList.toggle("no-photo", !cast.length);
     panels.replaceChildren(
       ...cast.map((who) => {
@@ -400,8 +466,16 @@
           },
           { once: true },
         );
-        img.src = src;
-        pane.append(img);
+        if (sd) {
+          const cell = make("span");
+          cell.className = "doll";
+          cell.append(img);
+          pane.append(cell);
+          img.src = "art/sd-" + who + ".webp";
+        } else {
+          img.src = src;
+          pane.append(img);
+        }
         return pane;
       }),
     );
@@ -423,7 +497,12 @@
       name.dataset.actor = actor || "other";
       now.replaceChildren(name, content);
     }
-    for (const panel of panels.children) panel.classList.toggle("lit", actor === panel.dataset.actor);
+    for (const panel of panels.children) {
+      panel.classList.toggle("lit", actor === panel.dataset.actor);
+      if (speech.hasAttribute("data-sd")) calixDolls.show(panel, id, lines, index);
+    }
+    if (last && document.body.dataset.collection)
+      document.dispatchEvent(new CustomEvent("calix-read", { detail: id }));
     tap.scrollTop = 0;
     press = null;
     speech.toggleAttribute("data-last", last);
@@ -508,8 +587,7 @@
   tap.addEventListener("click", (e) => {
     const p = press;
     press = null;
-    if (e.defaultPrevented || (p && (p.moved || Math.hypot(e.clientX - p.x, e.clientY - p.y) > 5)))
-      return;
+    if (e.defaultPrevented || (p && (p.moved || Math.hypot(e.clientX - p.x, e.clientY - p.y) > 5))) return;
     if (window.getSelection()?.toString()) return;
     turn(1);
   });
@@ -551,33 +629,17 @@
       d.addEventListener("click", (e) => {
         if (e.target !== d) return;
         const r = d.getBoundingClientRect();
-        if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom)
-          d.close();
+        if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) d.close();
       });
   }
   document.addEventListener("click", (e) => {
     if (quiet() || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-    const a = e.target.closest('a[href^="#"]');
-    if (a) {
-      e.preventDefault();
-      go(a.hash.slice(1));
-      return;
-    }
     const b = e.target.closest("button");
     if (!b) return;
     const k = b.dataset;
-    if (k.open) return openDialog(k.open);
     if (k.speak) return start(b);
-    if (k.copy) return void copyAnchor(k.copy);
-    if (b.hasAttribute("data-to-toc")) return showNav();
-    if (b.classList.contains("fold") || b.matches(".branch button")) {
-      fold(b, b.getAttribute("aria-expanded") !== "true");
-      if (b.closest(".branch")) {
-        b.closest(".branch").dataset.manual = "yes";
-        refreshToggle();
-        marker(active, true);
-      } else nextFrame();
-    } else if (k.mode || k.size) {
+    if (k.open === "display" && !byId("display").open) byId("display").showModal();
+    if (k.mode || k.size) {
       if (k.mode) {
         mode = k.mode;
         save("mode", mode);
@@ -587,27 +649,20 @@
         save("size", size);
       }
       appearance();
-      nextFrame();
+      refresh();
     }
   });
   function visibility() {
     if (quiet()) {
       stop();
       one(".message").textContent = "";
-      q.value = "";
-      results.replaceChildren();
+      hideIndex();
       for (const d of many("dialog[open]")) d.close();
       return;
     }
     for (const img of many("img[data-src]")) if (!img.hasAttribute("src")) img.src = img.dataset.src;
-    nextFrame();
+    refresh();
   }
   document.addEventListener("calix-preview", visibility);
   visibility();
-  if (!quiet() && location.hash) {
-    route();
-    document.fonts.ready.then(() => {
-      if (!quiet() && !one("dialog[open]") && window.scrollY < 2) route();
-    });
-  }
 })();

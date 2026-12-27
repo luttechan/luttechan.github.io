@@ -138,10 +138,18 @@
     const hour=new Date().getHours();
     const pool=hour<6||hour>=21?[2,3]:hour<12?[0,1]:hour<17?[0,2]:[1,3];
     let i=pool[Math.floor(Math.random()*pool.length)];
+    // Let the grid reserve the tallest speech bubble at the actual font size.
+    for(const [,line] of greetings[actor]){
+      const gauge=document.createElement("span");
+      gauge.className="chat-measure";
+      gauge.setAttribute("aria-hidden","true");
+      gauge.dataset.text=line;
+      b.closest(".chat").append(gauge);
+    }
     function greet(){
-      const [face,line]=greetings[actor][i];
+      const [,line]=greetings[actor][i];
       const k=actor==="clone"?2:3;
-      const x=(face%k)*100/(k-1),y=Math.floor(face/k)*100/(k-1);
+      const x=(i%k)*100/(k-1),y=Math.floor(i/k)*100;
       b.firstElementChild.style.backgroundPosition=x+"% "+y+"%";
       $("#hello-"+actor).textContent=line;
     }
@@ -160,7 +168,7 @@
     secret.firstElementChild.hidden=hide;
     secret.lastElementChild.hidden=!hide;
     const reaction=$("[data-react=lisette]");
-    reaction.firstElementChild.style.backgroundPosition=hide?"100% 50%":"50% 50%";
+    reaction.firstElementChild.style.backgroundPosition=hide?"100% 100%":"50% 100%";
     $("#hello-lisette").textContent=hide?"……업무상 존경하고 있습니다.":"선배한테 너무 들러붙지 마세요.";
   });
   const lamp=$(".lamp");

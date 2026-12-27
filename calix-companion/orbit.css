@@ -16,12 +16,13 @@
 .deck,.profile,.feature>*,.trail>*,.comic-intro>*{min-width:0}
 .autograph{width:40%;aspect-ratio:1.5;position:relative;margin:-13.5% 0 -4% 1%;background:url(media/autographs.webp) left center /200% 100% no-repeat;transform:rotate(-6deg);pointer-events:none;filter:drop-shadow(0 3px 6px #24356614)}
 .second .autograph{background-position:right center}
-.chat{position:relative;display:flex;gap:14px;align-items:center;padding:0 2%;margin-top:20px}
-.chat button{flex:none;border-radius:50%;padding:3px;border:1px solid var(--edge);background:#fff;box-shadow:0 3px 9px #1a24490c}
-.chat .reaction{display:block;border-radius:inherit;width:clamp(58px,5.7vw,84px);aspect-ratio:1;background:white url(media/faces-clone.webp) no-repeat 0 0 /200% 200%;transition:box-shadow .2s}
-.chat button:hover .reaction{box-shadow:0 0 0 3px var(--edge)}
-.chat [data-react=lisette] .reaction{background-image:url(media/faces-lisette.webp);background-size:300% 300%}
-.chat p{position:relative;font-size:clamp(15px,1.18vw,18px);line-height:1.62;font-weight:670;max-width:25em;padding:14px 21px;border-radius:22px;background:var(--frost);text-wrap:pretty}
+.chat{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center;padding:0 2%;margin-top:20px}
+.chat button{grid-area:1 / 1;border-radius:40%;padding:0;background:radial-gradient(ellipse at center 93%,#14224138,transparent 62%) center bottom/67% 10% no-repeat}
+.chat .reaction{display:block;width:clamp(82px,7.5vw,113px);aspect-ratio:8/9;background:url(media/hello-clone-sd.webp) no-repeat 0 0/200% 200%;transition:filter .2s}
+.chat button:hover .reaction{filter:drop-shadow(0 4px 4px var(--edge))}
+.chat [data-react=lisette] .reaction{background-image:url(media/hello-lisette-sd.webp);background-size:300% 200%}
+.chat-measure{visibility:hidden;pointer-events:none;user-select:none}.chat-measure:before{content:attr(data-text)}
+.chat :is(p,.chat-measure){grid-area:1 / 2;min-width:0;display:grid;align-content:center;align-self:stretch;position:relative;font-size:clamp(15px,1.18vw,18px);line-height:1.62;font-weight:670;max-width:25em;padding:14px 21px;border-radius:22px;background:var(--frost);text-wrap:pretty}
 .chat p:before{content:"";position:absolute;right:100%;top:calc(50% - 7px);border:7px solid transparent;border-right:9px solid var(--frost)}
 .profile>i,.profile .underline{color:var(--lead)}
 .profile>i{font-size:clamp(29px,2.4vw,40px);margin-bottom:6px}
@@ -128,7 +129,8 @@
  .portrait.second{margin-top:55px}
  .deck,.second .deck{width:97%}
  .chat{padding:0;gap:11px;min-height:72px;margin-top:17px}
- .chat p{font-size:15px;padding:11px 14px;line-height:1.52}
+ .chat .reaction{width:clamp(64px,19.5vw,90px)}
+ .chat :is(p,.chat-measure){font-size:15px;padding:11px 14px;line-height:1.52}
  .profile>p{font-size:18px;margin:14px 0;text-wrap:pretty}
  .profile>i{font-size:32px}
  .profile h2{font-size:34px}
