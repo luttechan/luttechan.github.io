@@ -21,7 +21,7 @@
     if (event.key === 'Escape' && small.matches && !menu.hidden) setOpen(false, true);
   });
   document.addEventListener('click', event => {
-    if (small.matches && !menu.hidden && !header.contains(event.target)) setOpen(false, !event.target.closest('a, button, input, select'));
+    if (small.matches && !menu.hidden && !header.contains(event.target)) setOpen(false, !event.target.closest('a, button, input, select, textarea'));
   });
   header.addEventListener('focusout', event => {
     if (event.relatedTarget && !header.contains(event.relatedTarget)) setOpen(false);
@@ -103,8 +103,18 @@
   const topic = document.querySelector('#topic');
   if (topic) {
     const product = document.querySelector('#product');
-    const link = document.querySelector('#mail');
+    const form = document.querySelector('#inquiry');
+    const fields = document.querySelector('#inquiry-fields');
+    const sender = document.querySelector('#sender');
+    const reply = document.querySelector('#reply');
+    const message = document.querySelector('#message');
+    const subject = document.querySelector('#subject');
+    const send = document.querySelector('#send');
+    const result = document.querySelector('#result');
+    const direct = document.querySelector('#direct-mail');
     const address = document.querySelector('.address');
+    // The CDN may rewrite mailto links before its email decoder runs.
+    const recipient = form.action.split('/').pop();
     const copy = document.querySelector('#copy');
     const status = document.querySelector('#copied');
     const params = new URLSearchParams(location.search);
@@ -115,23 +125,76 @@
     function updateMail() {
       const type = topic.selectedOptions[0].text;
       const project = product.value ? product.selectedOptions[0].text : '';
-      const subject = '[' + (project || 'Lutein Studio') + '] ' + type;
-      const technical = topic.value === 'tech';
-      const fields = ['문의 유형 | ' + type];
-      if (project) fields.push('관련 프로젝트 | ' + project);
-      if (technical) fields.push('', '제품 버전', '운영체제', '문제 발생 과정');
-      fields.push('', '문의 내용', '');
-      link.href = address.href + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(fields.join('\r\n'));
-      document.querySelector('#tech').hidden = !technical;
+      subject.value = '[' + (project || 'Lutein Studio') + '] ' + type;
+      direct.href = 'mailto:' + recipient + '?subject=' + encodeURIComponent(subject.value);
+      document.querySelector('#tech').hidden = topic.value !== 'tech';
     }
     [topic, product].forEach(el => el.addEventListener('change', updateMail));
     window.addEventListener('pageshow', updateMail);
-    document.querySelector('.choices').hidden = false;
     updateMail();
+    function notify(text, failed = false) {
+      result.textContent = text;
+      direct.hidden = !failed;
+    }
+    form.addEventListener('input', event => {
+      if (event.target === sender || event.target === message) event.target.setCustomValidity('');
+      if (!send.disabled && result.textContent) notify('');
+    });
+    form.addEventListener('submit', async event => {
+      event.preventDefault();
+      if (send.disabled || document.querySelector('#honeypot').value) return;
+      sender.setCustomValidity(sender.value.trim() ? '' : '이름을 입력해 주세요.');
+      message.setCustomValidity(message.value.trim() ? '' : '문의 내용을 입력해 주세요.');
+      if (!form.reportValidity()) return;
+      updateMail();
+      const data = {
+        name: sender.value.trim(),
+        email: reply.value.trim(),
+        '문의 유형': topic.selectedOptions[0].text,
+        '관련 프로젝트': product.selectedOptions[0].text,
+        message: message.value.trim(),
+        _subject: subject.value,
+        _url: document.querySelector('#form-url').value,
+        _template: 'table',
+        _honey: ''
+      };
+      fields.disabled = send.disabled = true;
+      send.textContent = '보내는 중…';
+      form.setAttribute('aria-busy', 'true');
+      notify('');
+      const controller = new AbortController();
+      const timeout = setTimeout(() => controller.abort(), 60000);
+      try {
+        const response = await fetch(form.dataset.endpoint, {
+          method: 'POST',
+          headers: {Accept: 'application/json', 'Content-Type': 'application/json'},
+          body: JSON.stringify(data),
+          credentials: 'omit',
+          referrerPolicy: 'origin',
+          signal: controller.signal
+        });
+        const receipt = response.ok ? await response.json() : null;
+        if (!(receipt?.success === true || receipt?.success === 'true') ||
+            /activat|confirm your (?:email|form)/i.test(receipt.message || '')) {
+          notify('접수를 확인하지 못했습니다. 입력한 내용은 그대로 남아 있습니다.', true);
+          return;
+        }
+        form.reset();
+        updateMail();
+        notify('문의가 접수되었습니다. 입력하신 이메일로 답변드리겠습니다.');
+      } catch {
+        notify('전송 결과를 확인할 수 없습니다. 입력한 내용은 그대로 남아 있습니다.', true);
+      } finally {
+        clearTimeout(timeout);
+        fields.disabled = send.disabled = false;
+        send.textContent = '문의 보내기';
+        form.setAttribute('aria-busy', 'false');
+      }
+    });
     copy.hidden = false;
     copy.addEventListener('click', async () => {
       try {
-        await navigator.clipboard.writeText(address.textContent);
+        await navigator.clipboard.writeText(recipient);
         status.textContent = '주소를 복사했습니다.';
       } catch {
         const selection = window.getSelection();
