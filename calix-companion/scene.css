@@ -73,7 +73,7 @@ h1 svg{position:absolute;left:-2%;width:102%;height:auto;bottom:-18%;z-index:-1;
 .profile>i{display:block;font-size:clamp(29px,3vw,58px);color:var(--blue);letter-spacing:-.012em}
 h2{font-size:clamp(34px,3.8vw,65px);font-weight:850;letter-spacing:-.052em;line-height:1.24}
 .profile p,.story p,.trail p{line-height:1.82;font-size:clamp(16px,1.19vw,20px);margin:17px 0 24px;opacity:.92;font-weight:530}
-.profile p{max-width:22em;min-height:3.8em;text-wrap:pretty}
+.profile p{max-width:22em;margin-bottom:10px;word-break:keep-all;text-wrap:balance}
 .frame{display:block;position:relative;overflow:hidden;border-radius:6px 36px 6px 36px;background:var(--deep);width:100%}
 .frame img{width:100%;height:auto;transition:transform .45s ease}
 .frame:hover img{transform:scale(1.03)}
@@ -200,15 +200,14 @@ dialog .cta:hover{background:var(--stripe)}
 .portrait.second{margin-top:clamp(54px,8vw,128px);scroll-margin-top:90px}
 .second .deck:before{inset:0 2% 0 -2%;transform:rotate(3deg);background:#ffe383}
 .second .frame{border-radius:36px 6px 36px 6px}
-.second .profile p{margin-bottom:10px;min-height:0}
 .second .underline{width:fit-content}
 .trail .stops{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));max-width:392px}
 .trail .stops button{padding-inline:6px;white-space:nowrap}
 @media(max-width:385px){.trail .stops{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .role,.role div{display:flex;flex-wrap:wrap;gap:8px 17px;align-items:center;font-size:15px}
 .role{margin:18px 0}
-.role div{gap:8px}
-.role dt{font-size:13px;opacity:.75}
+.role div{gap:8px;flex-wrap:nowrap;word-break:keep-all}
+.role dt{flex:none;font-size:13px;opacity:.75}
 .role dd{margin:0;font-weight:700}
 .story .authors{margin:0 0 14px;gap:20px}
 .authors button{font-size:17px;min-height:40px;padding:0 1px;border-radius:0;border:0;border-bottom:2px solid transparent;color:#d5ddf8}
