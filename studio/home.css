@@ -71,6 +71,31 @@ p { text-wrap: pretty }
 .line:hover, .return:hover { color: var(--ink); text-decoration-thickness: 2px }
 .button:hover { background: var(--ink) }
 
+/* Keep each rule in the gap. A new row starts flush with the text. */
+.segments {
+  --segment-gap: 1.15em;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  column-gap: var(--segment-gap);
+  overflow: hidden;
+  overflow: clip;
+}
+.segments > span { min-width: 0; position: relative }
+.segments > span + span::before {
+  content: "";
+  position: absolute;
+  left: calc(var(--segment-gap) / -2);
+  top: 50%;
+  transform: translateY(-50%);
+  height: .84em;
+  border-left: 1px solid currentColor;
+  opacity: .48;
+}
+dt .segments { --segment-gap: .85em }
+#principles .segments > [lang="en"] { font-size: .8em; font-weight: 560; color: var(--muted); letter-spacing: -.02em }
+.line .segments { padding-block: .12em; margin-block: -.12em }
+
 /* Product artwork sits beside a text label at every size. */
 .product-name { display: inline-flex; align-items: center; gap: .48em; max-width: 100%; vertical-align: middle }
 .product-name > span { min-width: 0 }
@@ -200,7 +225,8 @@ time, .rows small, .byline { font-size: .9375rem; color: var(--muted); font-vari
 .prose .character { max-width: 310px }
 .prose > .actions:first-child { margin-top: 0 }
 .prose h3 small { display: inline-block; font: 500 1rem/1.4 var(--serif); letter-spacing: -.03em; color: var(--muted); margin-left: .45em }
-.prose .signature { font-family: var(--serif); font-weight: 640; margin-top: 2em }
+.prose .signature { font-family: var(--serif); margin-top: 2em }
+.prose .signature strong { font-weight: 760 }
 .prose ol { margin: 0; padding-inline-start: 1.55em }
 .prose li + li { margin-top: .6em }
 .prose li::marker { color: var(--accent); font-variant-numeric: tabular-nums; font-weight: 680 }
@@ -211,6 +237,8 @@ dl div:first-child { padding-top: 0 }
 dt { color: var(--muted) }
 dd { font-weight: 620 }
 dd .line { font-size: inherit; padding-block: 0 }
+.country { white-space: nowrap }
+.country img { display: inline-block; width: 1.5em; vertical-align: -.12em; margin-right: .45em; box-shadow: 0 0 0 1px rgb(25 27 31 / 14%) }
 .catalog, .archive, .support, .contact-layout { padding-bottom: var(--rhythm) }
 .detail { display: grid; align-items: center; grid-template-columns: 1.1fr .9fr; gap: clamp(38px,5vw,80px); margin-bottom: var(--rhythm) }
 .detail h2 { font: 650 clamp(1.6rem,2.4vw,2.25rem)/1.5 var(--serif); letter-spacing: -.055em }
