@@ -123,7 +123,7 @@ h1 {
 
 /* The same product links work in both catalogue views. */
 .products { padding-block: clamp(62px,6vw,115px) clamp(90px,9vw,165px) }
-.section-head, .bar, .foot, .actions { display: flex; align-items: center; justify-content: space-between }
+.section-head, .bar, .actions { display: flex; align-items: center; justify-content: space-between }
 .section-head { margin-bottom: clamp(30px,3vw,56px) }
 h2 { font-weight: 690; font-size: clamp(3rem,5.85vw,6.6rem); letter-spacing: -.065em; line-height: 1.05 }
 .views:not([hidden]) { display: flex; gap: 5px }
@@ -157,15 +157,12 @@ article p { margin-top: .44em; color: #62595c; font-size: clamp(1rem,1.12vw,1.2r
 [data-layout=list] .shortcuts { position: absolute; right: 0; top: 50%; transform: translateY(-50%); margin: 0 }
 
 /* Studio directory */
-.end { display: grid; grid-template-columns: 2.5fr 1fr .65fr; gap: 35px; padding-block: clamp(68px,7vw,130px) }
-.end h2 { font-size: clamp(2.5rem,4vw,4.8rem); font-weight: 665; letter-spacing: -.054em }
-.end h2 a { display: inline-flex; align-items: center; gap: .2em }
-.end .mark { width: 1.4em; margin-left: -.12em }
-.end p { margin-top: 1em; font-size: clamp(1rem,1.2vw,1.3rem) }
-.end nav { display: flex; flex-direction: column; align-items: start; font-size: clamp(1.1rem,1.45vw,1.5rem); font-weight: 620; letter-spacing: -.035em }
-.end nav a { padding-block: .48em }
-.foot { border-top: 1px solid #fff9f46b; padding-block: 1.9em; font-size: .9375rem }
-.foot small { font-size: inherit }
+.end, .end nav, .signature { display: flex; align-items: center }
+.end { justify-content: space-between; gap: 32px; padding-block: clamp(47px,5.4vw,112px) }
+.signature { font-size: clamp(2rem,3.2vw,4rem); font-weight: 665; letter-spacing: -.054em; gap: .2em }
+.signature .mark { width: 1.4em; margin-left: -.12em }
+.end nav { gap: clamp(23px,3.1vw,60px); font-size: clamp(1rem,1.25vw,1.35rem); font-weight: 620 }
+.end nav a { display: grid; align-items: center; min-height: 44px }
 
 /* Contact and film remain ordinary links without JS. */
 html:has(dialog[open]) { overflow: hidden }
@@ -192,7 +189,7 @@ video { display: block; width: 100%; aspect-ratio: 16/9; background: #000 }
   video { aspect-ratio: 9/16 }
 }
 @media (hover:hover) {
-  .poster nav a:not(.logo,.contact):hover, footer nav a:hover, .foot a:hover, .shortcuts a:hover, dialog a:hover { text-decoration: underline; text-underline-offset: .24em }
+  .poster nav a:not(.logo,.contact):hover, footer nav a:hover, .shortcuts a:hover, dialog a:hover { text-decoration: underline; text-underline-offset: .24em }
   .contact:hover { background: var(--ink); color: var(--ivory) }
   .film:hover img, article > a:hover .scene { transform: scale(1.055) }
   .film:hover svg { transform: scale(1.13) }
@@ -227,7 +224,7 @@ video { display: block; width: 100%; aspect-ratio: 16/9; background: #000 }
   [data-layout=list] .cover { grid-row: span 2 }
   [data-layout=list] h3 { align-self: end }
   [data-layout=list] p { align-self: start }
-  .end { grid-template-columns: 2fr 1fr .7fr }
+
 }
 @media (max-width: 740px) {
   :root { --edge: 5vw }
@@ -250,8 +247,8 @@ video { display: block; width: 100%; aspect-ratio: 16/9; background: #000 }
   .works { grid-template-columns: 1fr }
   [data-layout=list] article:has(.shortcuts) > a { padding-bottom: 6px }
   [data-layout=list] .shortcuts { position: static; transform: none; padding-left: 123px; margin-bottom: 12px }
-  .end { grid-template-columns: 1fr 1fr; padding-block: 49px }
-  .end > div { grid-column: 1 / -1 }
+  .end { flex-direction: column; padding-block: 45px; gap: 20px }
+  .end nav { flex-wrap: wrap; justify-content: center; gap: 0 5vw }
 }
 @media (max-width: 560px) {
   .poster nav { gap: 4.7vw }
@@ -275,13 +272,17 @@ video { display: block; width: 100%; aspect-ratio: 16/9; background: #000 }
   [data-layout=list] .shortcuts { padding-left: 26vw; font-size: .875rem }
   [data-layout=list] h3 { font-size: 1.24rem }
   [data-layout=list] p { font-size: .94rem }
-  .end h2 { font-size: 10.4vw }
-  .foot { font-size: .875rem }
+  .signature { font-size: 10vw }
+  .end nav { font-size: .9375rem }
 }
 @media (max-width: 365px) {
   .poster nav { gap: 3.7vw }
+
   .contact svg { display: none }
   .title p { font-size: .92rem }
   .section-head h2 { font-size: 2.25rem }
   #contact { padding: 20px }
+}
+@media (max-width: 412px) {
+  .end nav { display: grid; grid-template-columns: auto auto; gap: 0 12vw }
 }
