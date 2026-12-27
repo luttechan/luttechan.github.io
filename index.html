@@ -1,63 +1,157 @@
 <!doctype html>
 <html lang="ko">
-  <head>
-    <meta name="google-site-verification" content="qc9YR3X8lauTnWkebdnceXkAy63JhSzQM8N-F6G2AIs" />
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="color-scheme" content="dark">
-    <meta name="description" content="교육 자료의 보편화를 위하여. 언어 학습에 필요한 도구를 만드는 Lutté의 프로젝트와 기록.">
-    <meta property="og:title" content="Lutté — Projects">
-    <meta property="og:description" content="교육 자료의 보편화를 위하여.">
-    <meta property="og:image" content="https://luttechan.github.io/calix/assets/aurora-198/rooftop.webp">
-    <title>Lutté — Projects</title>
-    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="sky.css">
-    <script defer src="sky.js"></script>
-    <link rel="stylesheet" href="lutte.css">
-  <script defer src="lutte.js"></script>
-  <link rel="stylesheet" href="calix/vesper/lutte-hero.css?v=37">
+<head>
+  <meta charset="utf-8">
+  <meta name="google-site-verification" content="qc9YR3X8lauTnWkebdnceXkAy63JhSzQM8N-F6G2AIs">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#dc143c">
+  <title>Lutein Studio</title>
+  <meta name="description" content="언어 학습과 대학 생활을 위한 소프트웨어. Lutein Studio의 Calix, Lexift, iris, ANV Extended를 만나보세요.">
+  <link rel="canonical" href="https://luttechan.github.io/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://luttechan.github.io/">
+  <meta property="og:title" content="Lutein Studio">
+  <meta property="og:description" content="언어 학습과 대학 생활을 위한 소프트웨어">
+  <meta property="og:image" content="https://luttechan.github.io/studio/clone.webp">
+  <meta property="og:image:alt" content="Lutein Studio의 클로네 로랑">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="studio/icon.svg">
+  <link rel="preload" href="studio/wanted-home.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="studio/home.css">
+  <script defer src="studio/home.js"></script>
 </head>
-  <body id="top" data-site="index">
-  <lutte-bar class="global-bar"><a href="index.html">Lutté ↗</a></lutte-bar>
-    <a class="skip" href="#projects">프로젝트로 이동</a>
-    <a class="vesper-note" href="calix/vesper/#spot" aria-label="Calix Vesper iOS 출시 예정, 37초 영상 보기">
-      <span class="wrap">
-        <strong>Calix <i>Vesper</i></strong>
-        <small>iOS 출시 예정</small>
-        <span class="watch"><svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 1v14L15 8Z" fill="currentColor"/></svg>37초 영상</span>
-      </span>
-    </a>
-    <header>
+<body id="top">
+  <a class="skip" href="#projects">제품으로 이동</a>
+  <header class="poster">
+    <nav class="wrap" aria-label="주요 메뉴">
+      <a class="logo" href="#top" aria-label="Lutein Studio 홈"><span class="mark"></span></a>
+      <a href="#projects">Products</a>
+      <a href="#studio">Studio</a>
+      <a class="notes" href="note.html">Note</a>
+      <a class="contact" href="contact.html" data-contact>Contact
+        <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="4.5" width="20" height="15" rx="3"/><path d="m3 6 9 7 9-7"/></svg>
+      </a>
+    </nav>
+    <div class="hero wrap">
+      <div class="title">
+        <h1>Lutein <br>Studio<span class="glint" aria-hidden="true"></span></h1>
+        <p>언어 학습과 대학 생활을 위한 소프트웨어</p>
+      </div>
+      <a href="calix/vesper/#spot" class="film" aria-label="Calix Vesper 소개 영상 재생, 37초">
+        <span class="still">
+          <img src="calix/vesper/first-train.webp" width="1672" height="941" alt="">
+          <svg aria-hidden="true" viewBox="0 0 40 40"><circle cx="20" cy="20" r="20"/><path d="M16 12.6v14.8L28 20Z"/></svg>
+        </span>
+        <span>Calix Vesper<small>영상 보기 <span>00:37</span></small></span>
+      </a>
+    </div>
+    <img class="portrait" src="studio/clone.webp" width="1122" height="1402" fetchpriority="high" alt="헤드폰을 목에 걸고 뒤돌아보는 클로네 로랑">
+  </header>
 
-      <div class="hero wrap">
-        <canvas aria-hidden="true" width="900" height="800"></canvas>
-        <div class="intro">
-          <h1>Lutté</h1>
-          <p>언어를 배우고, 학습 도구를 만듭니다.</p>
+  <main>
+    <section class="products wrap" id="projects" aria-labelledby="products-heading">
+      <div class="section-head">
+        <h2 id="products-heading">Products</h2>
+        <div class="views" role="group" aria-label="제품 표시 방식" hidden>
+          <button type="button" data-mode="grid" aria-pressed="true" aria-label="갤러리 보기" title="갤러리 보기">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="8.5" height="8.5" rx="1.5"/><rect x="13.5" y="2" width="8.5" height="8.5" rx="1.5"/><rect x="2" y="13.5" width="8.5" height="8.5" rx="1.5"/><rect x="13.5" y="13.5" width="8.5" height="8.5" rx="1.5"/></svg>
+          </button>
+          <button type="button" data-mode="list" aria-pressed="false" aria-label="목록 보기" title="목록 보기">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 3h20v3H2zm0 7.5h20v3H2zM2 18h20v3H2z"/></svg>
+          </button>
         </div>
       </div>
-    </header>
-    <main class="wrap">
-      <section id="projects">
-        <div class="heading"><h2>Projects</h2><a href="lutte_family/">Lutté Family ↗</a></div>
-        <a class="row" href="lexift/"><span>01</span><h3>Lexift</h3><p>한글 발음으로 일본어와 중국어 입력</p><i aria-hidden="true">↗</i></a>
-        <a class="row" href="calix/aurora/"><span>02</span><h3>Calix Aurora</h3><p>대학생을 위한 스터디 플래너</p><i aria-hidden="true">↗</i></a>
-        <a class="row" href="lutte_family/anv_extended/"><span>03</span><h3>ANV Extended</h3><p>Anki 학습 자료 음성 변환</p><i aria-hidden="true">↗</i></a>
-        <a class="row" href="iris/"><span>04</span><h3>iris</h3><p>문장으로 익히는 TOEIC &amp; TEPS 어휘</p><i aria-hidden="true">↗</i></a>
-        <div class="project-links"><a href="calix/aurora/#download">Calix Aurora 다운로드 ↓</a><a href="calix/guide/">사용 설명서 ↗</a></div>
-        <a class="repos" href="https://github.com/luttechan?tab=repositories">All repositories ↗</a>
-      </section>
-      <section id="song">
+      <div class="works" data-layout="grid">
+        <article>
+          <a href="calix/aurora/">
+            <div class="cover aurora">
+              <img class="scene" src="calix/assets/aurora-1105/orchard-sky.webp" alt="" loading="lazy">
+              <img class="screen" src="calix/assets/aurora-1105/home.webp" alt="Calix Aurora의 할 일과 집중 타이머" loading="lazy">
+            </div>
+            <h3>Calix Aurora</h3>
+            <p>대학생용 Windows 플래너</p>
+          </a>
+          <div class="shortcuts"><a href="calix/aurora/#download">다운로드</a><a href="calix/guide/">사용 설명서</a></div>
+        </article>
+        <article>
+          <a href="calix/vesper/">
+            <div class="cover vesper">
+              <img class="scene" src="calix/vesper/first-train.webp" loading="lazy" alt="">
+              <img class="phone" src="calix/guide/screens/ios-timetable.webp" alt="Calix Vesper의 시간표" loading="lazy">
+            </div>
+            <h3>Calix Vesper</h3>
+            <p>iPhone 시간표와 과제 관리</p>
+          </a>
+        </article>
+        <article>
+          <a href="calix-companion/">
+            <div class="cover"><img class="scene" src="calix-companion/media/orbit-orchard.webp" loading="lazy" alt="별빛 과수원의 클로네와 리제트"></div>
+            <h3>Calix Companion</h3>
+            <p>클로네와 리제트의 이야기</p>
+          </a>
+        </article>
+        <article>
+          <a href="lexift/">
+            <div class="cover"><img class="scene" src="studio/lexift.webp" loading="lazy" alt=""></div>
+            <h3>Lexift</h3>
+            <p>한글 발음으로 일본어·중국어 입력</p>
+          </a>
+        </article>
+        <article>
+          <a href="iris/">
+            <div class="cover iris"><img class="scene" src="studio/iris.webp" loading="lazy" alt=""></div>
+            <h3>iris</h3>
+            <p>TOEIC·TEPS 영어 단어장</p>
+          </a>
+        </article>
+        <article>
+          <a href="lutte_family/anv_extended/">
+            <div class="cover"><img class="scene" src="studio/anv.webp" loading="lazy" alt=""></div>
+            <h3>ANV Extended</h3>
+            <p>Anki 카드에 음성 추가</p>
+          </a>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer id="studio">
+    <div class="wrap">
+      <div class="end">
         <div>
-          <h2>Femme Fatale</h2><p>M2U × Guriri</p>
-          <a href="https://www.youtube.com/watch?v=6HH9nv8UPc8">YouTube ↗</a>
+          <h2><a href="#top"><span class="mark"></span>Lutein Studio</a></h2>
+          <p>개발자 Lutté의 스튜디오</p>
         </div>
-        <a id="listen" aria-label="Femme Fatale 재생" href="https://www.youtube.com/watch?v=6HH9nv8UPc8">
-          <img src="https://i.ytimg.com/vi/6HH9nv8UPc8/hqdefault.jpg" alt="">
-          <span aria-hidden="true">▶</span>
-        </a>
-      </section>
-    </main>
-    <footer class="wrap"><span>© Lutté</span><a href="contact.html">Contact</a><a href="#top">Top ↑</a></footer>
-  </body>
+        <nav aria-label="스튜디오"><a href="lutte_family/">Lutté Family</a><a href="clone.html">Cloné</a><a href="note.html">Note</a></nav>
+        <nav aria-label="연락처"><a href="contact.html" data-contact>Contact</a><a href="https://github.com/luttechan?tab=repositories">GitHub</a></nav>
+      </div>
+      <div class="foot"><small>© Lutein Studio</small><a href="#top">Back to top</a></div>
+    </div>
+  </footer>
+
+  <dialog id="player" aria-labelledby="film-title">
+    <div class="bar">
+      <h2 id="film-title">Calix Vesper <span>우산 챙기기</span></h2>
+      <button type="button" data-close aria-label="영상 닫기" autofocus></button>
+    </div>
+    <video playsinline controls preload="none" poster="calix/vesper/first-train.webp" aria-label="Calix Vesper 소개 영상">
+      <source media="(max-aspect-ratio: 4/5)" type="video/mp4" src="calix/vesper/Calix-Vesper-9x16.mp4">
+      <source type="video/mp4" src="calix/vesper/Calix-Vesper-16x9.mp4">
+      <track kind="captions" src="calix/vesper/film.ko.vtt" srclang="ko" label="한국어">
+    </video>
+    <a class="film-link" href="calix/vesper/">Calix Vesper 제품 페이지</a>
+  </dialog>
+
+  <dialog id="contact" aria-labelledby="contact-title">
+    <div class="bar">
+      <h2 id="contact-title">Contact</h2>
+      <button type="button" data-close aria-label="연락처 닫기" autofocus></button>
+    </div>
+    <a class="email" href="mailto:seraph_72@naver.com">seraph_72@naver.com</a>
+    <div class="actions">
+      <button type="button" class="copy" aria-live="polite">주소 복사</button>
+      <a href="contact.html">연락처 및 후원</a>
+    </div>
+  </dialog>
+</body>
 </html>
