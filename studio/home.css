@@ -363,8 +363,12 @@ footer { background: var(--ink); color: var(--ivory) }
 .legal small { font-size: inherit }
 .legal div { display: flex; flex-wrap: wrap; gap: 12px 23px }
 .legal strong { color: var(--ivory); font-weight: 710 }
-@media (max-width: 880px) {
+@media (max-width: 980px) {
   .legal { flex-direction: column-reverse; align-items: flex-start }
+}
+@media (max-width: 560px) {
+  .legal div { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 10px 15px; width: 100% }
+  .legal div a { padding-block: 4px }
 }
 
 @media (max-width: 1120px) {
