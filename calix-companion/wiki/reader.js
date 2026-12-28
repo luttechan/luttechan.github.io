@@ -24,20 +24,27 @@
   const setting = (k) => "calix.wiki." + k;
   const load = (k) => {
     try {
-      return localStorage.getItem(setting(k));
+      return window.StudioConsent.local.getItem(setting(k));
     } catch {
       return null;
     }
   };
   const save = (k, v) => {
     try {
-      localStorage.setItem(setting(k), v);
+      window.StudioConsent.local.setItem(setting(k), v);
     } catch {}
   };
   const system = matchMedia("(prefers-color-scheme: dark)");
   const compact = matchMedia("(max-width: 960px), (max-height: 455px)");
   let mode = load("mode"),
     size = load("size");
+  document.addEventListener("studio:consent", ({detail}) => {
+    if (detail.preferencesChanged && detail.preferences) {
+      mode = load("mode");
+      size = load("size");
+      appearance();
+    }
+  });
   function appearance() {
     if (!["light", "dark", "auto"].includes(mode)) mode = "auto";
     if (!["15", "17", "20"].includes(size)) size = "17";

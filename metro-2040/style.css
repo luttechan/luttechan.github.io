@@ -375,3 +375,15 @@ body.expanded .map-footer{display:flex}
 @media(max-width:500px){body:not(.expanded) .map-footer:has(#orient:not([hidden])) .key>span:first-child{display:none}}
 @media(max-width:415px){.map-footer .key>span:first-child{display:none}}
 @media(max-width:370px){.map-footer .key{display:none}.map-footer{justify-content:flex-end}}
+footer:has([data-cookie-settings]) { display:flex; align-items:center; flex-wrap:wrap; gap:0 8px }
+footer:has([data-cookie-settings]) #guide { width:auto; flex:1 }
+footer [data-cookie-settings] { flex:none; font-size:12px; font-weight:600; color:#526483; padding:12px 0 12px 8px; text-underline-offset:3px }
+.map-footer [data-cookie-settings] { display:none; color:#526483; padding:10px 0; font-size:12px; font-weight:600; pointer-events:auto; text-underline-offset:3px; white-space:nowrap }
+:is(.folded,.expanded) .map-footer [data-cookie-settings] { display:block; margin-right:auto }
+@media(max-width:849px) {
+  .map-footer [data-cookie-settings] { display:block; margin-right:auto }
+}
+@media(max-width:500px) {
+  .map-footer { flex-wrap:wrap; row-gap:4px }
+  .map-footer .map-actions { margin-left:auto }
+}

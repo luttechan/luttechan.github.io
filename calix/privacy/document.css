@@ -1,0 +1,44 @@
+/* Calix uses the studio policy typography, navigation and print styles. */
+.calix-document .policy-meta strong { color:var(--ink); margin-left:.3em; font-weight:640 }
+.calix-document .policy-meta b { color:var(--accent); font-weight:700; margin-left:.32em }
+.calix-document .policy-text .policy-info { margin-top:0 }
+.calix-document .part:first-of-type { border-top:0; margin-top:2.2em; padding-top:0 }
+.calix-document .part :is(h3,.anchor) { scroll-margin-top:1em }
+@media screen and (max-width:980px) {
+  .calix-document .part :is(h3,.anchor) { scroll-margin-top:68px }
+}
+.calix-document .anchor { display:block }
+.calix-document .cols-4 th:first-child { width:19% }
+.calix-document .cols-4 th:last-child { width:27% }
+.calix-document .policy-text ul { list-style:disc; padding-left:1.25em }
+.calix-document .policy-text ul li + li { margin-top:.6em }
+.calix-document .policy-meta > div > span { max-width:100% }
+.calix-document .policy-meta [lang=en] > span + span { white-space:nowrap }
+.in-dialog .calix-document :is(.mast,.skip,footer) { display:none }
+.in-dialog .calix-document .policy-head { padding-top:clamp(24px,4vw,48px) }
+.in-dialog .calix-document .policy-grid { padding-bottom:40px }
+@media screen and (max-width:700px) {
+  .calix-document .policy-meta > div:first-child { flex-direction:column }
+  .calix-document .policy-meta { row-gap:.72em }
+  .calix-document .policy-text :is(.cols-3,.cols-4) { font-size:.955rem; border-block:1px solid #949493 }
+  .calix-document .policy-text :is(.cols-3,.cols-4) thead {
+    position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%);
+  }
+  .calix-document .policy-text :is(.cols-3,.cols-4) :is(tbody,tr,th,td) {
+    display:block; width:100%; border:0; padding:0;
+  }
+  .calix-document .policy-text :is(.cols-3,.cols-4) th[scope=row] {
+    padding:.64em .72em; font-size:1rem; font-weight:700;
+  }
+  .calix-document .policy-text :is(.cols-3,.cols-4) tr + tr { border-top:1px solid var(--line) }
+  .calix-document .policy-text :is(.cols-3,.cols-4) td { padding:.72em .74em 0 }
+  .calix-document .policy-text :is(.cols-3,.cols-4) td:last-child { padding-bottom:1.14em }
+  .calix-document .policy-text td[data-label]::before {
+    display:block; content:attr(data-label); font-size:.88em; font-weight:630; color:var(--muted); margin-bottom:.2em;
+  }
+}
+@media screen and (max-width:380px) {
+  .calix-document .policy-head h1 { font-size:clamp(1.48rem,8.65vw,2.1rem) }
+  .calix-document .policy-info th:first-child { width:37%; font-size:.93em; padding-inline:.45em }
+  .calix-document .policy-meta [lang=en] { font-size:.75rem }
+}

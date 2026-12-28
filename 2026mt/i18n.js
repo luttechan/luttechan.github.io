@@ -57,13 +57,13 @@
     document.dispatchEvent(new CustomEvent('gaclanguagechange',{detail:{language:code}}));
   }
   function closeGate(){gate.hidden=true;shell.hidden=false;shell.inert=false;document.body.classList.remove('choosing-language');requestAnimationFrame(()=>{if(returnFocus)returnFocus.focus();else{const target=location.hash&&document.getElementById(location.hash.slice(1));if(target)target.scrollIntoView();else window.scrollTo(0,0);$('#language-switch').focus({preventScroll:true})}})}
-  function choose(code){apply(code);selected=true;try{localStorage.setItem('gac-mt-language',code)}catch{}const url=new URL(location.href);url.searchParams.set('lang',code);history.replaceState(null,'',url);closeGate()}
+  function choose(code){apply(code);selected=true;try{window.StudioConsent.local.setItem('gac-mt-language',code)}catch{}const url=new URL(location.href);url.searchParams.set('lang',code);history.replaceState(null,'',url);closeGate()}
   function openGate(){returnFocus=document.activeElement;shell.inert=true;gate.hidden=false;document.body.classList.add('choosing-language');$('#language-cancel').hidden=!selected;const button=gate.querySelector(`[data-language="${language}"]`);button.focus()}
   document.querySelectorAll('[data-language]').forEach(button=>button.addEventListener('click',()=>choose(button.dataset.language)));
   $('#language-switch').addEventListener('click',openGate);$('#language-cancel').addEventListener('click',closeGate);
   gate.addEventListener('keydown',event=>{if(event.key==='Escape'&&selected){event.preventDefault();closeGate()}if(event.key==='Tab'){const nodes=Array.from(gate.querySelectorAll('button:not([hidden])'));const first=nodes[0],last=nodes[nodes.length-1];if(event.shiftKey&&document.activeElement===first){event.preventDefault();last.focus()}else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first.focus()}}});
   window.GACi18n={get data(){return locales[language]},get language(){return language},format,esc,station(name){return language==='ko'?name:(roman[name]||name)},stationFull(name){return language==='ko'?name:`${roman[name]||name} (${name})`}};
-  let saved;try{saved=localStorage.getItem('gac-mt-language')}catch{}
+  let saved;try{saved=window.StudioConsent.local.getItem('gac-mt-language')}catch{}
   const requested=new URL(location.href).searchParams.get('lang');
   if(locales[requested]||locales[saved]){apply(locales[requested]?requested:saved);selected=true;closeGate()}else{document.body.classList.add('choosing-language');gate.querySelector('button').focus()}
 })();

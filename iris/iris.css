@@ -146,3 +146,4 @@ html:has(dialog[open]){overflow:hidden}
 @media(max-width:720px){.quick{margin-top:6px}.hero .actions{gap:26px}.choose{column-gap:18px}}
 @media(max-width:390px){.choose{column-gap:14px}.choose button{font-size:15px}.hero .actions{gap:19px}.total{font-size:13px}}
 @media(max-width:355px){.choose{column-gap:11px}.choose button{font-size:14px}.hero .actions{gap:16px}}
+footer.wrap:has([data-cookie-settings]) { flex-wrap:wrap; row-gap:4px }

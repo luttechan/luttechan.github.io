@@ -69,12 +69,12 @@ function openIntro() {
 
 enter.addEventListener('click', () => opening.close());
 opening.addEventListener('close', () => {
-  try { sessionStorage.setItem(introSeen, 'seen'); } catch {}
+  try { window.StudioConsent.session.setItem(introSeen, 'seen'); } catch {}
 });
 openingReplay.hidden = false;
 openingReplay.addEventListener('click', openIntro);
 if (!location.hash) {
   let seen = false;
-  try { seen = sessionStorage.getItem(introSeen) === 'seen'; } catch {}
+  try { seen = window.StudioConsent.session.getItem(introSeen) === 'seen'; } catch {}
   if (!seen) openIntro();
 }

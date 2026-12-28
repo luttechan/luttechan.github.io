@@ -33,8 +33,32 @@ function localizeMap(){
   const icon=mapMarker.getElement();if(icon)icon.setAttribute('aria-label',d.venue);
   const container=mapInstance.getContainer();[['.leaflet-control-zoom-in',d.messages[10]],['.leaflet-control-zoom-out',d.messages[11]],['.leaflet-popup-close-button',d.messages[12]]].forEach(([selector,label])=>{const el=container.querySelector(selector);if(el){el.title=label;el.setAttribute('aria-label',label)}});
 }
-function initMap(){
-  if(!window.L||mapInstance)return;
+const mapPanel = document.getElementById('map');
+const placeholder = mapPanel.querySelector('.map-fallback');
+const mapClasses = mapPanel.className;
+const mapConsent = document.createElement('a');
+mapConsent.href = '/privacy/#article-36';
+mapConsent.dataset.cookieSettings = '';
+mapConsent.dataset.map = '';
+mapConsent.textContent = window.StudioConsent?.mapLabel ?? '외부 지도 사용 설정';
+let mapNear = false;
+function updateMap() {
+  if (!window.StudioConsent?.allows('external')) {
+    if (mapInstance) {
+      mapInstance.remove();
+      mapInstance = mapMarker = null;
+    }
+    if (!mapPanel.contains(mapConsent)) {
+      mapPanel.className = mapClasses;
+      mapPanel.removeAttribute('tabindex');
+      mapConsent.textContent = window.StudioConsent?.mapLabel ?? '외부 지도 사용 설정';
+      mapPanel.replaceChildren(mapConsent);
+    }
+    return;
+  }
+  if (mapInstance) return;
+  if (mapPanel.contains(mapConsent)) mapPanel.replaceChildren(placeholder);
+  if (!mapNear || !window.L) return;
   const el=document.querySelector('#map');el.innerHTML='';const lat=35.1814653368977,lng=129.2043528933586;
   mapInstance=L.map(el,{scrollWheelZoom:false}).setView([lat,lng],16);
   const tiles=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}).addTo(mapInstance);
@@ -42,7 +66,18 @@ function initMap(){
   mapMarker=L.marker([lat,lng],{icon:L.divIcon({className:'destination-pin',html:'⌂',iconSize:[42,42],iconAnchor:[21,21]}),title:i18n.data.venue}).addTo(mapInstance).bindPopup('').openPopup();
   mapInstance.on('popupopen',localizeMap);localizeMap();
 }
-if('IntersectionObserver' in window){const observer=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting)){initMap();observer.disconnect()}},{rootMargin:'400px'});observer.observe(document.querySelector('#map'))}else initMap();
+document.addEventListener('studio:consent', updateMap);
+if ('IntersectionObserver' in window) {
+  const observer = new IntersectionObserver(entries => {
+    if (entries.some(entry => entry.isIntersecting)) {
+      mapNear = true;
+      observer.disconnect();
+      updateMap();
+    }
+  }, {rootMargin:'400px'});
+  observer.observe(mapPanel);
+} else mapNear = true;
+updateMap();
 document.addEventListener('gaclanguagechange',()=>{updateRoute();localizeMap();if(dialog.open)showPhoto(current);document.querySelector('#toast').classList.remove('visible')});
 // Escape and fold UTF-8 lines to the iCalendar 75-octet limit.
 function calendarEscape(value){return value.replace(/\\/g,'\\\\').replace(/\n/g,'\\n').replace(/,/g,'\\,').replace(/;/g,'\\;')}

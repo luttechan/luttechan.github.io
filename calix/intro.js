@@ -7,7 +7,7 @@
   const sessionKey = "calix-intro-pen";
   let seen = false;
   try {
-    seen = sessionStorage.getItem(sessionKey) === "seen";
+    seen = window.StudioConsent.session.getItem(sessionKey) === "seen";
   } catch {}
   if (seen) {
     intro.remove();
@@ -26,7 +26,7 @@
     if (leaving) return;
     leaving = true;
     try {
-      sessionStorage.setItem(sessionKey, "seen");
+      window.StudioConsent.session.setItem(sessionKey, "seen");
     } catch {}
     intro.classList.add("leaving");
     function finish() {

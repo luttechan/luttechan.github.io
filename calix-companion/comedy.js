@@ -835,8 +835,8 @@ function mountComedy(root            ,images                      ,storageKey   
   const positionKey=storageKey+".position";
   const resume=()=>{
     try{
-      const i=Number(localStorage.getItem(storageKey));
-      if(Number.isInteger(i)&&available[i])return {page:i,at:readingPlace(localStorage.getItem(positionKey),i)};
+      const i=Number(window.StudioConsent.local.getItem(storageKey));
+      if(Number.isInteger(i)&&available[i])return {page:i,at:readingPlace(window.StudioConsent.local.getItem(positionKey),i)};
     }catch{/* Private mode */}
     return {page:0,at:undefined};
   };
@@ -847,6 +847,9 @@ function mountComedy(root            ,images                      ,storageKey   
     const mark=resume();
     read.textContent=(mark.page||mark.at?t("이어 읽기"):t("1화 읽기"))+"　→";
   };
+  document.addEventListener("studio:consent", ({detail}) => {
+    if (detail.preferencesChanged && detail.preferences) setCaption();
+  });
   setCaption();
   copy.append(node("span","lr-label","EP. 01"),node("strong","",episodeTitles[0]),read);
   cover.append(art("lunch"),copy);
@@ -912,15 +915,15 @@ function mountComedy(root            ,images                      ,storageKey   
     document.documentElement.dataset.performance==="low"||
     matchMedia("(prefers-reduced-motion:reduce)").matches;
   const suspended=()=>!dialog.open||document.hidden||document.documentElement.hasAttribute("data-public");
-  try{instant=localStorage.getItem(storageKey+".instant")==="yes"}catch{/* private */}
+  try{instant=window.StudioConsent.local.getItem(storageKey+".instant")==="yes"}catch{/* private */}
   const pressed=(el                  ,on        )=>el.setAttribute("aria-pressed",String(on));
   pressed(auto,false);pressed(speed,instant);
   function markPosition(){
     if(!dialog.open)return;
     const {page,block}=cues[index];
     try{
-      localStorage.setItem(storageKey,String(page));
-      localStorage.setItem(positionKey,JSON.stringify({page,block,ratio:0}));
+      window.StudioConsent.local.setItem(storageKey,String(page));
+      window.StudioConsent.local.setItem(positionKey,JSON.stringify({page,block,ratio:0}));
     }catch{/* private */}
   }
   function stopAuto(){
@@ -1015,7 +1018,7 @@ function mountComedy(root            ,images                      ,storageKey   
     if(writing){finish();return}
     if(index<cues.length-1){show(index+1);return}
     stopAuto();
-    try{localStorage.removeItem(storageKey);localStorage.removeItem(positionKey)}catch{/* private */}
+    try{window.StudioConsent.local.removeItem(storageKey);window.StudioConsent.local.removeItem(positionKey)}catch{/* private */}
     dialog.close();
   }
   function clear(){
@@ -1060,7 +1063,7 @@ function mountComedy(root            ,images                      ,storageKey   
   speed.onclick=()=>{
     instant=!instant;pressed(speed,instant);
     if(instant)finish();
-    try{localStorage.setItem(storageKey+".instant",instant?"yes":"no")}catch{/* private */}
+    try{window.StudioConsent.local.setItem(storageKey+".instant",instant?"yes":"no")}catch{/* private */}
   };
   close.onclick=()=>{markPosition();dialog.close()};
   dialog.oncancel=markPosition;dialog.onclose=()=>{if(!dialog.open)clear()};

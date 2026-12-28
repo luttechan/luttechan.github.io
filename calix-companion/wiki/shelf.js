@@ -29,8 +29,8 @@
     else marked[k].delete(id);
     if (writable)
       try {
-        if (checked) localStorage.setItem(prefix + k + "." + id, "1");
-        else localStorage.removeItem(prefix + k + "." + id);
+        if (checked) window.StudioConsent.local.setItem(prefix + k + "." + id, "1");
+        else window.StudioConsent.local.removeItem(prefix + k + "." + id);
       } catch {
         writable = false;
       }
@@ -58,7 +58,7 @@
     try {
       for (const k of keys) {
         for (const id of byId.keys()) {
-          if (localStorage.getItem(prefix + k + "." + id) === "1") marked[k].add(id);
+          if (window.StudioConsent.local.getItem(prefix + k + "." + id) === "1") marked[k].add(id);
           else marked[k].delete(id);
         }
       }
@@ -182,7 +182,14 @@
     if (hidden() || $("#speech").open || scope !== "new") return;
     redrawAfter(document.activeElement.closest("[data-card]"));
   });
+  document.addEventListener("studio:consent", ({detail}) => {
+    if (detail.preferencesChanged && detail.preferences) {
+      restore();
+      if (!$("#speech").open) draw();
+    }
+  });
   window.addEventListener("storage", (e) => {
+    if (!window.StudioConsent?.allows("preferences")) return;
     if (!writable || (e.key && !e.key.startsWith(prefix))) return;
     restore();
     if (!$("#speech").open) draw();

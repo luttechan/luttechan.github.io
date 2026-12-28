@@ -33,7 +33,10 @@ const copy=(f)=>{
     }else fs.copyFileSync(from,to);
  }
 };
+copy("studio/consent.js");
 if(mode!=="companion"){
+ for(const file of ["home.js","home.css","wanted.woff2","icon.svg","mark.png"])copy("studio/"+file);
+ for(const file of ["policy.css","policy.js"])copy("privacy/"+file);
  for(const v of fs.readdirSync(source)){
   if(v.startsWith(".")||["account"].includes(v))continue;
   copy("calix/"+v);
