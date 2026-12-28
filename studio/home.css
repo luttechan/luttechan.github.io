@@ -362,6 +362,10 @@ footer { background: var(--ink); color: var(--ivory) }
 .legal { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 24px; border-top: 1px solid #555356; font-size: .875rem; color: #ccc9c8 }
 .legal small { font-size: inherit }
 .legal div { display: flex; flex-wrap: wrap; gap: 12px 23px }
+.legal strong { color: var(--ivory); font-weight: 710 }
+@media (max-width: 880px) {
+  .legal { flex-direction: column-reverse; align-items: flex-start }
+}
 
 @media (max-width: 1120px) {
   .directory { grid-template-columns: 1fr }
@@ -461,7 +465,6 @@ footer { background: var(--ink); color: var(--ivory) }
   .directory nav { grid-template-columns: .86fr 1.14fr; gap: 24px 16px }
   .directory nav a { font-size: .9rem; padding-block: 9px }
   .directory nav .group-title { margin-bottom: 2px }
-  .legal { flex-direction: column-reverse; align-items: flex-start }
 }
 @media (max-width: 530px) {
   .logos { grid-template-columns: 1fr; gap: 18px }
