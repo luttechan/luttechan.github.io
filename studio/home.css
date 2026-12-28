@@ -360,11 +360,13 @@ footer { background: var(--ink); color: var(--ivory) }
 .directory nav a { display: block; width: fit-content; font-size: .9375rem; line-height: 1.5; letter-spacing: -.02em; padding-block: 7px; color: #d5d1cf }
 .directory nav .group-title { font-weight: 680; font-size: 1rem; color: var(--ivory); margin-bottom: .55em }
 .legal { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 24px; border-top: 1px solid #555356; font-size: .875rem; color: #ccc9c8 }
-.legal small { font-size: inherit }
-.legal div { display: flex; flex-wrap: wrap; gap: 12px 23px }
+.legal small { font-size: inherit; flex-shrink: 0 }
+.legal div { display: flex; flex-wrap: wrap; gap: 12px 20px; justify-content: flex-end; align-items: baseline }
+.legal div a { word-break: keep-all; text-wrap: balance }
 .legal strong { color: var(--ivory); font-weight: 710 }
-@media (max-width: 980px) {
+@media (max-width: 1190px) {
   .legal { flex-direction: column-reverse; align-items: flex-start }
+  .legal div { justify-content: flex-start }
 }
 @media (max-width: 560px) {
   .legal div { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 10px 15px; width: 100% }

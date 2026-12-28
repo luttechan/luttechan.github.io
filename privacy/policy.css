@@ -7,7 +7,7 @@
   src: url("/assets/fonts/PretendardVariable.woff2") format("woff2");
 }
 :root { scroll-behavior: auto }
-:is(.privacy,.terms) main {
+:is(.privacy,.terms,.ip,.eula) main {
   font-family: StudioReading, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
   font-weight: 440;
   letter-spacing: -.012em;
@@ -25,6 +25,9 @@
   letter-spacing: -.032em;
 }
 .policy-text strong { font-weight: 700 }
+:is(.ip,.eula) .policy-head h1 { text-wrap: balance }
+.policy-text blockquote { margin: 1.25em 0; padding: .8em 1.15em; border-inline-start: 3px solid var(--accent); background: #f0efec; break-inside: avoid }
+.policy-text blockquote p { margin: 0; font-size: .95em }
 .policy-text :is(p,li) { text-wrap: pretty }
 .policy-text :is(p,td,th,li) { line-break: strict }
 .sr-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap }
