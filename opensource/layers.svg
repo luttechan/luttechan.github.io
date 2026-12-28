@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 340" width="620" height="340" fill="none">
+  <defs>
+    <linearGradient id="rim" x1="0" y1="0" x2="1" y2=".15" gradientUnits="objectBoundingBox">
+      <stop stop-color="#ff7390"/><stop offset=".49" stop-color="#ff5574"/><stop offset=".5" stop-color="#bd0c32"/><stop offset="1" stop-color="#920c2f"/>
+    </linearGradient>
+    <linearGradient id="cover" x2=".28" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#ffede9"/></linearGradient>
+    <linearGradient id="base" x1="0" y1="0" x2=".83" y2="1"><stop stop-color="#ff5477"/><stop offset="1" stop-color="#bc0c30"/></linearGradient>
+    <linearGradient id="edge" x2="1" y2="0"><stop stop-color="#fffdfb"/><stop offset=".5" stop-color="#ffacae"/><stop offset="1" stop-color="#ffcaca"/></linearGradient>
+    <pattern id="grid" width="64" height="32" patternUnits="userSpaceOnUse"><path d="M0 16 32 0l32 16-32 16z" stroke="#fff" stroke-opacity=".23" stroke-width=".7"/></pattern>
+    <radialGradient id="fade"><stop offset=".25" stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/></radialGradient>
+    <mask id="mask"><ellipse cx="312" cy="178" rx="316" ry="183" fill="url(#fade)"/></mask>
+    <path id="slab" d="M155 112Q143 106 155 100L300 28Q312 22 324 28L469 100Q481 106 469 112L324 184Q312 190 300 184Z"/>
+    <path id="side" d="M149 106V122Q149 125 155 128L300 200Q312 206 324 200L469 128Q475 125 475 122V106L312 185Z"/>
+    <path id="chevron" d="M-32-22H-48L-82 10-48 42H-32L-66 10Z"/>
+    <g id="layer">
+      <use href="#side" fill="url(#rim)" stroke="#ff97a8" stroke-width="1"/>
+      <use href="#slab" fill="url(#base)" stroke="#ffafba" stroke-width="1.4"/>
+      <path d="M170 113 284 170m57-2 111-55" stroke="#fff1ef" stroke-opacity=".48" stroke-width="1" stroke-dasharray="3 4"/>
+      <path d="m177 130 25 12m6 3 5 2" stroke="#ffe7e9" stroke-width="3" stroke-linecap="round"/>
+      <g fill="#ffe6ed"><circle cx="439" cy="132" r="2"/><circle cx="447" cy="128" r="2"/><circle cx="455" cy="124" r="2"/></g>
+    </g>
+    <g id="socket"><circle r="6" fill="#dc143c" stroke="#fff5f0" stroke-width="1.6"/><circle r="2.5" fill="#fff5f0"/></g>
+  </defs>
+  <path mask="url(#mask)" fill="url(#grid)" d="M0 0h620v340H0z"/>
+  <g stroke="#ffcece" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="m230 161-81 40H96l-61-30M387 169l79 41h59l53-26M226 126l-99-50H72M401 98l57-29h49l43-22"/>
+    <path d="m199 161-22-11H93L43 125m370 28 37-19h78l44 22m-179 84 78 39h57m-309-30-64 32H98" stroke-dasharray="4 6"/>
+    <path d="M150 201l-73 37m389-28 77 39"/>
+  </g>
+  <g>
+    <use href="#socket" x="35" y="171"/><use href="#socket" x="77" y="238"/><use href="#socket" x="72" y="76"/>
+    <use href="#socket" x="150" y="201"/><use href="#socket" x="466" y="210"/><use href="#socket" x="550" y="47"/>
+    <use href="#socket" x="578" y="184"/><use href="#socket" x="543" y="249"/>
+  </g>
+  <use href="#slab" transform="translate(0 130)" fill="#940c2c" opacity=".35"/>
+  <use href="#layer" transform="translate(0 105)"/>
+  <path d="M153 161v68m317-67v68M312 194v103" stroke="#ffe4e6" stroke-dasharray="3 5" opacity=".7"/>
+  <use href="#layer" transform="translate(0 56)"/>
+  <use href="#side" fill="url(#edge)" stroke="#ffe6e5" stroke-width="1"/>
+  <use href="#slab" fill="url(#cover)" stroke="white" stroke-width="2"/>
+  <g transform="matrix(1 .5 -1 .5 322 102)" fill="#db123c">
+    <use href="#chevron"/><use href="#chevron" transform="rotate(180 0 10)"/>
+    <path d="M11-39H26L-10 57H-25Z"/>
+  </g>
+  <path d="M186 135l23 11m7 4 6 3" stroke="#df3b57" stroke-width="3" stroke-linecap="round"/>
+  <g fill="#be1034"><circle cx="439" cy="132" r="2"/><circle cx="447" cy="128" r="2"/><circle cx="455" cy="124" r="2"/></g>
+</svg>

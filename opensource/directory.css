@@ -1,0 +1,118 @@
+/* The directory keeps its own typography and does not change product pages. */
+@font-face {
+  font-family: StudioReading;
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("/assets/fonts/PretendardVariable.woff2") format("woff2");
+}
+.opensource main { font-family: StudioReading, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; letter-spacing: -.015em }
+.os-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap }
+.os-hero { color: var(--ivory); background: var(--crimson); overflow: hidden }
+.os-banner { display: grid; grid-template-columns: 1fr 1.07fr; align-items: center; min-height: clamp(304px,28vw,420px); gap: 16px; border-top: 1px solid #fff3ee55 }
+.os-title { padding: clamp(36px,4.35vw,66px) 0 clamp(46px,5vw,80px) }
+.os-title > span { font: 690 .85rem/1.2 Wanted, sans-serif; letter-spacing: .125em }
+.os-title h1 { margin-block: 14px 16px; font-family: inherit; font-size: clamp(3.4rem,5.5vw,5.6rem); font-weight: 745; line-height: 1.16; letter-spacing: -.058em }
+.os-title p { max-width: 32em; font-size: clamp(1rem,1.35vw,1.18rem); font-weight: 450; line-height: 1.6; text-wrap: pretty }
+.os-hero :focus-visible { outline-color: white }
+.os-art { width: 100%; max-height: 345px; margin: auto; object-fit: contain }
+.os-out,.os-code a,.os-rulelinks a { display: inline-flex; align-items: center; gap: .46em; font-weight: 650; line-height: 1.45; min-height: 34px }
+.os-out svg,.os-code a svg { display: inline-block; flex: none; width: .82em; height: .82em; transition: transform .16s ease }
+.os-out:hover svg,.os-code a:hover svg { transform: translate(2px,-2px) }
+.os-github { margin-top: 27px; border-bottom: 1px solid #fff8; font-size: 1rem; gap: 12px; padding-bottom: 3px; color: white }
+.os-github:hover { border-color: white }
+.os-collection { padding: clamp(42px,5vw,74px) 0 clamp(48px,5.75vw,84px) }
+.opensource main h2 { font: 735 clamp(1.7rem,2.6vw,2.36rem)/1.35 StudioReading,sans-serif; letter-spacing: -.04em }
+.os-bar,.os-filters,.os-identity,.os-code,.os-tools,.os-rulelinks { display: flex; align-items: center }
+.os-bar { justify-content: space-between; gap: 18px 30px; flex-wrap: wrap; padding-bottom: 21px; border-bottom: 2px solid var(--ink) }
+.os-filters { gap: clamp(18px,2.25vw,36px); flex-wrap: wrap }
+.os-filters button { padding: 7px 1px; color: var(--muted); font-weight: 550; position: relative; min-height: 44px }
+.os-filters button[aria-pressed=true],.os-filters button:hover { color: var(--accent) }
+.os-filters button[aria-pressed=true] { font-weight: 730 }
+.os-filters button[aria-pressed=true]::after { content:""; position: absolute; bottom: 3px; height: 2px; background: currentColor; inset-inline: 0 }
+.os-project { display: grid; grid-template-columns: 1.05fr 1.05fr 1.42fr; align-items: center; column-gap: clamp(20px,3vw,50px); padding: 28px 0; border-bottom: 1px solid var(--line) }
+.os-identity { grid-row: 1 / 3; gap: clamp(14px,1.4vw,22px); min-width: 0 }
+.os-identity > img,.os-symbol { flex: none; width: clamp(50px,4.2vw,64px); height: auto; margin: 0 }
+.os-vesper,.os-symbol { border-radius: 24% }
+.os-symbol { padding: 8px; background: #e1eaff; color: #334e87 }
+[data-repository$="Deck-Guard"] .os-symbol { color: #21644d; background: #d9eee3 }
+.os-platform { display: block; font-size: .84rem; line-height: 1.4; color: var(--muted); margin-bottom: 2px; font-weight: 530; letter-spacing: 0 }
+.os-identity h3 { font-size: clamp(1.25rem,1.92vw,1.64rem); letter-spacing: -.035em }
+.os-identity a { font-weight: 725; min-height: 0 }
+.os-identity a svg { width: .62em; height: .62em; opacity: .48 }
+.os-project a:hover,.os-info a:hover { color: var(--accent); text-decoration: underline; text-underline-offset: .22em }
+.os-project p { grid-row: 1 / 3; font-size: clamp(.98rem,1.2vw,1.085rem); font-weight: 455; color: #494d54; line-height: 1.62; max-width: 19em; text-wrap: pretty }
+.os-code,.os-tools { flex-wrap: wrap; gap: 6px clamp(14px,1.6vw,24px) }
+.os-code { font-size: .97rem }
+.os-source { color: var(--accent) }
+.os-code a,.os-tools a { white-space: nowrap }
+.os-version select,.os-branch { color: var(--ink); background: transparent; font-size: .94rem; font-weight: 570; letter-spacing: 0; font-variant-numeric: tabular-nums; width: 10.1em }
+.os-version select { min-height: 42px; padding: 7px 6px 7px 10px; border-radius: 4px; border: 1px solid #b7b7b6; background-color: #fff }
+.os-branch { min-height: 40px; display: inline-flex; align-items: center; gap: 8px }
+.os-branch::before { content: ""; width: 8px; height: 8px; border: 2px solid var(--accent); border-radius: 50% }
+.os-tools { grid-column: 3; margin-top: 6px; font-size: .9rem; color: var(--muted) }
+.os-tools a { font-weight: 540 }
+.os-caption { margin-top: 18px; color: var(--muted); font-size: .94rem; line-height: 1.65; font-weight: 445 }
+.os-info { display: grid; grid-template-columns: 1.05fr 2.47fr; column-gap: clamp(30px,6vw,100px); border-top: 1px solid var(--ink); padding-block: clamp(40px,4.5vw,70px); scroll-margin-top: 12px }
+.os-info h3 { font-size: 1.27rem; font-weight: 690; letter-spacing: -.025em; margin-bottom: .52em }
+.os-info p { max-width: 43em; color: #494d54; font-size: 1.055rem; font-weight: 445; line-height: 1.78; text-wrap: pretty }
+.os-rules > div + div { padding-top: 30px; margin-top: 28px; border-top: 1px solid var(--line) }
+.os-rulelinks { flex-wrap: wrap; gap: 2px 25px; list-style: none; margin-top: 13px; padding: 0; color: var(--accent); font-size: .98rem }
+.os-participate { padding-bottom: var(--rhythm) }
+@media(max-width:1180px) {
+  .os-project { grid-template-columns: 1fr 1.07fr; row-gap: 8px; padding-block: 26px }
+  .os-identity { grid-row: 1; grid-column: 1 }
+  .os-project p { grid-column: 1; grid-row: 2; max-width: none }
+  .os-code,.os-tools { grid-column: 2; margin: 0 }
+  .os-code { grid-row: 1 }
+  .os-tools { grid-row: 2 }
+}
+@media(max-width:840px) {
+  .os-title h1 { font-size: clamp(2.75rem,6.6vw,3.6rem) }
+  .os-title p { max-width: 18em }
+  .os-banner { grid-template-columns: 1fr 1fr; gap: 0 }
+  .os-art { width: 112%; max-width: none; margin-left: -6% }
+  .os-project { grid-template-columns: 1fr 1.15fr }
+  .os-info { grid-template-columns: 1fr; row-gap: 26px }
+  .os-code { column-gap: 12px; font-size: .915rem }
+  .os-version select,.os-branch { font-size: .9rem }
+}
+@media(max-width:740px) {
+  .os-project { display: flex; flex-direction: column; align-items: stretch; gap: 0 }
+  .os-project p { margin: 12px 0 17px }
+  .os-identity h3 { font-size: 1.42rem }
+  .os-tools { margin-top: 6px }
+  .os-bar { padding-bottom: 10px; row-gap: 11px }
+  .os-filters { gap: 24px }
+  .os-code,.os-tools { font-size: .92rem; column-gap: 15px }
+  .os-version select { font-size: .895rem; padding-left: 6px }
+  .os-code a,.os-tools a,.os-rulelinks a { min-height: 42px }
+  .os-info p { font-size: 1rem }
+}
+@media(max-width:580px) {
+  .os-banner { grid-template-columns: 1fr; padding-bottom: 14px }
+  .os-title { padding: 32px 0 0 }
+  .os-title > span { font-size: .75rem }
+  .os-title h1 { margin: 9px 0 12px; font-size: 2.92rem }
+  .os-title p { max-width: 19em }
+  .os-github { margin-top: 14px; font-size: .93rem }
+  .os-art { width: min(88%,330px); margin: 0 auto }
+  .os-bar { align-items: flex-start; flex-direction: column }
+  .os-collection { padding-top: 31px }
+  .os-info { padding-top: 30px }
+}
+@media(max-width:430px) {
+  .os-filters { gap: 20px; font-size: .95rem }
+  .os-code,.os-tools { display: grid; grid-template-columns: 1fr 1fr; column-gap: 16px; font-size: .98rem }
+  .os-tools { margin-top: 0 }
+  .os-version,.os-branch { grid-column: 1 / -1 }
+  .os-version select { font-size: 1rem; width: 100%; padding-left: 10px; min-height: 44px }
+  .os-branch { min-height: 30px; font-size: .96rem }
+}
+@media(prefers-reduced-motion:reduce) { .os-out svg,.os-code a svg { transition: none } }
+@media print {
+  .os-hero { background: white; color: black }
+  .os-art,.os-filters,.os-github { display: none }
+  .os-project[hidden] { display: grid !important }
+  .os-project { break-inside: avoid }
+}

@@ -1,6 +1,32 @@
 /* The full policy is ordinary HTML, including when scripts are disabled or printed. */
+@font-face {
+  font-family: StudioReading;
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("/assets/fonts/PretendardVariable.woff2") format("woff2");
+}
 :root { scroll-behavior: auto }
-.policy-text { font-family: Wanted, StudioSerif, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif }
+:is(.privacy,.terms) main {
+  font-family: StudioReading, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+  font-weight: 440;
+  letter-spacing: -.012em;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  line-break: strict;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+.policy-head h1 {
+  font-family: inherit;
+  font-size: clamp(2.3rem,4.4vw,4rem);
+  line-height: 1.28;
+  font-weight: 730;
+  letter-spacing: -.032em;
+}
+.policy-text strong { font-weight: 700 }
+.policy-text :is(p,li) { text-wrap: pretty }
+.policy-text :is(p,td,th,li) { line-break: strict }
 .sr-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap }
 .policy-head { padding-bottom: clamp(28px,3.6vw,52px); border-bottom: 1px solid var(--ink) }
 .policy-meta, .policy-meta > div { display: flex; align-items: baseline; flex-wrap: wrap }
@@ -19,7 +45,7 @@
 .policy-nav :is(a,summary):focus-visible { outline-offset: -2px }
 .policy-nav a:is([aria-current],:hover), .policy-nav a:is([aria-current],:hover) span { color: var(--accent); font-weight: 730 }
 .policy-nav a[aria-current] span { text-decoration: underline; text-underline-offset: .3em }
-.policy-text { font-size: clamp(1rem,1.27vw,1.1rem); line-height: 1.88; font-weight: 465; min-width: 0; max-width: 810px }
+.policy-text { font-size: clamp(1.025rem,1.35vw,1.125rem); line-height: 1.87; font-weight: 430; min-width: 0; max-width: 44em }
 .policy-text p { font-size: inherit; margin-top: .88em }
 .policy-text .statement p:first-child { margin: 0 }
 .policy-text .statement p:last-child { font-weight: 645 }
@@ -27,7 +53,7 @@
 .policy-text a:hover { text-decoration: underline; text-underline-offset: .22em; text-decoration-thickness: 2px }
 .policy-text table { border-collapse: collapse; width: 100%; table-layout: fixed; text-align: left; border-block: 1px solid #949493; font-size: .94em; line-height: 1.65; margin-block: 1.3em }
 .policy-text .policy-info { margin: 2em 0 0 }
-.policy-text :is(th,td) { vertical-align: top; padding: .72em .88em; overflow-wrap: anywhere }
+.policy-text :is(th,td) { vertical-align: top; padding: .77em .9em; overflow-wrap: anywhere; hyphens: none }
 .policy-text th { font-weight: 665 }
 .policy-text .cols-2 th:first-child { width: 31% }
 .policy-text .policy-info th { width: 26% }
@@ -38,9 +64,9 @@
 .policy-text .cols-3 th:nth-child(2) { width: 27% }
 .policy-text .cols-3 th:last-child { width: 39% }
 .part { margin-top: 4em; padding-top: 2em; border-top: 1px solid var(--ink) }
-.part h2 { font-family: var(--serif); font-size: clamp(1.64rem,2.35vw,2.17rem); font-weight: 680; line-height: 1.48; letter-spacing: -.058em; text-wrap: pretty }
+.part h2 { font-family: inherit; font-size: clamp(1.58rem,2.3vw,2rem); font-weight: 715; line-height: 1.47; letter-spacing: -.024em; text-wrap: pretty }
 .part h2 span { color: var(--accent); margin-right: .24em; white-space: nowrap }
-.part h3 { margin-top: 2em; font-size: clamp(1.18rem,1.6vw,1.43rem); line-height: 1.52; letter-spacing: -.04em; text-wrap: pretty }
+.part h3 { margin-top: 2em; font-size: clamp(1.18rem,1.6vw,1.43rem); line-height: 1.55; font-weight: 670; letter-spacing: -.018em; text-wrap: pretty }
 .part h3:target { color: var(--accent) }
 .part h4 { margin: 1.5em 0 .3em; font-size: 1.04em }
 .part :is(ol,ul) { padding-left: 1.65em; margin: .65em 0 1em }
@@ -68,11 +94,11 @@
   .policy-meta time { margin-left: 2px }
   .policy-meta [lang=en] { font-size: .8rem }
   .policy-meta [lang=en] > span + span { padding-left: 10px; margin-left: -4px }
-  .policy-text { line-height: 1.79 }
-  .policy-text table { font-size: .91rem }
+  .policy-text { font-size: 1rem; line-height: 1.8; letter-spacing: -.008em }
+  .policy-text table { font-size: .94rem }
   .policy-text :is(th,td) { padding: .62em .52em }
   .policy-text :is(.cols-2,.policy-info) th:first-child { width: 34% }
-  .policy-text .cols-3 { font-size: .85rem }
+  .policy-text .cols-3 { font-size: .895rem }
   .policy-text .cols-3 th { width: 30% }
   .policy-text .cols-3 th:nth-child(2) { width: 28% }
   .policy-text .cols-3 th:last-child { width: 42% }
