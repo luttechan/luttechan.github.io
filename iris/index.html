@@ -20,7 +20,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../lutte.css">
-  <link rel="stylesheet" href="iris.css?v=4a0f00acde">
+  <link rel="stylesheet" href="iris.css?v=59a7f9a42a">
   <link rel="preload" as="image" href="bloom.webp">
   <script defer src="../lutte.js"></script>
   <script defer src="iris.js?v=4.0"></script>
@@ -83,16 +83,20 @@
   </footer>
   <dialog id="guide" aria-labelledby="how">
     <form method="dialog"><button aria-label="닫기" autofocus><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button></form>
-    <p class="label">Windows 64비트 / 공개판 전용</p>
+    <p class="label">Windows 64비트 / 5.1</p>
     <h2 id="how">기존 덱 전환</h2>
     <p>표제어 진도는 유지하고 문맥 카드는 지웁니다.</p>
-    <ol>
-      <li>Anki 완전히 종료</li>
-      <li>iris-public.exe 실행 후 프로필 선택</li>
-      <li>삭제 목록을 확인한 뒤 ‘백업 후 전환’</li>
-    </ol>
-    <a class="get" href="iris.exe?v=5.1" download="iris-public.exe">전환 도구 받기 <svg aria-hidden="true"><use href="#in"/></svg></a>
-    <p class="format">공개판 5.1 / 설치 없이 실행</p>
+    <div class="editions">
+      <a class="get public" href="iris.exe?v=5.1" download="iris-public.exe">
+        <span>공개판 받기<small>이 홈페이지에서 받은 덱</small></span>
+        <svg aria-hidden="true"><use href="#in"/></svg>
+      </a>
+      <a class="get personal" href="iris-personal.exe?v=5.1" download="iris-personal.exe">
+        <span>개인용 받기<small>개인용 Deck 또는 Deck Gana</small></span>
+        <svg aria-hidden="true"><use href="#in"/></svg>
+      </a>
+    </div>
+    <p class="steps">Anki를 종료하고 실행하세요. 프로필과 삭제 목록을 확인한 뒤 <strong>백업 후 전환</strong>을 누르세요.</p>
   </dialog>
 </body>
 </html>

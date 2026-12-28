@@ -147,3 +147,16 @@ html:has(dialog[open]){overflow:hidden}
 @media(max-width:390px){.choose{column-gap:14px}.choose button{font-size:15px}.hero .actions{gap:19px}.total{font-size:13px}}
 @media(max-width:355px){.choose{column-gap:11px}.choose button{font-size:14px}.hero .actions{gap:16px}}
 footer.wrap:has([data-cookie-settings]) { flex-wrap:wrap; row-gap:4px }
+
+#guide .editions{display:grid;gap:10px;margin:22px 0 18px}
+#guide .editions .get{display:flex;justify-content:space-between;padding:15px 19px;gap:12px;border-radius:12px;line-height:1.35}
+#guide .editions .get span{display:grid;gap:3px}
+#guide .editions small{color:#3c305d;font-size:13px;font-weight:500;line-height:1.5}
+#guide .editions svg{width:21px;height:21px;flex:none}
+#guide .editions .personal{color:#f6f4ff;background:#252331;box-shadow:inset 0 0 0 1px #504863}
+#guide .editions .personal:hover{background:#353046}
+#guide .editions .personal small{color:#cdc6e5}
+#guide .editions .personal svg{color:var(--petal)}
+#guide p.steps{color:#c5c1d2;font-size:14px;line-height:1.65;letter-spacing:-.025em}
+#guide p.steps strong{color:#f4f1ff;font-weight:600;white-space:nowrap}
+@media(max-width:480px){#guide .editions .get{padding:13px 15px}#guide .editions{margin:17px 0 14px}}
