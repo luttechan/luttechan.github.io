@@ -1511,3 +1511,12 @@
     flex: 1;
   }
 }
+.standee .gana-credit {
+  display: block;
+  margin-top: 4px;
+  color: var(--dim);
+  font-size: 13px;
+  line-height: 1.45;
+  font-weight: 560;
+  text-wrap: balance;
+}

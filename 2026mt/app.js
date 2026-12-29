@@ -34,51 +34,55 @@ function localizeMap(){
   const container=mapInstance.getContainer();[['.leaflet-control-zoom-in',d.messages[10]],['.leaflet-control-zoom-out',d.messages[11]],['.leaflet-popup-close-button',d.messages[12]]].forEach(([selector,label])=>{const el=container.querySelector(selector);if(el){el.title=label;el.setAttribute('aria-label',label)}});
 }
 const mapPanel = document.getElementById('map');
-const placeholder = mapPanel.querySelector('.map-fallback');
+// Map tiles are loaded only for this visit, after the visitor opens the map.
 const mapClasses = mapPanel.className;
-const mapConsent = document.createElement('a');
-mapConsent.href = '/privacy/#article-36';
-mapConsent.dataset.cookieSettings = '';
-mapConsent.dataset.map = '';
-mapConsent.textContent = window.StudioConsent?.mapLabel ?? '외부 지도 사용 설정';
-let mapNear = false;
-function updateMap() {
-  if (!window.StudioConsent?.allows('external')) {
-    if (mapInstance) {
-      mapInstance.remove();
-      mapInstance = mapMarker = null;
-    }
-    if (!mapPanel.contains(mapConsent)) {
-      mapPanel.className = mapClasses;
-      mapPanel.removeAttribute('tabindex');
-      mapConsent.textContent = window.StudioConsent?.mapLabel ?? '외부 지도 사용 설정';
-      mapPanel.replaceChildren(mapConsent);
-    }
-    return;
-  }
-  if (mapInstance) return;
-  if (mapPanel.contains(mapConsent)) mapPanel.replaceChildren(placeholder);
-  if (!mapNear || !window.L) return;
+const mapPrompt = document.createElement('div');
+mapPrompt.className = 'map-prompt';
+const mapNote = document.createElement('p');
+mapNote.id = 'map-note';
+const showMap = document.createElement('button');
+showMap.type = 'button';
+showMap.className = 'pill';
+showMap.setAttribute('aria-describedby', mapNote.id);
+const hideMap = document.createElement('button');
+hideMap.type = 'button';
+hideMap.className = 'map-close';
+mapPrompt.append(mapNote, showMap);
+function labelMap() {
+  const [open, note, close] = i18n.data.mapPrompt;
+  showMap.textContent = open;
+  mapNote.textContent = note;
+  hideMap.textContent = close;
+}
+function resetMap() {
+  mapInstance?.remove();
+  mapInstance = mapMarker = null;
+  mapPanel.className = mapClasses;
+  mapPanel.removeAttribute('tabindex');
+  mapPanel.replaceChildren(mapPrompt);
+}
+function openMap() {
+  if (mapInstance || !window.L) return;
   const el=document.querySelector('#map');el.innerHTML='';const lat=35.1814653368977,lng=129.2043528933586;
   mapInstance=L.map(el,{scrollWheelZoom:false}).setView([lat,lng],16);
   const tiles=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}).addTo(mapInstance);
   let tileErrors=0;tiles.on('tileerror',()=>{if(++tileErrors===3)toast(i18n.data.messages[4])});
   mapMarker=L.marker([lat,lng],{icon:L.divIcon({className:'destination-pin',html:'⌂',iconSize:[42,42],iconAnchor:[21,21]}),title:i18n.data.venue}).addTo(mapInstance).bindPopup('').openPopup();
-  mapInstance.on('popupopen',localizeMap);localizeMap();
+  mapInstance.on('popupopen',localizeMap);
+  const closeControl = L.control({position:'topright'});
+  closeControl.onAdd = () => hideMap;
+  closeControl.addTo(mapInstance);
+  localizeMap();
+  mapPanel.focus({preventScroll:true});
 }
-document.addEventListener('studio:consent', updateMap);
-if ('IntersectionObserver' in window) {
-  const observer = new IntersectionObserver(entries => {
-    if (entries.some(entry => entry.isIntersecting)) {
-      mapNear = true;
-      observer.disconnect();
-      updateMap();
-    }
-  }, {rootMargin:'400px'});
-  observer.observe(mapPanel);
-} else mapNear = true;
-updateMap();
-document.addEventListener('gaclanguagechange',()=>{updateRoute();localizeMap();if(dialog.open)showPhoto(current);document.querySelector('#toast').classList.remove('visible')});
+showMap.addEventListener('click',openMap);
+hideMap.addEventListener('click',() => {
+  resetMap();
+  showMap.focus({preventScroll:true});
+});
+labelMap();
+if (window.L) resetMap();
+document.addEventListener('gaclanguagechange',()=>{updateRoute();labelMap();localizeMap();if(dialog.open)showPhoto(current);document.querySelector('#toast').classList.remove('visible')});
 // Escape and fold UTF-8 lines to the iCalendar 75-octet limit.
 function calendarEscape(value){return value.replace(/\\/g,'\\\\').replace(/\n/g,'\\n').replace(/,/g,'\\,').replace(/;/g,'\\;')}
 function foldLine(value){let output='',line='';for(const char of value){if(new TextEncoder().encode(line+char).length>75){output+=line+'\r\n';line=' '+char}else line+=char}return output+line}

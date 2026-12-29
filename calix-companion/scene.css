@@ -229,3 +229,5 @@ dialog .cta:hover{background:var(--stripe)}
  .navline .back{padding-inline:9px}
  .navline .back svg{display:none}
 }
+footer .companion-rights { display:grid; gap:4px; max-width:100% }
+footer .gana-rights { font-size:13px; font-weight:540; line-height:1.5; text-wrap:balance }

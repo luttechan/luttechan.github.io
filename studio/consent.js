@@ -7,15 +7,16 @@
   const days = 180;
   function readChoice() {
     try {
-      const match = document.cookie.match(/(?:^|;\s*)ls_consent=v1\.([01])([01])(?:;|$)/);
-      if (match) return { preferences: match[1] === '1', external: match[2] === '1' };
+      // Keep the preference from the old two-option format. Ignore its second flag.
+      const match = document.cookie.match(/(?:^|;\s*)ls_consent=(?:v2\.([01])|v1\.([01])[01])(?:;|$)/);
+      if (match) return { preferences: (match[1] ?? match[2]) === '1' };
     } catch { /* Storage is unavailable. Default to required features only. */ }
     return null;
   }
 
   let choice = readChoice();
   let temporary = false;
-  const allows = name => (name === 'preferences' || name === 'external') && choice?.[name] === true;
+  const allows = name => name === 'preferences' && choice?.preferences === true;
   const persistent = () => allows('preferences') && !temporary;
   function settingsStore(name) {
     // Keep controls usable on this page even without a storage opt-in.
@@ -64,25 +65,24 @@
     }
     updateUI?.(localChange);
     document.dispatchEvent(new CustomEvent('studio:consent', {
-      detail: { preferences: allows('preferences'), external: allows('external'),
-        preferencesChanged: previous?.preferences !== next?.preferences }
+      detail: { preferences: allows('preferences'), preferencesChanged: previous?.preferences !== next?.preferences }
     }));
   }
-  function choose(preferences, external) {
-    const encoded = 'v1.' + Number(preferences) + Number(external);
+  function choose(preferences) {
+    const encoded = 'v2.' + Number(preferences);
     try {
       document.cookie = key + '=' + encoded + '; Path=/; Max-Age=' + days * 86400 +
         '; SameSite=Lax' + (location.protocol === 'https:' ? '; Secure' : '');
     } catch { /* Use a page-only decision if cookies are blocked. */ }
     const saved = readChoice();
-    temporary = saved?.preferences !== preferences || saved?.external !== external;
-    update({preferences, external}, true);
+    temporary = saved?.preferences !== preferences;
+    update({preferences}, true);
     if (!temporary) channel?.postMessage('refresh');
   }
   function refresh() {
     const next = readChoice();
     if (temporary && !next) return;
-    if (next?.preferences === choice?.preferences && next?.external === choice?.external) return;
+    if (next?.preferences === choice?.preferences) return;
     temporary = false;
     update(next, false);
   }
@@ -93,8 +93,7 @@
   window.addEventListener('pageshow', refresh);
   window.addEventListener('focus', refresh);
   document.addEventListener('visibilitychange', () => { if (!document.hidden) refresh(); });
-  window.StudioConsent = Object.freeze({ allows, local:local.api, session:session.api, open:() => openSettings?.(),
-    get mapLabel() { return (messages[document.documentElement.lang] || messages.en).map; } });
+  window.StudioConsent = Object.freeze({ allows, local:local.api, session:session.api, open:() => openSettings?.() });
 
   // An embedded iris preview or Calix policy uses the choice shown on its parent site.
   try {
@@ -108,174 +107,138 @@
   const messages = {
     "ko": {
       settings: "쿠키 설정",
-      intro: "쿠키로 동의 여부를 기억합니다. 환경설정 저장과 외부 지도는 선택할 수 있습니다.",
-      reject: "모두 거부",
-      accept: "모두 동의",
-      save: "선택 저장",
+      intro: "언어 설정과 즐겨찾기를 이 브라우저에 저장할까요?",
+      reject: "필수만 사용",
+      accept: "저장 허용",
+      save: "저장",
       close: "닫기",
       essential: "필수 쿠키",
-      retention: "동의 여부만 이 브라우저에 180일간 저장합니다. Lutein Studio의 모든 사이트에 적용됩니다.",
+      retention: "이 브라우저에 쿠키 설정을 180일간 저장합니다.",
       always: "항상 사용",
       preferences: "환경설정 저장",
-      storage: "언어, 배경, 읽던 위치와 즐겨찾기를 브라우저에 저장합니다. 끄면 기존 설정을 읽거나 변경하지 않습니다.",
-      external: "외부 지도",
-      provider: "지도를 열면 OpenStreetMap에 IP 주소와 브라우저 정보가 전송됩니다.",
+      storage: "언어, 배경, 읽던 위치, 즐겨찾기를 저장합니다. 꺼 두면 저장된 정보를 불러오지 않습니다.",
       policy: "개인정보 처리방침",
-      blocked: "쿠키가 차단되어 이 페이지에서만 적용됩니다.",
-      map: "외부 지도 사용 설정",
-      change: "사이트 하단의 ‘쿠키 설정’에서 언제든 변경할 수 있습니다."
+      blocked: "쿠키가 차단되어 설정이 이 페이지에만 적용됩니다."
     },
     "en": {
       settings: "Cookie settings",
-      intro: "Allow Lutein Studio sites to remember your preferences or load external maps.",
-      reject: "Reject all",
-      accept: "Accept all",
-      save: "Save choices",
+      intro: "Save your language, favorites and other preferences in this browser?",
+      reject: "Essential only",
+      accept: "Allow saving",
+      save: "Save",
       close: "Close",
-      essential: "Required cookie",
-      retention: "Stores only these two choices in your browser for 180 days, across Lutein Studio sites.",
+      essential: "Essential cookie",
+      retention: "This cookie remembers your choice in this browser for 180 days.",
       always: "Always on",
       preferences: "Save preferences",
-      storage: "Stores language, backgrounds, reading progress and favorites in your browser. When off, existing settings are left untouched and unused.",
-      external: "External maps",
-      provider: "Loading a map sends your IP address and browser information to OpenStreetMap.",
+      storage: "Save your language, background, reading progress and favorites. Turning this off keeps your saved preferences but stops using them.",
       policy: "Privacy policy",
-      blocked: "Cookies are blocked. Your choice applies to this page only.",
-      map: "Manage map consent",
-      change: "Change your choices at any time in Cookie settings at the bottom of the site."
+      blocked: "Cookies are blocked. Your choice only applies to this page."
     },
     "ja": {
       settings: "Cookie 設定",
-      intro: "Lutein Studio の各サイトで、設定の保存や外部地図の表示を許可するか選べます。",
-      reject: "すべて拒否",
-      accept: "すべて許可",
-      save: "選択を保存",
+      intro: "言語やお気に入りなどの設定をこのブラウザーに保存しますか？",
+      reject: "必須のみ",
+      accept: "保存を許可",
+      save: "保存",
       close: "閉じる",
       essential: "必須 Cookie",
-      retention: "この2つの選択のみをブラウザーに180日間保存します。Lutein Studio の各サイトで共通です。",
+      retention: "このブラウザーに Cookie の設定を180日間保存します。",
       always: "常に有効",
       preferences: "設定の保存",
-      storage: "言語、背景、読んだ位置、お気に入りをブラウザーに保存します。オフにすると保存済みの設定は読み書きしません。",
-      external: "外部地図",
-      provider: "地図を表示すると IP アドレスとブラウザー情報が OpenStreetMap に送信されます。",
+      storage: "言語、背景、読んでいた位置、お気に入りを保存します。オフにすると、再びオンにするまで保存済みの情報は使用しません。",
       policy: "プライバシーポリシー",
-      blocked: "Cookie がブロックされているため、このページのみで有効です。",
-      map: "外部地図の設定",
-      change: "ページ下部の「Cookie 設定」でいつでも変更できます。"
+      blocked: "Cookie がブロックされているため、設定はこのページにのみ適用されます。"
     },
     "zh-Hans": {
       settings: "Cookie 设置",
-      intro: "请选择是否允许 Lutein Studio 网站保存您的偏好或加载外部地图。",
-      reject: "全部拒绝",
-      accept: "全部接受",
-      save: "保存选择",
+      intro: "要在此浏览器中保存语言设置和收藏等偏好吗？",
+      reject: "仅必要项",
+      accept: "允许保存",
+      save: "保存",
       close: "关闭",
       essential: "必要 Cookie",
-      retention: "仅在此浏览器中保存这两项选择，有效期为 180 天，适用于所有 Lutein Studio 网站。",
+      retention: "在此浏览器中保存您的 Cookie 设置，有效期为 180 天。",
       always: "始终开启",
       preferences: "保存偏好",
-      storage: "在浏览器中保存语言、背景、阅读进度和收藏。关闭后不会读取或修改已有设置。",
-      external: "外部地图",
-      provider: "加载地图时，您的 IP 地址和浏览器信息会发送给 OpenStreetMap。",
+      storage: "保存语言、背景、阅读进度和收藏。关闭后，已保存的信息会保留，但在重新开启前不会使用。",
       policy: "隐私政策",
-      blocked: "Cookie 已被阻止，您的选择仅在当前页面生效。",
-      map: "设置外部地图权限",
-      change: "您可以随时在页脚的“Cookie 设置”中更改选择。"
+      blocked: "Cookie 已被阻止，设置仅对当前页面生效。"
     },
     "zh-Hant": {
       settings: "Cookie 設定",
-      intro: "請選擇是否允許 Lutein Studio 網站儲存您的偏好或載入外部地圖。",
-      reject: "全部拒絕",
-      accept: "全部接受",
-      save: "儲存選擇",
+      intro: "要在此瀏覽器中儲存語言設定和收藏等偏好嗎？",
+      reject: "僅必要項目",
+      accept: "允許儲存",
+      save: "儲存",
       close: "關閉",
       essential: "必要 Cookie",
-      retention: "僅在此瀏覽器儲存這兩項選擇，有效期限為 180 天，適用於所有 Lutein Studio 網站。",
+      retention: "在此瀏覽器中保留您的 Cookie 設定 180 天。",
       always: "一律啟用",
       preferences: "儲存偏好",
-      storage: "在瀏覽器中儲存語言、背景、閱讀進度和收藏。關閉後不會讀取或修改現有設定。",
-      external: "外部地圖",
-      provider: "載入地圖時，您的 IP 位址和瀏覽器資訊會傳送給 OpenStreetMap。",
+      storage: "儲存語言、背景、閱讀進度和收藏。關閉後，已儲存的資訊會保留，但在重新開啟前不會使用。",
       policy: "隱私權政策",
-      blocked: "Cookie 已遭封鎖，您的選擇只適用於目前頁面。",
-      map: "設定外部地圖權限",
-      change: "您可以隨時在頁尾的「Cookie 設定」變更選擇。"
+      blocked: "Cookie 已遭封鎖，設定僅適用於目前的頁面。"
     },
     "id": {
       settings: "Pengaturan cookie",
-      intro: "Pilih apakah situs Lutein Studio boleh menyimpan preferensi atau menampilkan peta eksternal.",
-      reject: "Tolak semua",
-      accept: "Izinkan semua",
-      save: "Simpan pilihan",
+      intro: "Simpan pilihan bahasa, favorit, dan preferensi lainnya di peramban ini?",
+      reject: "Hanya yang wajib",
+      accept: "Izinkan",
+      save: "Simpan",
       close: "Tutup",
       essential: "Cookie wajib",
-      retention: "Hanya kedua pilihan ini yang disimpan selama 180 hari di peramban ini untuk semua situs Lutein Studio.",
+      retention: "Cookie ini menyimpan pilihan Anda di peramban ini selama 180 hari.",
       always: "Selalu aktif",
       preferences: "Simpan preferensi",
-      storage: "Simpan bahasa, latar, posisi bacaan, dan favorit di peramban. Jika nonaktif, pengaturan tersimpan tidak dibaca atau diubah.",
-      external: "Peta eksternal",
-      provider: "Saat peta dimuat, alamat IP dan informasi peramban dikirim ke OpenStreetMap.",
+      storage: "Simpan bahasa, latar belakang, posisi terakhir membaca, dan favorit. Jika fitur ini dinonaktifkan, data yang tersimpan tidak akan digunakan hingga Anda mengaktifkannya kembali.",
       policy: "Kebijakan privasi",
-      blocked: "Cookie diblokir. Pilihan hanya berlaku di halaman ini.",
-      map: "Atur izin peta",
-      change: "Ubah pilihan kapan saja di Pengaturan cookie di bagian bawah situs."
+      blocked: "Cookie diblokir. Pilihan Anda hanya berlaku di halaman ini."
     },
     "fr": {
       settings: "Paramètres des cookies",
-      intro: "Autorisez les sites Lutein Studio à mémoriser vos préférences ou à afficher des cartes externes.",
-      reject: "Tout refuser",
-      accept: "Tout accepter",
+      intro: "Enregistrer votre langue, vos favoris et vos autres préférences dans ce navigateur ?",
+      reject: "Essentiels uniquement",
+      accept: "Autoriser",
       save: "Enregistrer",
       close: "Fermer",
       essential: "Cookie nécessaire",
-      retention: "Seuls ces deux choix sont conservés pendant 180 jours dans ce navigateur pour tous les sites de Lutein Studio.",
+      retention: "Ce cookie mémorise votre choix dans ce navigateur pendant 180 jours.",
       always: "Toujours actif",
       preferences: "Enregistrer les préférences",
-      storage: "La langue, le fond, la position de lecture et les favoris sont enregistrés dans le navigateur. Si cette option est désactivée, les préférences existantes ne sont ni lues ni modifiées.",
-      external: "Cartes externes",
-      provider: "Afficher une carte transmet votre adresse IP et des informations sur votre navigateur à OpenStreetMap.",
-      policy: "Confidentialité",
-      blocked: "Les cookies sont bloqués. Ce choix ne vaut que pour cette page.",
-      map: "Autoriser les cartes",
-      change: "Modifiez vos choix à tout moment dans les paramètres des cookies en bas de page."
+      storage: "Enregistrez votre langue, votre arrière-plan, votre progression de lecture et vos favoris. Si vous désactivez cette option, le site cesse d’utiliser ces données sans les supprimer.",
+      policy: "Politique de confidentialité",
+      blocked: "Les cookies sont bloqués. Ce choix ne vaut que pour cette page."
     },
     "ru": {
       settings: "Настройки cookie",
-      intro: "Разрешить сайтам Lutein Studio сохранять ваши настройки или загружать внешние карты?",
-      reject: "Отклонить всё",
-      accept: "Разрешить всё",
+      intro: "Сохранить язык, избранное и другие настройки в этом браузере?",
+      reject: "Только обязательные",
+      accept: "Разрешить",
       save: "Сохранить",
       close: "Закрыть",
       essential: "Обязательный cookie",
-      retention: "Только эти два решения хранятся в браузере 180 дней и действуют на всех сайтах Lutein Studio.",
+      retention: "Этот файл cookie запоминает ваш выбор в этом браузере на 180 дней.",
       always: "Всегда включён",
       preferences: "Сохранение настроек",
-      storage: "Язык, фон, место чтения и избранное сохраняются в браузере. Если отключить, прежние настройки не будут считываться или меняться.",
-      external: "Внешние карты",
-      provider: "При загрузке карты IP-адрес и сведения о браузере отправляются в OpenStreetMap.",
-      policy: "Конфиденциальность",
-      blocked: "Cookie заблокированы. Выбор действует только на этой странице.",
-      map: "Настроить доступ к картам",
-      change: "Изменить выбор можно в настройках cookie внизу страницы."
+      storage: "Запоминать язык, фон, место, где вы остановились при чтении, и избранное. Если отключить эту функцию, сохранённые данные останутся в браузере и не будут использоваться до её повторного включения.",
+      policy: "Политика конфиденциальности",
+      blocked: "Cookie заблокированы. Выбор действует только на этой странице."
     },
     "kk": {
       settings: "Cookie баптаулары",
-      intro: "Lutein Studio сайттарына баптауларды сақтауға немесе сыртқы карталарды жүктеуге рұқсат бересіз бе?",
-      reject: "Бәрінен бас тарту",
-      accept: "Бәріне рұқсат",
-      save: "Таңдауды сақтау",
+      intro: "Тіл, таңдаулылар және басқа баптаулар осы браузерде сақталсын ба?",
+      reject: "Тек міндеттілері",
+      accept: "Рұқсат беру",
+      save: "Сақтау",
       close: "Жабу",
       essential: "Міндетті cookie",
-      retention: "Браузерде тек осы екі таңдау 180 күн сақталады. Барлық Lutein Studio сайттарына қолданылады.",
+      retention: "Бұл cookie файлы таңдауыңызды осы браузерде 180 күн сақтайды.",
       always: "Үнемі қосулы",
       preferences: "Баптауларды сақтау",
-      storage: "Тіл, фон, оқу орны мен таңдаулылар браузерде сақталады. Өшірсеңіз, сақталған баптаулар оқылмайды әрі өзгермейді.",
-      external: "Сыртқы карталар",
-      provider: "Карта жүктелгенде IP мекенжайы мен браузер туралы мәліметтер OpenStreetMap қызметіне жіберіледі.",
+      storage: "Тіл, фон, оқуды тоқтатқан жеріңіз бен таңдаулылар сақталады. Бұл мүмкіндікті өшірсеңіз, сақталған деректер оны қайта қосқанша қолданылмайды.",
       policy: "Құпиялық саясаты",
-      blocked: "Cookie бұғатталған. Таңдау тек осы бетке қолданылады.",
-      map: "Карта рұқсатын реттеу",
-      change: "Таңдауыңызды беттің төменгі жағындағы cookie баптауларынан өзгерте аласыз."
+      blocked: "Cookie файлдары бұғатталған. Таңдауыңыз тек осы бетте қолданылады."
     }
   };
   const layout = `
@@ -316,7 +279,7 @@
     h2,h3 { font-weight:740; color:var(--ink); line-height:1.35 }
     h2 { font-size:21px }
     h3 { font-size:15px }
-    .notice h3 { display:flex; align-items:center; gap:8px; font-size:16px; letter-spacing:-.035em }
+    .notice h3 { padding-right:18px; display:flex; align-items:center; gap:8px; font-size:16px; letter-spacing:-.035em }
     .notice h3::before { content:""; width:8px; height:8px; border-radius:50%; background:#dc143c }
     p, .explanation { display:block; color:var(--muted); font-size:14px; margin-top:5px; text-wrap:pretty }
     .choices,.actions { display:flex; flex-wrap:wrap; align-items:center; gap:10px }
@@ -328,6 +291,7 @@
     }
     .notice .choices { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)) }
     .notice .choices button { min-width:96px }
+    .choices button { overflow-wrap:anywhere }
     .sub { color:var(--ink); background:none; text-decoration:underline; text-underline-offset:4px; padding:6px 1px; min-height:38px }
     dialog {
       width:min(492px,calc(100% - 28px)); max-width:none; margin:auto; padding:0 26px 22px;
@@ -355,8 +319,8 @@
     input:checked + .switch { background:var(--accent) }
     input:checked + .switch::after { transform:translateX(18px) }
     .info { font-size:13px; margin:14px 0 18px }
-    .info a { display:inline-block; color:var(--ink); margin-top:6px; text-underline-offset:3px }
-    dialog .choices button { width:100% }
+    .info a { display:inline-block; color:var(--ink); text-underline-offset:3px }
+    dialog .choices button { min-width:0; width:100% }
     .choices .save { background:var(--ink); border-color:var(--ink); color:white }
     @media(hover:hover) {
       .choices button:hover,.close:hover,.dismiss:hover { background:#f1efec; border-color:var(--ink) }
@@ -376,7 +340,8 @@
       .choices button { padding-inline:10px; font-size:13px }
       p,.explanation,.sub { font-size:13px }
       .notice { padding:14px 16px; border-radius:15px }
-      .notice .choices { max-width:none; min-width:165px }
+      .notice .choices { max-width:none; min-width:min(100%,165px) }
+      :host(:not(:lang(ko))) .notice .choices { flex-basis:100% }
       .actions { margin-top:10px }
     }
     @media (max-height:450px) { .notice { max-height:65dvh; inset-block-end:8px } }
@@ -428,12 +393,7 @@
           <input type="checkbox" role="switch" name="preferences" aria-labelledby="ls-prefs" aria-describedby="ls-storage">
           <span class="switch" aria-hidden="true"></span>
         </label>
-        <label class="option">
-          <span><strong id="ls-external" data-copy="external"></strong><span class="explanation" id="ls-provider" data-copy="provider"></span></span>
-          <input type="checkbox" role="switch" name="external" aria-labelledby="ls-external" aria-describedby="ls-provider">
-          <span class="switch" aria-hidden="true"></span>
-        </label>
-        <p class="info"><span data-copy="change"></span><br><a href="/privacy/#article-36" target="_blank" rel="noopener" data-copy="policy"></a></p>
+        <p class="info"><a href="/privacy/#article-36" target="_blank" rel="noopener" data-copy="policy"></a></p>
         <div class="choices">
           <button type="button" class="reject" data-copy="reject"></button>
           <button type="button" class="save" data-copy="save"></button>
@@ -442,7 +402,7 @@
       <div hidden role="status" class="status" data-copy="blocked"></div>`;
     const find = selector => shadow.querySelector(selector);
     const notice = find('.notice'), dialog = find('dialog'), status = find('.status');
-    const preferences = find('[name=preferences]'), external = find('[name=external]');
+    const preferences = find('[name=preferences]');
     const gate = document.getElementById('language-gate');
     const labels = () => messages[document.documentElement.lang] || messages.en;
     function localize() {
@@ -451,7 +411,7 @@
       find('.dismiss').setAttribute('aria-label', t.close);
       find('.close').setAttribute('aria-label', t.close);
       for (const anchor of document.querySelectorAll('[data-cookie-settings]')) {
-        anchor.textContent = anchor.hasAttribute('data-map') ? t.map : t.settings;
+        anchor.textContent = t.settings;
         anchor.setAttribute('aria-haspopup','dialog');
       }
     }
@@ -460,10 +420,6 @@
     find('.dismiss').addEventListener('click', dismiss);
     notice.addEventListener('keydown', e => { if (e.key === 'Escape') dismiss(); });
     const visibility = () => { notice.hidden = dismissed || !!choice || dialog.open || !!(gate && !gate.hidden); };
-    const setChecked = () => {
-      preferences.checked = allows('preferences');
-      external.checked = allows('external');
-    };
     let hideStatus;
     updateUI = localChange => {
       if (dialog.open) dialog.close();
@@ -475,7 +431,7 @@
     openSettings = () => {
       if (dialog.open) return;
       refresh();
-      setChecked();
+      preferences.checked = allows('preferences');
       dialog.showModal();
       visibility();
     };
@@ -488,10 +444,10 @@
       if (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom) dialog.close();
     });
     for (const button of shadow.querySelectorAll('.reject')) {
-      button.addEventListener('click', () => choose(false, false));
+      button.addEventListener('click', () => choose(false));
     }
-    find('.accept').addEventListener('click', () => choose(true, true));
-    find('.save').addEventListener('click', () => choose(preferences.checked, external.checked));
+    find('.accept').addEventListener('click', () => choose(true));
+    find('.save').addEventListener('click', () => choose(preferences.checked));
     shadow.addEventListener('keydown', e => e.stopPropagation());
     document.addEventListener('click', e => {
       const trigger = e.target.closest?.('[data-cookie-settings]');

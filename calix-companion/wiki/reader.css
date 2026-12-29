@@ -1773,3 +1773,25 @@ mark {
     background: white;
   }
 }
+
+.profile .gana-owner {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  text-underline-offset: 3px;
+}
+.profile .gana-owner span, .standee .gana-credit span {
+  display: block;
+  max-width: 100%;
+  font: inherit;
+  letter-spacing: inherit;
+  color: inherit;
+}
+@media screen {
+  footer.end { display:flex; flex-wrap:wrap; gap:8px 24px; justify-content:center; align-items:baseline; line-height:1.6 }
+  footer.end .gana-rights { color:inherit; text-wrap:balance }
+  footer.end .gana-rights:hover { text-decoration:underline; text-underline-offset:3px }
+}
+@media screen and (max-width:620px) {
+  footer.end { flex-direction:column; align-items:center; gap:5px }
+}

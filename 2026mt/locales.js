@@ -1,6 +1,7 @@
 /* Editorial translations. Proper names and Korean signage remain identifiable. */
 window.GAC_LOCALES = {
 ko: {
+  mapPrompt:["지도 보기", "지도를 열면 OpenStreetMap에 IP 주소와 브라우저 정보가 전송됩니다.", "지도 닫기"],
   name:'한국어', meta:['2026 GAC MT — 우리의 가을, 송정에서.','2026년 2학기 부산외국어대학교 GAC MT. 11월 6일(금)–7일(토), 송정 해수락. 참가비 40,000원.'],
   nav:['본문으로 바로가기','메인 메뉴','GAC MT 처음으로','프로그램','숙소','오시는 길','참가 안내','언어 변경','돌아가기'],
   venue:'송정 해수락', address:'부산광역시 해운대구 송정해변로 8-17',
@@ -22,6 +23,7 @@ ko: {
   eyebrows:['함께하는 순간','우리의 이틀','머무는 곳','오시는 길','철도 이용 안내','함께할 준비']
 },
 en: {
+  mapPrompt:["Show map", "Opening the map shares your IP address and browser information with OpenStreetMap.", "Hide map"],
   name:'English', meta:['2026 GAC Getaway — See you in Songjeong.','Join BUFS GAC for an overnight getaway, November 6–7, 2026, at Songjeong Haesurak. Participation fee: KRW 40,000.'],
   nav:['Skip to content','Main navigation','GAC MT home','Activities','Our stay','Getting here','Join us','Change language','Back to the site'],
   venue:'Songjeong Haesurak', address:'8-17 Songjeonghaebyeon-ro, Haeundae-gu, Busan',
@@ -43,6 +45,7 @@ en: {
   eyebrows:['THE EXPERIENCE','OUR TWO DAYS','OUR STAY','FIND YOUR WAY','BY TRAIN','SEE YOU THERE']
 },
 ja: {
+  mapPrompt:["地図を表示", "地図を開くと、IP アドレスとブラウザー情報が OpenStreetMap に送信されます。", "地図を閉じる"],
   name:'日本語', meta:['2026 GAC MT — 秋の思い出を、ソンジョンで。','釜山外国語大学GACの2026年後期MT。11月6日（金）〜7日（土）、ソンジョン・ヘスラクで開催。参加費40,000ウォン。'],
   nav:['本文へスキップ','メインメニュー','GAC MT ホーム','プログラム','宿泊先','アクセス','参加案内','言語を変更','サイトに戻る'],
   venue:'ソンジョン・ヘスラク（송정 해수락）', address:'釜山広域市 海雲台区 松亭海辺路 8-17',
@@ -64,6 +67,7 @@ ja: {
   eyebrows:['体験プログラム','私たちの2日間','宿泊先','アクセス','電車でのアクセス','参加案内']
 },
 'zh-Hans': {
+  mapPrompt:["查看地图", "打开地图后，您的 IP 地址和浏览器信息会发送给 OpenStreetMap。", "关闭地图"],
   name:'简体中文', meta:['2026 GAC MT — 这个秋天，相约松亭。','釜山外国语大学GAC 2026年第二学期MT。11月6日（周五）至7日（周六），松亭 Haesurak，参加费40,000韩元。'],
   nav:['跳转到正文','主导航','GAC MT 首页','活动安排','住宿','交通指南','参加须知','切换语言','返回网站'],
   venue:'松亭 Haesurak（송정 해수락）', address:'釜山广域市海云台区松亭海边路8-17',
@@ -85,6 +89,7 @@ ja: {
   eyebrows:['活动体验','我们的两天一夜','住宿介绍','交通指南','铁路路线','参加须知']
 },
 'zh-Hant': {
+  mapPrompt:["查看地圖", "開啟地圖時，您的 IP 位址和瀏覽器資訊會傳送給 OpenStreetMap。", "關閉地圖"],
   name:'繁體中文', meta:['2026 GAC MT — 這個秋天，相約松亭。','釜山外國語大學GAC 2026年第二學期MT。11月6日（週五）至7日（週六），松亭 Haesurak，參加費40,000韓元。'],
   nav:['跳至主要內容','主選單','GAC MT 首頁','活動安排','住宿','交通指南','參加資訊','切換語言','返回網站'],
   venue:'松亭 Haesurak（송정 해수락）', address:'釜山廣域市海雲臺區松亭海邊路8-17',
@@ -106,6 +111,7 @@ ja: {
   eyebrows:['活動體驗','我們的兩天一夜','住宿介紹','交通指南','鐵路路線','參加資訊']
 },
 id: {
+  mapPrompt:["Lihat peta", "Saat Anda membuka peta, alamat IP dan informasi peramban Anda dikirim ke OpenStreetMap.", "Tutup peta"],
   name:'Bahasa Indonesia', meta:['2026 GAC MT — Sampai jumpa di Songjeong.','Liburan bersama GAC BUFS semester kedua 2026. 6–7 November di Songjeong Haesurak. Biaya peserta: 40.000 won.'],
   nav:['Langsung ke konten','Menu utama','Beranda GAC MT','Kegiatan','Penginapan','Petunjuk arah','Info peserta','Ganti bahasa','Kembali ke situs'],
   venue:'Songjeong Haesurak', address:'8-17 Songjeonghaebyeon-ro, Haeundae-gu, Busan',
@@ -127,6 +133,7 @@ id: {
   eyebrows:['KEGIATAN KITA','DUA HARI BERSAMA','PENGINAPAN','PETUNJUK ARAH','NAIK KERETA','SAMPAI JUMPA']
 },
 ru: {
+  mapPrompt:["Показать карту", "При открытии карты ваш IP-адрес и сведения о браузере передаются OpenStreetMap.", "Закрыть карту"],
   name:'Русский', meta:['GAC MT 2026 — Осень у моря в Сончжоне.','Совместный выезд GAC Пусанского университета иностранных языков: 6–7 ноября 2026 года, Songjeong Haesurak. Взнос: 40 000 вон.'],
   nav:['Перейти к содержимому','Главное меню','На главную GAC MT','Программа','Проживание','Как добраться','Участие','Сменить язык','Вернуться на сайт'],
   venue:'Songjeong Haesurak (송정 해수락)', address:'8-17 Songjeonghaebyeon-ro, Haeundae-gu, Пусан',
@@ -148,6 +155,7 @@ ru: {
   eyebrows:['ПРОГРАММА','ДВА ДНЯ ВМЕСТЕ','ПРОЖИВАНИЕ','КАК ДОБРАТЬСЯ','НА ПОЕЗДЕ','ДО ВСТРЕЧИ']
 },
 kk: {
+  mapPrompt:["Картаны ашу", "Картаны ашқанда IP мекенжайыңыз бен браузер туралы ақпарат OpenStreetMap қызметіне жіберіледі.", "Картаны жабу"],
   name:'Қазақша', meta:['GAC MT 2026 — Сонгджондағы күзгі кездесу.','Пусан шет тілдер университетінің GAC ұжымымен бірге демалыс. 2026 жылғы 6–7 қараша, Songjeong Haesurak. Қатысу ақысы: 40 000 вон.'],
   nav:['Негізгі мазмұнға өту','Негізгі мәзір','GAC MT басты беті','Бағдарлама','Тұратын жер','Қалай жетуге болады','Қатысу туралы','Тілді өзгерту','Сайтқа оралу'],
   venue:'Songjeong Haesurak (송정 해수락)', address:'8-17 Songjeonghaebyeon-ro, Haeundae-gu, Пусан',
@@ -169,6 +177,7 @@ kk: {
   eyebrows:['БАҒДАРЛАМА','БІРГЕ ӨТЕТІН ЕКІ КҮН','ТҰРАТЫН ЖЕР','ҚАЛАЙ ЖЕТУГЕ БОЛАДЫ','ПОЙЫЗБЕН БАРУ','КЕЗДЕСКЕНШЕ']
 },
 fr: {
+  mapPrompt:["Afficher la carte", "Lorsque vous ouvrez la carte, votre adresse IP et les informations sur votre navigateur sont transmises à OpenStreetMap.", "Masquer la carte"],
   name:'Français', meta:['GAC MT 2026 — Notre automne à Songjeong.','Un séjour avec GAC à l’Université des études étrangères de Busan, les 6 et 7 novembre 2026, à Songjeong Haesurak. Participation : 40 000 wons.'],
   nav:['Aller au contenu','Navigation principale','Accueil GAC MT','Activités','Hébergement','Accès','Participer','Changer de langue','Revenir au site'],
   venue:'Songjeong Haesurak', address:'8-17 Songjeonghaebyeon-ro, Haeundae-gu, Busan',
