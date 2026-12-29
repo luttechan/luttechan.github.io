@@ -1775,6 +1775,9 @@ mark {
 }
 
 .profile .gana-owner {
+  /* The adjacent article sections are positioned over the floating profile. */
+  position: relative;
+  z-index: 1;
   display: block;
   width: fit-content;
   max-width: 100%;
