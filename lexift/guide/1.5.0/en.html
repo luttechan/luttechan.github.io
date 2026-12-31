@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="script-src 'self'; object-src 'none'; base-uri 'self'">
+  <script src="/studio/consent.js?v=0781cb3b8a" defer></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#18142c">
+  <title>Lexift 1.5.0 — User guide</title>
+  <meta name="description" content="Lexift — User guide. Japanese, Simplified Chinese, Traditional Chinese and Zhuyin, Russian.">
+  <link rel="canonical" href="https://lutein-studio.org/lexift/guide/1.5.0/en.html">
+  <link rel="alternate" hreflang="ko" href="https://lutein-studio.org/lexift/guide/1.5.0/ko.html">
+  <link rel="alternate" hreflang="en" href="https://lutein-studio.org/lexift/guide/1.5.0/en.html">
+  <link rel="alternate" hreflang="ja" href="https://lutein-studio.org/lexift/guide/1.5.0/ja.html">
+  <link rel="alternate" hreflang="zh-Hans" href="https://lutein-studio.org/lexift/guide/1.5.0/zh_CN.html">
+  <link rel="alternate" hreflang="zh-Hant" href="https://lutein-studio.org/lexift/guide/1.5.0/zh_TW.html">
+  <link rel="icon" href="../../assets/lexift-mark.svg">
+  <link rel="stylesheet" href="guide.css">
+  <script src="guide.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="bar" id="top">
+    <div class="wrap">
+      <a class="brand" href="../../"><img width="33" height="33" src="../../assets/lexift-mark.svg" alt="">Lexift</a>
+      <details id="languages">
+        <summary aria-label="Language — English">English</summary>
+        <nav aria-label="Language">
+          <a lang="ko" href="ko.html">한국어</a>
+          <a lang="en" href="en.html" aria-current="page">English</a>
+          <a lang="ja" href="ja.html">日本語</a>
+          <a lang="zh-Hans" href="zh_CN.html">简体中文</a>
+          <a lang="zh-Hant" href="zh_TW.html">繁體中文</a>
+        </nav>
+      </details>
+      <a href="https://github.com/luttechan/Lexift/releases/download/v1.5.0/Lexift-1.5.0-Setup-x64.exe">Download ↗</a>
+    </div>
+  </header>
+  <main id="main" class="wrap">
+    <header class="intro">
+      <div>
+        <p>Windows　/　1.5.0</p>
+        <h1>Lexift <span>User guide</span></h1>
+      </div>
+      <nav aria-label="Quick links">
+        <a href="#japanese">Japanese <span aria-hidden="true">↘</span></a>
+        <a href="#dictionary">Custom dictionary <span aria-hidden="true">↘</span></a>
+        <a href="#help">Troubleshooting <span aria-hidden="true">↘</span></a>
+      </nav>
+    </header>
+    <div class="guide-body">
+      <aside>
+        <details id="contents" open>
+          <summary>Contents</summary>
+          <label class="search">
+            <input type="search" aria-label="Search the guide" placeholder="Search the guide" autocomplete="off" spellcheck="false">
+            <kbd>/</kbd>
+          </label>
+          <nav aria-label="Contents">
+            <div>
+              <h2>Getting started</h2>
+              <a href="#overview">Your first conversion</a>
+              <a href="#install">Install and update</a>
+              <a href="#switch">Switch input methods</a>
+            </div>
+            <div>
+              <h2>Typing by sound</h2>
+              <a href="#japanese">Japanese</a>
+              <a href="#simplified">Simplified Chinese</a>
+              <a href="#traditional">Traditional Chinese and Zhuyin</a>
+              <a href="#russian">Russian</a>
+              <a href="#tones">Pinyin tones</a>
+              <a href="#candidate">Choose a candidate</a>
+            </div>
+            <div>
+              <h2>Tools and settings</h2>
+              <a href="#dictionary">Custom dictionary</a>
+              <a href="#tools">Text tools</a>
+              <a href="#shortcuts">Change shortcuts</a>
+              <a href="#settings">Settings and notifications</a>
+              <a href="#help">Troubleshooting</a>
+            </div>
+            <p hidden role="status">No matches.</p>
+          </nav>
+        </details>
+      </aside>
+      <article>
+        <section class="chapter" id="overview" aria-labelledby="title-overview">
+          <header>
+            <h2 id="title-overview"><span>01</span> Your first conversion</h2>
+          </header>
+          <p>Open Notepad. Press <span class="chord"><kbd>Caps</kbd> <span class="plus">+</span> <kbd>J</kbd></span> and type <strong>와타시</strong> in Korean. Use <span class="chord"><kbd>↑</kbd></span> <span class="chord"><kbd>↓</kbd></span> to select <strong>私</strong>, then press <span class="chord"><kbd>Space</kbd></span>.</p>
+          <p>Turn each feature on or off on the Home screen. This guide uses the default shortcuts.</p>
+          <button type="button" class="shot" aria-label="Home — Enlarge" data-title="Home">
+            <img width="1120" height="780" loading="eager" decoding="async" src="assets/home-en.png" alt="Lexift — Home">
+            <span aria-hidden="true">⤢</span>
+          </button>
+        </section>
+        <section class="chapter" id="install" aria-labelledby="title-install">
+          <header>
+            <h2 id="title-install"><span>02</span> Install and update</h2>
+          </header>
+          <p>Run the installer on Windows 10 or 11 x64. Install the Korean keyboard for Hangul input and Microsoft Japanese IME for kanji suggestions.</p>
+          <p>Choose <strong>About → Check for updates</strong> to install an update. Leave the clean install option off to keep your settings and dictionary.</p>
+          <a class="action" href="https://github.com/luttechan/Lexift/releases/download/v1.5.0/Lexift-1.5.0-Setup-x64.exe">Download　1.5.0 ↗</a>
+        </section>
+        <section class="chapter" id="switch" aria-labelledby="title-switch">
+          <header>
+            <h2 id="title-switch"><span>03</span> Switch input methods</h2>
+            <div class="chord"><kbd>Caps</kbd> <span class="plus">+</span> <kbd>Q</kbd></div>
+          </header>
+          <p>In <strong>Input languages</strong>, add a keyboard, choose its mode and save. You can list Korean and English modes of the same keyboard separately. Drag to reorder.</p>
+          <p>Press <span class="chord"><kbd>Caps</kbd> <span class="plus">+</span> <kbd>Q</kbd></span>. Press a number or use the arrow keys and <span class="chord"><kbd>Enter</kbd></span>. Press <span class="chord"><kbd>Esc</kbd></span> to cancel.</p>
+          <button type="button" class="shot" aria-label="Input languages — Enlarge" data-title="Input languages">
+            <img width="1120" height="780" loading="lazy" decoding="async" src="assets/inputs-en.png" alt="Lexift — Input languages">
+            <span aria-hidden="true">⤢</span>
+          </button>
+        </section>
+        <section class="chapter" id="japanese" aria-labelledby="title-japanese">
+          <header>
+            <h2 id="title-japanese"><span>04</span> Japanese</h2>
+            <div class="chord"><kbd>Caps</kbd> <span class="plus">+</span> <kbd>J</kbd></div>
+          </header>
+          <p>Type the Japanese pronunciation in Hangul. Use <span class="chord"><kbd>-</kbd></span> for a long vowel. Press <span class="chord"><kbd>Caps</kbd> <span class="plus">+</span> <kbd>J</kbd></span> again to stop.</p>
+          <div class="samples">
+            <div><span lang="ko">와타시</span><span aria-hidden="true">→</span><strong lang="ja">私</strong></div>
+            <div><span lang="ko">코-죠-</span><span aria-hidden="true">→</span><strong lang="ja">工場</strong></div>
+            <div><span lang="ko">켄카오</span><span aria-hidden="true">→</span><strong lang="ja">喧嘩を</strong></div>
+          </div>
+          <p>Under <strong>Display &amp; input → Pronunciation</strong>, keep the IME order or put hiragana or katakana first.</p>
+        </section>
+        <section class="chapter" id="simplified" aria-labelledby="title-simplified">
+          <header>
+            <h2 id="title-simplified"><span>05</span> Simplified Chinese</h2>
+            <div class="chord"><kbd>Caps</kbd> <span class="plus">+</span> <kbd>C</kbd></div>
+          </header>
+          <p>Type the Chinese pronunciation in Hangul. To include pinyin, turn it on under <strong>Display &amp; input → Pronunciation</strong>.</p>
+          <div class="samples">
+            <div><span lang="ko">니하오</span><span aria-hidden="true">→</span><strong lang="zh-Hans">你好</strong></div>
+            <div><span lang="ko">니츠판러마</span><span aria-hidden="true">→</span><strong lang="zh-Hans">你吃饭了吗</strong></div>
+          </div>
+        </section>
+        <section class="chapter" id="traditional" aria-labelledby="title-traditional">
+          <header>
+            <h2 id="title-traditional"><span>06</span> Traditional Chinese and Zhuyin</h2>
+            <div class="chord"><kbd>Caps</kbd> <span class="plus">+</span> <kbd>T</kbd></div>
+          </header>
+          <p>Press again to cycle through <strong>Traditional → Zhuyin → Off</strong>. Zhuyin omits tone marks. To use only one mode, select it under <strong>Pronunciation</strong>.</p>
+          <div class="samples">
+            <div><span lang="ko">셰셰</span><span aria-hidden="true">→</span><strong lang="zh-Hant">謝謝</strong></div>
+            <div><span lang="ko">니하오</span><span aria-hidden="true">→</span><strong lang="zh-Hant">ㄋㄧ ㄏㄠ</strong></div>
+          </div>
+        </section>
+        <section class="chapter" id="russian" aria-labelledby="title-russian">
+          <header>
+            <h2 id="title-russian"><span>07</span> Russian</h2>
+            <div class="chord"><kbd>Caps</kbd> <span class="plus">+</span> <kbd>R</kbd></div>
+          </header>
+          <p>Cycle through <strong>Hangul → Latin letters → Off</strong>. For Latin letters only, choose that mode under <strong>Pronunciation</strong>.</p>
+          <div class="samples">
+            <div><span lang="ko">프리벳</span><span aria-hidden="true">→</span><strong lang="ru">привет</strong></div>
+            <div><span lang="en">privet</span><span aria-hidden="true">→</span><strong lang="ru">привет</strong></div>
+            <div><span lang="en">vse</span><span aria-hidden="true">→</span><strong lang="ru">все / всё</strong></div>
+          </div>
+        </section>
+        <section class="chapter" id="tones" aria-labelledby="title-tones">
+          <header>
+            <h2 id="title-tones"><span>08</span> Pinyin tones</h2>
+            <div class="chord"><kbd>Caps</kbd> <span class="plus">+</span> <kbd>0 – 4</kbd></div>
+          </header>
+          <p>Enable <strong>Pinyin tones</strong> on Home. Type <strong>ke</strong> with an English keyboard, then immediately press <span class="chord"><kbd>Caps</kbd> <span class="plus">+</span> <kbd>3</kbd></span> for <strong>kě</strong>.</p>
+          <div class="tones"><span><kbd>1</kbd> kē</span><span><kbd>2</kbd> ké</span><span><kbd>3</kbd> kě</span><span><kbd>4</kbd> kè</span><span><kbd>0</kbd> ke</span></div>
+          <p>The numeric keypad works too. <span class="chord"><kbd>Caps</kbd> <span class="plus">+</span> <kbd>0</kbd></span> removes the tone. Close the candidate list first.</p>
+        </section>
+        <section class="chapter" id="candidate" aria-labelledby="title-candidate">
+          <header>
+            <h2 id="title-candidate"><span>09</span> Choose a candidate</h2>
+          </header>
+          <p>Move with <span class="chord"><kbd>↑</kbd></span> <span class="chord"><kbd>↓</kbd></span>. Press <span class="chord"><kbd>Space</kbd></span> or <span class="chord"><kbd>Enter</kbd></span> to insert the selection, or press its number. <span class="chord"><kbd>0</kbd></span> selects item 10. <span class="chord"><kbd>Esc</kbd></span> closes the list.</p>
+          <p>Under <strong>Display &amp; input → Candidates</strong>, adjust rows, width, text size and position. Hide the reading or the shortcut hints independently.</p>
+          <button type="button" class="shot" aria-label="Candidate settings — Enlarge" data-title="Candidate settings">
+            <img width="1120" height="780" loading="lazy" decoding="async" src="assets/candidate-en.png" alt="Lexift — Candidate settings">
+            <span aria-hidden="true">⤢</span>
+          </button>
+        </section>
+        <section class="chapter" id="dictionary" aria-labelledby="title-dictionary">
+          <header>
+            <h2 id="title-dictionary"><span>10</span> Custom dictionary</h2>
+          </header>
+          <p>Pin a name to the top of the list. Enter a keyword and its replacement, choose the language and press <span class="chord"><kbd>Ctrl</kbd> <span class="plus">+</span> <kbd>S</kbd></span>.</p>
+          <div class="samples">
+            <div><span lang="ko">도쿄</span><span aria-hidden="true">→</span><strong lang="ja">東京</strong></div>
+          </div>
+          <p>Store up to 1,000 entries. Export JSON for backups or CSV for spreadsheets. On import, skip or overwrite duplicates. Replacing the list removes existing entries.</p>
+          <button type="button" class="shot" aria-label="Custom dictionary — Enlarge" data-title="Custom dictionary">
+            <img width="1120" height="780" loading="lazy" decoding="async" src="assets/dictionary-en.png" alt="Lexift — Custom dictionary">
+            <span aria-hidden="true">⤢</span>
+          </button>
+        </section>
+        <section class="chapter" id="tools" aria-labelledby="title-tools">
+          <header>
+            <h2 id="title-tools"><span>11</span> Text tools</h2>
+          </header>
+          <p>Choose a conversion, paste the text and press <span class="chord"><kbd>Ctrl</kbd> <span class="plus">+</span> <kbd>Enter</kbd></span>. Copy the result or use it as the input for another conversion.</p>
+          <div class="samples">
+            <div><span lang="en">dkssudgktpdy</span><span aria-hidden="true">→</span><strong lang="ko">안녕하세요</strong></div>
+            <div><span lang="en">ni3 hao3</span><span aria-hidden="true">→</span><strong lang="zh-Latn">nǐ hǎo</strong></div>
+          </div>
+          <p>The 17 conversions cover Korean keyboard mix-ups, kana, romanization, Chinese scripts, pinyin, Zhuyin, Cyrillic and character width.</p>
+          <button type="button" class="shot" aria-label="Text tools — Enlarge" data-title="Text tools">
+            <img width="1120" height="780" loading="lazy" decoding="async" src="assets/tools-en.png" alt="Lexift — Text tools">
+            <span aria-hidden="true">⤢</span>
+          </button>
+        </section>
+        <section class="chapter" id="shortcuts" aria-labelledby="title-shortcuts">
+          <header>
+            <h2 id="title-shortcuts"><span>12</span> Change shortcuts</h2>
+          </header>
+          <p>Change a key in <strong>Shortcuts</strong> and apply it. To swap two bindings, edit both before choosing <strong>Apply all</strong>.</p>
+          <p>In Lexift, press <span class="chord"><kbd>Ctrl</kbd> <span class="plus">+</span> <kbd>K</kbd></span> to find a menu, <span class="chord"><kbd>Ctrl</kbd> <span class="plus">+</span> <kbd>B</kbd></span> to collapse the sidebar or <span class="chord"><kbd>F1</kbd></span> to open this guide.</p>
+          <button type="button" class="shot" aria-label="Shortcuts — Enlarge" data-title="Shortcuts">
+            <img width="1120" height="780" loading="lazy" decoding="async" src="assets/shortcuts-en.png" alt="Lexift — Shortcuts">
+            <span aria-hidden="true">⤢</span>
+          </button>
+        </section>
+        <section class="chapter" id="settings" aria-labelledby="title-settings">
+          <header>
+            <h2 id="title-settings"><span>13</span> Settings and notifications</h2>
+          </header>
+          <p>Set startup and sound preferences in <strong>Settings</strong>. Change the theme and notification position in <strong>Display &amp; input</strong>. With <strong>Reduce motion</strong> on, the full logo appears immediately on the next launch.</p>
+          <p><strong>Settings → Defaults</strong> also clears the dictionary. To reset a single group, use the reset button on its tab in <strong>Display &amp; input</strong>.</p>
+          <button type="button" class="shot" aria-label="Settings — Enlarge" data-title="Settings">
+            <img width="1120" height="780" loading="lazy" decoding="async" src="assets/settings-en.png" alt="Lexift — Settings">
+            <span aria-hidden="true">⤢</span>
+          </button>
+        </section>
+        <section class="chapter" id="help" aria-labelledby="title-help">
+          <header>
+            <h2 id="title-help"><span>14</span> Troubleshooting</h2>
+          </header>
+          <details>
+            <summary>A shortcut does nothing</summary>
+            <p>Check that both Lexift and the feature are on in Home. If registration failed, assign and apply another key combination.</p>
+          </details>
+          <details>
+            <summary>No candidates appear</summary>
+            <p>Click the field and type a new word in Hangul. Try the same word in Notepad. Password fields and some protected controls are unsupported.</p>
+          </details>
+          <details>
+            <summary>Only kana appear</summary>
+            <p>Check that Microsoft Japanese IME is installed in Windows language settings. After installing it, quit Lexift from the tray and reopen it.</p>
+          </details>
+          <details>
+            <summary>The update fails</summary>
+            <p>Download the latest installer from the official site. Leave the clean install option off.</p>
+          </details>
+          <details>
+            <summary>Tone marks are missing</summary>
+            <p>Close the candidate list. Type <strong>ke</strong> in English mode and press <span class="chord"><kbd>Caps</kbd> <span class="plus">+</span> <kbd>3</kbd></span> before moving the caret.</p>
+          </details>
+          <a class="action" href="/contact/?type=tech&amp;product=lexift">Report a problem ↗</a>
+        </section>
+        <nav class="pager" aria-label="Contents" hidden>
+          <a id="previous" href="#overview">← Previous</a>
+          <a id="next" href="#install">Next →</a>
+        </nav>
+      </article>
+    </div>
+  </main>
+  <footer class="wrap">
+    <a href="../../">Lexift 1.5.0</a>
+    <a href="/privacy/#article-36" data-cookie-settings>Cookie settings</a>
+    <a href="#top">Back to top ↑</a>
+  </footer>
+  <dialog aria-labelledby="image-title">
+    <header>
+      <h2 id="image-title">Lexift</h2>
+      <button type="button" aria-label="Close">×</button>
+    </header>
+    <div><img alt=""></div>
+  </dialog>
+</body>
+</html>

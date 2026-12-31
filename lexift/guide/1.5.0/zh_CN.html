@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="script-src 'self'; object-src 'none'; base-uri 'self'">
+  <script src="/studio/consent.js?v=0781cb3b8a" defer></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#18142c">
+  <title>Lexift 1.5.0 — 使用指南</title>
+  <meta name="description" content="Lexift — 使用指南. 日语, 简体中文, 繁体字与注音, 俄语.">
+  <link rel="canonical" href="https://lutein-studio.org/lexift/guide/1.5.0/zh_CN.html">
+  <link rel="alternate" hreflang="ko" href="https://lutein-studio.org/lexift/guide/1.5.0/ko.html">
+  <link rel="alternate" hreflang="en" href="https://lutein-studio.org/lexift/guide/1.5.0/en.html">
+  <link rel="alternate" hreflang="ja" href="https://lutein-studio.org/lexift/guide/1.5.0/ja.html">
+  <link rel="alternate" hreflang="zh-Hans" href="https://lutein-studio.org/lexift/guide/1.5.0/zh_CN.html">
+  <link rel="alternate" hreflang="zh-Hant" href="https://lutein-studio.org/lexift/guide/1.5.0/zh_TW.html">
+  <link rel="icon" href="../../assets/lexift-mark.svg">
+  <link rel="stylesheet" href="guide.css">
+  <script src="guide.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">跳至正文</a>
+  <header class="bar" id="top">
+    <div class="wrap">
+      <a class="brand" href="../../"><img width="33" height="33" src="../../assets/lexift-mark.svg" alt="">Lexift</a>
+      <details id="languages">
+        <summary aria-label="语言 — 简体中文">简体中文</summary>
+        <nav aria-label="语言">
+          <a lang="ko" href="ko.html">한국어</a>
+          <a lang="en" href="en.html">English</a>
+          <a lang="ja" href="ja.html">日本語</a>
+          <a lang="zh-Hans" href="zh_CN.html" aria-current="page">简体中文</a>
+          <a lang="zh-Hant" href="zh_TW.html">繁體中文</a>
+        </nav>
+      </details>
+      <a href="https://github.com/luttechan/Lexift/releases/download/v1.5.0/Lexift-1.5.0-Setup-x64.exe">下载 ↗</a>
+    </div>
+  </header>
+  <main id="main" class="wrap">
+    <header class="intro">
+      <div>
+        <p>Windows　/　1.5.0</p>
+        <h1>Lexift <span>使用指南</span></h1>
+      </div>
+      <nav aria-label="快速查找">
+        <a href="#japanese">日语 <span aria-hidden="true">↘</span></a>
+        <a href="#dictionary">用户词典 <span aria-hidden="true">↘</span></a>
+        <a href="#help">故障排除 <span aria-hidden="true">↘</span></a>
+      </nav>
+    </header>
+    <div class="guide-body">
+      <aside>
+        <details id="contents" open>
+          <summary>目录</summary>
+          <label class="search">
+            <input type="search" aria-label="搜索指南" placeholder="搜索指南" autocomplete="off" spellcheck="false">
+            <kbd>/</kbd>
+          </label>
+          <nav aria-label="目录">
+            <div>
+              <h2>入门</h2>
+              <a href="#overview">首次转换</a>
+              <a href="#install">安装与更新</a>
+              <a href="#switch">切换输入法</a>
+            </div>
+            <div>
+              <h2>按读音输入</h2>
+              <a href="#japanese">日语</a>
+              <a href="#simplified">简体中文</a>
+              <a href="#traditional">繁体字与注音</a>
+              <a href="#russian">俄语</a>
+              <a href="#tones">拼音声调</a>
+              <a href="#candidate">选择候选词</a>
+            </div>
+            <div>
+              <h2>工具与设置</h2>
+              <a href="#dictionary">用户词典</a>
+              <a href="#tools">文本工具</a>
+              <a href="#shortcuts">更改快捷键</a>
+              <a href="#settings">设置与通知</a>
+              <a href="#help">故障排除</a>
+            </div>
+            <p hidden role="status">没有匹配的内容。</p>
+          </nav>
+        </details>
+      </aside>
+      <article>
+        <section class="chapter" id="overview" aria-labelledby="title-overview">
+          <header>
+            <h2 id="title-overview"><span>01</span> 首次转换</h2>
+          </header>
+          <p>在记事本中按 <span class="chord"><kbd>Caps</kbd> <span class="plus">+</span> <kbd>J</kbd></span>，用韩文输入 <strong>와타시</strong>。用 <span class="chord"><kbd>↑</kbd></span> <span class="chord"><kbd>↓</kbd></span> 选中 <strong>私</strong>，再按 <span class="chord"><kbd>Space</kbd></span> 确认。</p>
+          <p>在主页可以单独开关各项功能。以下为默认快捷键。</p>
+          <button type="button" class="shot" aria-label="主页 — 放大" data-title="主页">
+            <img width="1120" height="780" loading="eager" decoding="async" src="assets/home-zh_CN.png" alt="Lexift — 主页">
+            <span aria-hidden="true">⤢</span>
+          </button>
+        </section>
+        <section class="chapter" id="install" aria-labelledby="title-install">
+          <header>
+            <h2 id="title-install"><span>02</span> 安装与更新</h2>
+          </header>
+          <p>在 Windows 10 或 11 x64 上运行安装程序。输入韩文需要韩语键盘，日语汉字候选需要微软日语输入法。</p>
+          <p>在<strong>关于 → 检查更新</strong>中安装新版。要保留设置和词典，请勿选择清除数据后重新安装。</p>
+          <a class="action" href="https://github.com/luttechan/Lexift/releases/download/v1.5.0/Lexift-1.5.0-Setup-x64.exe">下载　1.5.0 ↗</a>
+        </section>
+        <section class="chapter" id="switch" aria-labelledby="title-switch">
+          <header>
+            <h2 id="title-switch"><span>03</span> 切换输入法</h2>
+            <div class="chord"><kbd>Caps</kbd> <span class="plus">+</span> <kbd>Q</kbd></div>
+          </header>
+          <p>在<strong>输入语言</strong>中选择输入法和模式，然后保存。同一输入法的韩文和英文模式可分别添加。拖动行可调整顺序。</p>
+          <p>按 <span class="chord"><kbd>Caps</kbd> <span class="plus">+</span> <kbd>Q</kbd></span> 打开列表。直接按编号，或用方向键选择后按 <span class="chord"><kbd>Enter</kbd></span>。按 <span class="chord"><kbd>Esc</kbd></span> 取消。</p>
+          <button type="button" class="shot" aria-label="输入语言 — 放大" data-title="输入语言">
+            <img width="1120" height="780" loading="lazy" decoding="async" src="assets/inputs-zh_CN.png" alt="Lexift — 输入语言">
+            <span aria-hidden="true">⤢</span>
+          </button>
+        </section>
+        <section class="chapter" id="japanese" aria-labelledby="title-japanese">
+          <header>
+            <h2 id="title-japanese"><span>04</span> 日语</h2>
+            <div class="chord"><kbd>Caps</kbd> <span class="plus">+</span> <kbd>J</kbd></div>
+          </header>
+          <p>用韩文输入日语读音。长音可用 <span class="chord"><kbd>-</kbd></span> 表示。再按一次 <span class="chord"><kbd>Caps</kbd> <span class="plus">+</span> <kbd>J</kbd></span> 关闭。</p>
+          <div class="samples">
+            <div><span lang="ko">와타시</span><span aria-hidden="true">→</span><strong lang="ja">私</strong></div>
+            <div><span lang="ko">코-죠-</span><span aria-hidden="true">→</span><strong lang="ja">工場</strong></div>
+            <div><span lang="ko">켄카오</span><span aria-hidden="true">→</span><strong lang="ja">喧嘩を</strong></div>
+          </div>
+          <p>在<strong>显示与输入 → 读音转换</strong>中，可保留输入法顺序，或优先显示平假名或片假名。</p>
+        </section>
+        <section class="chapter" id="simplified" aria-labelledby="title-simplified">
+          <header>
+            <h2 id="title-simplified"><span>05</span> 简体中文</h2>
+            <div class="chord"><kbd>Caps</kbd> <span class="plus">+</span> <kbd>C</kbd></div>
+          </header>
+          <p>用韩文输入中文读音。如需拼音候选，请在<strong>显示与输入 → 读音转换</strong>中启用。</p>
+          <div class="samples">
+            <div><span lang="ko">니하오</span><span aria-hidden="true">→</span><strong lang="zh-Hans">你好</strong></div>
+            <div><span lang="ko">니츠판러마</span><span aria-hidden="true">→</span><strong lang="zh-Hans">你吃饭了吗</strong></div>
+          </div>
+        </section>
+        <section class="chapter" id="traditional" aria-labelledby="title-traditional">
+          <header>
+            <h2 id="title-traditional"><span>06</span> 繁体字与注音</h2>
+            <div class="chord"><kbd>Caps</kbd> <span class="plus">+</span> <kbd>T</kbd></div>
+          </header>
+          <p>依次切换<strong>繁体字 → 注音 → 关闭</strong>。注音不标声调。也可以在<strong>读音转换</strong>中固定一种模式。</p>
+          <div class="samples">
+            <div><span lang="ko">셰셰</span><span aria-hidden="true">→</span><strong lang="zh-Hant">謝謝</strong></div>
+            <div><span lang="ko">니하오</span><span aria-hidden="true">→</span><strong lang="zh-Hant">ㄋㄧ ㄏㄠ</strong></div>
+          </div>
+        </section>
+        <section class="chapter" id="russian" aria-labelledby="title-russian">
+          <header>
+            <h2 id="title-russian"><span>07</span> 俄语</h2>
+            <div class="chord"><kbd>Caps</kbd> <span class="plus">+</span> <kbd>R</kbd></div>
+          </header>
+          <p>依次切换<strong>韩文读音 → 拉丁字母读音 → 关闭</strong>。若只用拉丁字母，请在<strong>读音转换</strong>中固定该模式。</p>
+          <div class="samples">
+            <div><span lang="ko">프리벳</span><span aria-hidden="true">→</span><strong lang="ru">привет</strong></div>
+            <div><span lang="en">privet</span><span aria-hidden="true">→</span><strong lang="ru">привет</strong></div>
+            <div><span lang="en">vse</span><span aria-hidden="true">→</span><strong lang="ru">все / всё</strong></div>
+          </div>
+        </section>
+        <section class="chapter" id="tones" aria-labelledby="title-tones">
+          <header>
+            <h2 id="title-tones"><span>08</span> 拼音声调</h2>
+            <div class="chord"><kbd>Caps</kbd> <span class="plus">+</span> <kbd>0 – 4</kbd></div>
+          </header>
+          <p>在主页启用<strong>拼音声调</strong>，用英文模式输入 <strong>ke</strong>，紧接着按 <span class="chord"><kbd>Caps</kbd> <span class="plus">+</span> <kbd>3</kbd></span> 即可得到 <strong>kě</strong>。</p>
+          <div class="tones"><span><kbd>1</kbd> kē</span><span><kbd>2</kbd> ké</span><span><kbd>3</kbd> kě</span><span><kbd>4</kbd> kè</span><span><kbd>0</kbd> ke</span></div>
+          <p>支持数字小键盘。按 <span class="chord"><kbd>Caps</kbd> <span class="plus">+</span> <kbd>0</kbd></span> 清除声调。请先关闭候选窗。</p>
+        </section>
+        <section class="chapter" id="candidate" aria-labelledby="title-candidate">
+          <header>
+            <h2 id="title-candidate"><span>09</span> 选择候选词</h2>
+          </header>
+          <p>用 <span class="chord"><kbd>↑</kbd></span> <span class="chord"><kbd>↓</kbd></span> 选择，按 <span class="chord"><kbd>Space</kbd></span> 或 <span class="chord"><kbd>Enter</kbd></span> 确认。也可以直接按编号。<span class="chord"><kbd>0</kbd></span> 选择第 10 项，<span class="chord"><kbd>Esc</kbd></span> 关闭候选窗。</p>
+          <p>在<strong>显示与输入 → 候选窗</strong>中调整行数、宽度、字号和位置。读音和按键提示可单独隐藏。</p>
+          <button type="button" class="shot" aria-label="候选窗设置 — 放大" data-title="候选窗设置">
+            <img width="1120" height="780" loading="lazy" decoding="async" src="assets/candidate-zh_CN.png" alt="Lexift — 候选窗设置">
+            <span aria-hidden="true">⤢</span>
+          </button>
+        </section>
+        <section class="chapter" id="dictionary" aria-labelledby="title-dictionary">
+          <header>
+            <h2 id="title-dictionary"><span>10</span> 用户词典</h2>
+          </header>
+          <p>将常用名称设为首选词。填写关键词和替换文本，选择语言，按 <span class="chord"><kbd>Ctrl</kbd> <span class="plus">+</span> <kbd>S</kbd></span> 保存。</p>
+          <div class="samples">
+            <div><span lang="ko">도쿄</span><span aria-hidden="true">→</span><strong lang="ja">東京</strong></div>
+          </div>
+          <p>最多可保存 1,000 条。备份请导出 JSON，编辑表格可用 CSV。导入时可以跳过或覆盖重复项。全部替换会移除现有条目。</p>
+          <button type="button" class="shot" aria-label="用户词典 — 放大" data-title="用户词典">
+            <img width="1120" height="780" loading="lazy" decoding="async" src="assets/dictionary-zh_CN.png" alt="Lexift — 用户词典">
+            <span aria-hidden="true">⤢</span>
+          </button>
+        </section>
+        <section class="chapter" id="tools" aria-labelledby="title-tools">
+          <header>
+            <h2 id="title-tools"><span>11</span> 文本工具</h2>
+          </header>
+          <p>选择转换方式，粘贴原文，按 <span class="chord"><kbd>Ctrl</kbd> <span class="plus">+</span> <kbd>Enter</kbd></span>。可以复制结果，或继续转换。</p>
+          <div class="samples">
+            <div><span lang="en">dkssudgktpdy</span><span aria-hidden="true">→</span><strong lang="ko">안녕하세요</strong></div>
+            <div><span lang="en">ni3 hao3</span><span aria-hidden="true">→</span><strong lang="zh-Latn">nǐ hǎo</strong></div>
+          </div>
+          <p>支持 17 种转换，包括韩英键盘纠错、假名、罗马字、简繁转换、拼音、注音、西里尔字母和全半角。</p>
+          <button type="button" class="shot" aria-label="文本工具 — 放大" data-title="文本工具">
+            <img width="1120" height="780" loading="lazy" decoding="async" src="assets/tools-zh_CN.png" alt="Lexift — 文本工具">
+            <span aria-hidden="true">⤢</span>
+          </button>
+        </section>
+        <section class="chapter" id="shortcuts" aria-labelledby="title-shortcuts">
+          <header>
+            <h2 id="title-shortcuts"><span>12</span> 更改快捷键</h2>
+          </header>
+          <p>在<strong>快捷键</strong>中修改组合并应用。要交换两组快捷键，请先修改两项，再选择<strong>全部应用</strong>。</p>
+          <p>在应用中按 <span class="chord"><kbd>Ctrl</kbd> <span class="plus">+</span> <kbd>K</kbd></span> 查找菜单，按 <span class="chord"><kbd>Ctrl</kbd> <span class="plus">+</span> <kbd>B</kbd></span> 折叠侧栏，按 <span class="chord"><kbd>F1</kbd></span> 打开本指南。</p>
+          <button type="button" class="shot" aria-label="快捷键 — 放大" data-title="快捷键">
+            <img width="1120" height="780" loading="lazy" decoding="async" src="assets/shortcuts-zh_CN.png" alt="Lexift — 快捷键">
+            <span aria-hidden="true">⤢</span>
+          </button>
+        </section>
+        <section class="chapter" id="settings" aria-labelledby="title-settings">
+          <header>
+            <h2 id="title-settings"><span>13</span> 设置与通知</h2>
+          </header>
+          <p>在<strong>设置</strong>中调整自动启动和提示音，在<strong>显示与输入</strong>中更改主题和通知位置。开启<strong>减少动画</strong>后，下次启动会直接显示完整标志。</p>
+          <p><strong>设置 → 默认值</strong>也会清空词典。如需单独还原一组设置，请在<strong>显示与输入</strong>的相应选项卡中按重置按钮。</p>
+          <button type="button" class="shot" aria-label="设置 — 放大" data-title="设置">
+            <img width="1120" height="780" loading="lazy" decoding="async" src="assets/settings-zh_CN.png" alt="Lexift — 设置">
+            <span aria-hidden="true">⤢</span>
+          </button>
+        </section>
+        <section class="chapter" id="help" aria-labelledby="title-help">
+          <header>
+            <h2 id="title-help"><span>14</span> 故障排除</h2>
+          </header>
+          <details>
+            <summary>快捷键无响应</summary>
+            <p>在主页确认 Lexift 和对应功能均已启用。若快捷键注册失败，请改用其他组合并应用。</p>
+          </details>
+          <details>
+            <summary>不显示候选窗</summary>
+            <p>重新点击输入框，用韩文输入一个新词。再用记事本测试同一个词。密码框等受保护的输入框不支持转换。</p>
+          </details>
+          <details>
+            <summary>日语只显示假名</summary>
+            <p>在 Windows 语言设置中确认已安装微软日语输入法。安装后，从系统托盘退出 Lexift 并重新启动。</p>
+          </details>
+          <details>
+            <summary>更新失败</summary>
+            <p>从官网下载最新安装程序。安装时保留现有数据。</p>
+          </details>
+          <details>
+            <summary>拼音未标声调</summary>
+            <p>关闭候选窗，用英文模式重新输入 <strong>ke</strong>，在移动光标前按 <span class="chord"><kbd>Caps</kbd> <span class="plus">+</span> <kbd>3</kbd></span>。</p>
+          </details>
+          <a class="action" href="/contact/?type=tech&amp;product=lexift">反馈问题 ↗</a>
+        </section>
+        <nav class="pager" aria-label="目录" hidden>
+          <a id="previous" href="#overview">← 上一节</a>
+          <a id="next" href="#install">下一节 →</a>
+        </nav>
+      </article>
+    </div>
+  </main>
+  <footer class="wrap">
+    <a href="../../">Lexift 1.5.0</a>
+    <a href="/privacy/#article-36" data-cookie-settings>Cookie 设置</a>
+    <a href="#top">返回顶部 ↑</a>
+  </footer>
+  <dialog aria-labelledby="image-title">
+    <header>
+      <h2 id="image-title">Lexift</h2>
+      <button type="button" aria-label="关闭">×</button>
+    </header>
+    <div><img alt=""></div>
+  </dialog>
+</body>
+</html>
