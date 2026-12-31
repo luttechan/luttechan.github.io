@@ -46,8 +46,9 @@
     select(current + Number(button.dataset.page));
   }));
   const film = q("#film");
-  const movie = q("video", film);
   const still = q("#still");
+  if (!film || !still) return;
+  const movie = q("video", film);
   function show(dialog, from) {
     dialog.showModal();
     dialog.addEventListener("close", () => from.focus({preventScroll:true}), {once:true});

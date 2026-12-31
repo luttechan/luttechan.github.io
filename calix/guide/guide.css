@@ -73,7 +73,7 @@
 .manual-item .manual-shots { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); align-items: start; gap: .9rem; margin-block-start: 1rem; }
 [data-guide="vesper"] .manual-item .manual-shots { grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr)); }
 .manual-shot { min-inline-size: 0; }
-.manual-shot a { display: block; position: relative; inline-size: fit-content; max-inline-size: 100%; border-radius: .5rem; }
+.manual-shot a { display: block; position: relative; inline-size: 100%; max-inline-size: 100%; border-radius: .5rem; }
 .manual-shot img { display: block; block-size: auto; width: 100%; border: 1px solid var(--line); border-radius: .5rem; background: var(--panel); }
 .manual-shot--narrow a { inline-size: min(100%, 14rem); }
 .manual-shot figcaption { margin-block-start: .43rem; color: var(--muted); font-size: .86rem; line-height: 1.5; }
@@ -107,4 +107,4 @@ html:has(.guide-lightbox[open]) { overflow: hidden; }
   .manual-zoom { inset: auto .32rem .32rem auto; }
   [data-guide="vesper"] .manual-item .manual-shots { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
-@media (prefers-reduced-motion: reduce) { html:has(.guide-page) { scroll-behavior: auto; } }
+html:has(.guide-page) { scroll-behavior: auto; }

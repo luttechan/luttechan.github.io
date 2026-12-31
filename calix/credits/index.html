@@ -3,76 +3,166 @@
 <head>
   <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="script-src 'self'; object-src 'none'; base-uri 'self'">
-<script src="/studio/consent.js?v=0781cb3b8a" defer></script>
+<script src="/studio/consent.js?v=0781cb3b8a"></script>
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#080d16">
-  <link rel="canonical" href="https://luttechan.github.io/calix/credits/">
-  <link rel="icon" href="../assets/calix.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../editions.css?v=196a">
-  <link rel="stylesheet" href="../orchard-parade.css?v=20">
-  <link rel="stylesheet" href="credits.css?v=20">
-  <link rel="stylesheet" href="../privacy/privacy.css?v=a3b86c701a">
   <title>크레딧 | Calix</title>
-  <script src="../privacy/privacy.js?v=3289d04618" defer></script>
+  <meta name="description" content="Calix를 만든 사람들과 도움을 주신 분들을 소개합니다.">
+  <meta name="theme-color" content="#fcfcfa">
+  <meta property="og:title" content="크레딧 | Calix">
+  <meta property="og:description" content="Calix를 만든 사람들과 도움을 주신 분들을 소개합니다.">
+  <meta property="og:url" content="https://lutein-studio.org/calix/credits/">
+  <meta property="og:image" content="https://lutein-studio.org/calix/account/calix-mark.png?v=2">
+  <meta property="og:image:alt" content="Calix Aurora 2.0">
+  <meta name="twitter:card" content="summary">
+  <link rel="canonical" href="https://lutein-studio.org/calix/credits/">
+  <link rel="icon" href="/calix/assets/calix.svg?v=2" type="image/svg+xml">
+  <link rel="preload" href="/calix/assets/aurora-198/WantedSansVariable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/calix/assets/aurora-198/InstrumentSerif-Italic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/calix/assets/aurora-198/campaign.css?v=1102-schedule">
+  <link rel="stylesheet" href="/calix/privacy/privacy.css?v=a3b86c701a">
+  <script src="/calix/privacy/privacy.js?v=3289d04618" defer></script>
+  <script src="/calix/assets/aurora-198/campaign.js?v=205" defer></script>
+  <link rel="stylesheet" href="/calix/assets/aurora-1105/scene.css?v=sky2">
+  <link rel="stylesheet" href="credits.css?v=205">
 </head>
-<body class="credits-night">
+<body class="credit-page">
   <a class="skip" href="#main">본문으로</a>
-  <header class="site-header">
-    <nav class="frame masthead" aria-label="주 메뉴">
-      <a class="mark" href="../"><img src="../assets/calix.svg" width="29" height="29" alt="">Calix</a>
-      <a href="../guide/">사용 설명서</a>
+  <header class="mast site-bar">
+    <nav class="wrap" aria-label="주 메뉴">
+      <a class="logo" href="/calix/" aria-label="Calix 홈"><img src="/calix/assets/calix.svg?v=2" width="34" height="34" alt="">Calix</a>
+      <button class="menu round" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="navlinks"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path d="M3 8h18M3 16h18"/></svg></button>
+      <div id="navlinks">
+        <a href="/calix/aurora/" >Aurora</a>
+        <a href="/calix/vesper/">Vesper</a>
+        <a href="/calix/credits/" aria-current="page">크레딧</a>
+        <a href="/calix/guide/">사용 설명서</a>
+      </div>
+      <a class="sibling" href="/calix-companion/" data-companion aria-label="Calix Companion"><img src="/calix-companion/media/mark.svg" width="28" height="28" alt=""><span>Calix <i>Companion</i></span></a>
     </nav>
   </header>
-  <main id="main" class="frame credits-room">
-    <div class="credits-heading">
-      <h1 id="credits-title" lang="en">CREDITS</h1>
-    </div>
-    <div class="credits-stage" role="region" aria-label="클로네와 과일 친구들">
-      <input class="orchard-parade-pause" id="credits-pause" type="checkbox" aria-label="클로네와 과일 행진 일시 정지">
-      <label for="credits-pause" aria-hidden="true" title="행진 일시 정지 또는 재생"></label>
-      <div class="orchard-parade-stage" aria-hidden="true">
-        <div class="orchard-parade-line">
-          <span class="orchard-step"></span><span class="orchard-step"></span><span class="orchard-step"></span>
-          <span class="orchard-step orchard-step--clone"></span>
+  <main id="main">
+    <section class="credit-cover" aria-labelledby="credits-title">
+      <div class="wrap">
+        <div class="credit-type">
+          <div class="sky-kicker"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path d="M12 0Q12 12 24 12Q12 12 12 24Q12 12 0 12Q12 12 12 0" fill="currentColor" stroke="none"/></svg> <span>Lutein Studio</span><span class="short-rule"></span> Calix 2.0</div>
+          <h1 id="credits-title">Calix <i>Credits</i><svg viewBox="0 0 520 190" fill="none" aria-hidden="true"><path d="M26 176C176 188 455 110 499 37C510 19 473 17 435 26M14 171c38 11 101 0 149-10" stroke="currentColor" stroke-width="1.8"/><path d="M456 85q25-3 28-28 3 25 28 28-25 3-28 28-3-25-28-28M86 169q12-2 14-15 2 13 14 15-12 2-14 15-2-13-14-15" fill="currentColor"/></svg></h1>
         </div>
+        <svg class="flight" viewBox="0 0 710 360" fill="none" aria-hidden="true" focusable="false">
+        <defs>
+          <linearGradient id="page" x1=".1" y1=".9" x2=".9" y2=".2"><stop stop-color="#ffa2be"/><stop offset=".48" stop-color="#fff5e8"/><stop offset="1" stop-color="#fff"/></linearGradient>
+          <linearGradient id="fold" x2=".78" y2=".8"><stop stop-color="#f04e86"/><stop offset=".61" stop-color="#ff96aa"/><stop offset="1" stop-color="#fff5c9"/></linearGradient>
+          <linearGradient id="line" x2="1" y2="0"><stop stop-color="#ff91ba" stop-opacity="0"/><stop offset=".42" stop-color="#ff9ec3"/><stop offset=".9" stop-color="#ffefd7"/></linearGradient>
+          <path id="shine" d="M0 -14 Q0 0 14 0 Q0 0 0 14 Q0 0 -14 0 Q0 0 0 -14"/>
+        </defs>
+        <path d="M-45 344C197 324 417 173 310 151C207 130 142 363 441 193" stroke="url(#line)" stroke-width="2.2" stroke-linecap="round"/>
+        <path d="M54 342C156 316 261 256 311 214M232 251C277 307 386 241 414 220" stroke="#ffd9dc" opacity=".65"/>
+        <g class="letter">
+          <path d="M324 117 619 47 418 167Z" fill="url(#page)"/>
+          <path d="M418 167 619 47 429 231Z" fill="#ca427b"/>
+          <path d="M429 231 619 47 453 178Z" fill="#ff8ab0"/>
+          <path d="M453 178 619 47 528 241Z" fill="url(#page)"/>
+          <path d="M468 190 619 47 528 241Z" fill="url(#fold)" opacity=".46"/>
+          <path d="M324 117 619 47 528 241M418 167 619 47 453 178" stroke="#fff7ee" stroke-width="2" stroke-linejoin="round"/>
+        </g>
+        <g fill="#fff1b7"><use href="#shine" x="356" y="206"/><use href="#shine" x="622" y="158"/><use href="#shine" x="267" y="75"/></g>
+        <g fill="#fff7e8"><use href="#shine" transform="translate(334 235) scale(.46)"/><use href="#shine" transform="translate(576 211) scale(.55)"/><use href="#shine" transform="translate(471 44) scale(.53)"/><use href="#shine" transform="translate(208 147) scale(.38)"/></g>
+      </svg>
       </div>
-    </div>
-    <section class="credits-roll" aria-labelledby="special-thanks">
-      <h2 id="special-thanks" lang="en">Special Thanks</h2>
-      <dl class="credits-list">
-        <div>
-          <dt lang="en">Aurora QA</dt>
-          <dd lang="en">YELIN CHAE</dd>
-        </div>
-        <div>
-          <dt lang="en">Sponsor</dt>
-          <dd lang="en">Harrison Noh</dd>
-        </div>
-        <div>
-          <dt lang="ja">日本語監修</dt>
-          <dd>Runo</dd>
-        </div>
-        <div>
-          <dt lang="en">Calix Vesper Android Development Support</dt>
-          <dd lang="en">JUNWOO HWANG</dd>
-        </div>
-        <div>
-          <dt lang="en">Calix Vesper iOS Development Support</dt>
-          <dd lang="en">MINJAE KIM</dd>
-        </div>
-      </dl>
     </section>
-    <section class="credits-production" aria-labelledby="production-title">
+    <div class="wrap credits-room">
+      <section class="credits-roll" lang="en" aria-labelledby="production">
+        <h2 id="production">Production</h2>
+        <dl class="credits-list">
+          <div><dt>Executive Producer &amp; Director</dt><dd><span>Jinyeong Oh</span></dd></div>
+          <div><dt>Assistant Director</dt><dd><span>Haruki Mizuno</span></dd></div>
+          <div><dt>Project Management</dt><dd><span>Seoyeon Han</span></dd></div>
+        </dl>
+      </section>
+      <section class="credits-roll" lang="en" aria-labelledby="development">
+        <h2 id="development">Engineering</h2>
+        <dl class="credits-list">
+          <div><dt>Lead Programmer</dt><dd><span>Jinyeong Oh</span></dd></div>
+          <div><dt>System Programming</dt><dd><span>Minseok Kang</span><span>Takumi Fujisawa</span></dd></div>
+          <div><dt>Application Programming</dt><dd><span>Hyunwoo Lee</span><span>Shota Miyahara</span></dd></div>
+          <div><dt>Database Engineering</dt><dd><span>Jisung Park</span></dd></div>
+          <div><dt>Cloud Infrastructure</dt><dd><span>Kenta Morishita</span></dd></div>
+          <div><dt>Cross-Platform Development Support</dt><dd><span>Junwoo Hwang</span><span>Minjae Kim</span></dd></div>
+          <div><dt>Programming Tools</dt><dd><span>Codex</span><span>ChatGPT</span></dd></div>
+        </dl>
+      </section>
+      <section class="credits-roll" lang="en" aria-labelledby="design">
+        <h2 id="design">Art &amp; Story</h2>
+        <dl class="credits-list">
+          <div><dt>Original Character Design</dt><dd><span>Jinyeong Oh</span><span>Yelin Chae</span></dd></div>
+          <div><dt>Character Illustration</dt><dd><span>Miyu Hanazawa</span><span>Saki Amamiya</span></dd></div>
+          <div><dt>Costume Design</dt><dd><span>Akari Shinohara</span></dd></div>
+          <div><dt>Motion Graphics</dt><dd><span>Taichi Sakurai</span></dd></div>
+          <div><dt>Scenario Writers</dt><dd><span>Jinyeong Oh</span><span>Seohyun Yoon</span></dd></div>
+        </dl>
+      </section>
+      <section class="credits-roll" lang="en" aria-labelledby="sound">
+        <h2 id="sound">Sound</h2>
+        <dl class="credits-list">
+          <div><dt>Audio</dt><dd><span>Shota Miyahara</span><span>PureBinaural</span><span>RadioOAF</span><span>Universfield</span></dd></div>
+          <div><dt>Ending Theme</dt><dd><span>“Until Tomorrow”</span></dd></div>
+        </dl>
+      </section>
+      <section class="credits-roll" lang="en" aria-labelledby="localization">
+        <h2 id="localization">Localization</h2>
+        <dl class="credits-list">
+          <div><dt>English Localization</dt><dd><span>Emily Bennett</span><span>Daniel Park</span></dd></div>
+          <div><dt>Japanese Localization</dt><dd><span>Misaki Takahashi</span><span>Ryo Kitagawa</span></dd></div>
+          <div><dt lang="ja">日本語監修</dt><dd><span>Runo</span></dd></div>
+        </dl>
+      </section>
+      <section class="credits-roll" lang="en" aria-labelledby="quality">
+        <h2 id="quality">Testing</h2>
+        <dl class="credits-list">
+          <div><dt>Quality Assurance</dt><dd><span>Yelin Chae</span></dd></div>
+          <div><dt>Additional Testing</dt><dd><span>Junseo Lim</span><span>Yuna Matsui</span><span>Daiki Hayashi</span><span>Chaewon Jung</span></dd></div>
+        </dl>
+      </section>
+      <section class="credits-roll" lang="en" aria-labelledby="support">
+        <h2 id="support">Development Support</h2>
+        <dl class="credits-list">
+          <div><dt>Calix Vesper Team</dt><dd><span>Junwoo Hwang <small>Android</small></span><span>Minjae Kim <small>iOS</small></span></dd></div>
+          <div><dt>Sponsor</dt><dd><span>Harrison Noh</span></dd></div>
+        </dl>
+      </section>
+      <section class="credits-roll" lang="en" aria-labelledby="special-thanks">
+        <h2 id="special-thanks">Special Thanks</h2>
+        <dl class="credits-list">
+          <div><dt>Special Thanks</dt><dd><span>Kazunori Mizunuma</span><span>Ryousuke Sawai</span><span>Jaeseung Lim</span><span>Jiwoo Ahn</span><span>Seoyoon Hwangbo</span><span>Gyeongeun Min</span><span>Mingeon Park</span></dd></div>
+        </dl>
+      </section>
+      <section class="credits-production" aria-labelledby="production-title">
       <h2 id="production-title">제작 및 권리 표기</h2>
       <dl class="credits-list">
         <div><dt>그래픽과 연출</dt><dd>Calix Project, Lutein Studio</dd></div>
         <div><dt>캐릭터 가나(Gana)</dt><dd lang="en">© Yelin Chae. All Rights Reserved.</dd></div>
         <div><dt lang="en">Binaural Beats</dt><dd>PureBinaural, RadioOAF</dd></div>
         <div><dt>기본 알림음</dt><dd>Universfield</dd></div>
-        <div><dt>크레딧 제목 글꼴</dt><dd><a href="../assets/Galmuri-OFL.txt">Galmuri 11</a></dd></div>
+        <div><dt>글꼴</dt><dd><a href="../assets/aurora-198/OFL-WantedSans.txt">Wanted Sans</a>, <a href="../assets/aurora-198/OFL-InstrumentSerif.txt">Instrument Serif</a>, <a href="../assets/Galmuri-OFL.txt">Galmuri&nbsp;11</a></dd></div>
       </dl>
     </section>
+      <div class="publisher">
+        <a href="/" aria-label="Lutein Studio 홈페이지"><img src="/studio/mark.png" alt="" loading="lazy" width="50" height="50"><span><small lang="en">Developed &amp; Published by</small>Lutein Studio</span></a>
+        <a class="text-link" href="/calix/">Calix 홈 <svg class="cx-i" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+      </div>
+    </div>
   </main>
-  <footer class="frame site-footer"><span>© 2026 Lutté Laurent</span><a href="/calix/terms/" data-terms-dialog>이용약관</a> <a href="../privacy/" data-privacy-dialog>개인정보처리방침</a> <a href="/privacy/#article-36" data-cookie-settings>쿠키 설정</a></footer>
+  <footer id="bug-report">
+    <div class="wrap">
+      <div><a class="logo" href="/calix/"><img src="/calix/assets/calix.svg?v=2" width="29" height="29" alt="">Calix</a><small>© 2026 Lutté Laurent</small></div>
+      <nav aria-label="보조 메뉴">
+        <a href="/calix/terms/" data-terms-dialog>이용약관</a> <a href="/calix/privacy/" data-privacy-dialog>개인정보처리방침</a> <a href="/privacy/#article-36" data-cookie-settings>쿠키 설정</a>
+        <a data-companion href="/calix-companion/">Calix Companion</a>
+        <a href="/calix/">Calix 홈</a>
+        <a href="https://github.com/luttechan/Calix/releases/tag/v2.0.0-beta.5">업데이트 내역</a>
+        <a href="https://docs.google.com/forms/d/e/1FAIpQLSc_MACToW3j1CXTej0ujlthPVBdn106eAdC3CATeXxXWrQ6Qg/viewform">버그 제보</a>
+        <a href="/lutte_family/">Lutté Family <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+      </nav>
+    </div>
+  </footer>
 </body>
 </html>

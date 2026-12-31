@@ -7,10 +7,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0b111e">
   <meta name="description" content="Calix Aurora 사용 설명서">
-  <link rel="canonical" href="https://luttechan.github.io/calix/guide/">
-  <link rel="icon" href="../assets/calix.svg">
+  <link rel="canonical" href="https://lutein-studio.org/calix/guide/">
+  <link rel="icon" href="../assets/calix.svg?v=2">
   <link rel="stylesheet" href="../calix.css?v=20261121">
-  <link rel="stylesheet" href="guide.css?v=197-manual">
+  <link rel="stylesheet" href="guide.css?v=205">
   <link rel="stylesheet" href="../privacy/privacy.css?v=a3b86c701a">
   <script src="guide.js?v=197-manual" defer></script>
   <script src="../privacy/privacy.js?v=3289d04618" defer></script>
@@ -21,7 +21,7 @@
   <a class="skip" href="#main">본문으로</a>
   <header class="site-header">
     <div class="wrap header-inner">
-      <a class="brand" href="../"><img src="../assets/calix.svg" width="27" height="27" alt="">Calix</a>
+      <a class="brand" href="../"><img src="../assets/calix.svg?v=2" width="27" height="27" alt="">Calix</a>
       <nav aria-label="주 메뉴"><a class="download-link" href="../aurora/#download">다운로드</a></nav>
     </div>
   </header>
@@ -33,7 +33,7 @@
       </nav>
       <div class="guide-intro">
         <div>
-          <p class="guide-platform-meta">Windows / 1.10.7</p>
+          <p class="guide-platform-meta">Windows / 2.0.0 Beta 5</p>
           <h1>Calix <em>Aurora</em> <span>사용 설명서</span></h1>
         </div>
         <nav class="guide-quick" aria-label="바로 찾기">
@@ -82,7 +82,12 @@
 <div class="contents-group"><h2>연구</h2>
 <ol start="20">
 <li><a href="#research">연구실과 대학원 Beta</a></li>
-        <li><a href="#pdf-edit">PDF 페이지 편집</a></li>
+        <li style="list-style:none"><a href="#pdf-edit">PDF 페이지 편집</a></li>
+</ol></div>
+<div class="contents-group"><h2>복습과 생활비</h2>
+<ol start="21">
+  <li><a href="#memoria">Calix Memoria</a></li>
+  <li><a href="#ledger">가계부와 근무</a></li>
 </ol></div>
           </nav>
         </details>
@@ -92,29 +97,33 @@
 <h2><span>1.</span> 설치와 시작</h2>
 <section class="manual-item" id="setup-1">
 <h3><span>가.</span> 설치 파일 선택</h3>
+<p class="manual-note"><b>1.x에서 옮길 때</b> 설치 전에 전체 백업을 권장합니다. 이관을 검증하면 2.0에 복구본 한 벌을 남기고 기존 위치의 기록과 1.x 프로그램을 삭제합니다. 개인 문서와 별도로 설치한 Companion은 유지됩니다.</p>
 <dl class="manual-controls">
-  <div><dt><a href="https://github.com/luttechan/Calix/releases/download/v1.10.7/Calix-1.10.7-Setup-x64.exe">Full Pack <small>174.16 MiB</small></a></dt><dd>별빛 과수원 포함. 기존 과수원 이용자의 업데이트용</dd></div>
-  <div><dt><a href="https://github.com/luttechan/Calix/releases/download/v1.10.7/Calix-1.10.7-Lite-Setup-x64.exe">Light Pack <small>145.46 MiB</small></a></dt><dd>일정과 학습 기능 포함. <b>별빛 과수원 → 과수원 켜기</b>에서 추가 설치</dd></div>
-  <div><dt><a href="/calix-companion/#install">Companion <small>40.72 MiB</small></a></dt><dd>어시스턴트와 스토리. Aurora 1.10.7 이상에서 사용</dd></div>
+  <div><dt><a href="https://github.com/luttechan/Calix/releases/download/v2.0.0-beta.5/Calix-2.0.0-beta.5-Setup-x64.exe">Full Pack <small>283.63 MiB</small></a></dt><dd>Aurora 2.0.0 Beta 5, <a href="#memoria">Memoria</a>와 별빛 과수원 포함</dd></div>
+  <div><dt><a href="https://github.com/luttechan/Calix/releases/download/v2.0.0-beta.5/Calix-2.0.0-beta.5-Lite-Setup-x64.exe">Light Pack <small>260.27 MiB</small></a></dt><dd>Aurora 2.0.0 Beta 5와 Memoria 포함. <a href="https://github.com/luttechan/Calix/releases/download/v2.0.0-beta.5/Calix-2.0.0-beta.5-Orchard.zip">별빛 과수원</a>은 별도 설치</dd></div>
+  <div><dt><a href="/calix-companion/#install">Companion <small>101.18 MiB</small></a></dt><dd>Aurora 2.0 Beta 3 이상용 확장팩 1.0.3. 어시스턴트와 이야기 추가</dd></div>
+  <div><dt><a href="https://github.com/luttechan/Calix/releases/download/v2.0.0-beta.5/Calix-Memoria-2.0.0-beta.5-Windows-x64.zip">Memoria <small>28.28 MiB</small></a></dt><dd>단독 실행판. 압축을 모두 풀고 <b>Calix-Memoria.exe</b> 실행</dd></div>
+  <div><dt>1.x 정식판</dt><dd><a href="https://github.com/luttechan/Calix/releases/tag/v1.10.7">Aurora 1.10.7</a> / <a href="https://github.com/luttechan/Calix/releases/download/companion-v1.0.2/Calix-Companion-1.0.2-Setup-x64.exe">Companion 1.0.2</a></dd></div>
 </dl>
+<p>이 설명서에는 일부 1.x 화면이 포함되어 있습니다.</p>
 <ol class="manual-steps">
-  <li>Calix와 Interpreter 종료 후 설치 파일 실행</li>
+  <li>실행 중인 Calix와 연동 앱을 닫고 설치 파일 실행</li>
   <li>설치 완료 후 Windows 시작 메뉴 → <b>Calix</b></li>
 </ol>
 <div class="manual-shots">
 <figure class="manual-shot">
-  <a href="../assets/aurora-1101/install.png" aria-label="화면 1-1 Calix 설치 진행 화면 확대" data-guide-image>
-    <img src="../assets/aurora-1101/install.png" width="570" height="332" alt="Calix 설치 진행 화면" loading="lazy" decoding="async">
+  <a href="../assets/aurora-1101/install.png" aria-label="화면 1-1 Calix 1.x 설치 화면 확대" data-guide-image>
+    <img src="../assets/aurora-1101/install.png" width="570" height="332" alt="Calix 1.x 설치 화면" loading="lazy" decoding="async">
     <span class="manual-zoom" aria-hidden="true">+</span>
   </a>
-  <figcaption><span>화면 1-1</span> Calix 설치 진행 화면</figcaption>
+  <figcaption><span>화면 1-1</span> Calix 1.x 설치 화면</figcaption>
 </figure>
 </div>
 </section>
 <section class="manual-item" id="setup-2">
 <h3><span>나.</span> 최초 실행</h3>
 <ol class="manual-steps">
-  <li>첫 화면에서 닉네임 입력</li>
+  <li>처음 사용하는 경우 닉네임 입력. 기존 사용자는 기록 이관과 재시작 후 잠금 해제</li>
   <li><b>설정</b> <span class="manual-arrow" aria-hidden="true">›</span> <b>프로필</b> → 학과와 졸업 예정 연월 입력 → 저장</li>
   <li>새 학기 시간표는 <b>설정</b> <span class="manual-arrow" aria-hidden="true">›</span> <b>학기</b> <span class="manual-arrow" aria-hidden="true">›</span> <b>학기 추가</b>에서 생성</li>
 </ol>
@@ -168,15 +177,16 @@
   <div><dt><span class="manual-index" aria-hidden="true">1</span>통합 검색</dt><dd>메뉴, 설정, 일정 제목과 과목명. 한글 초성 또는 날짜로 검색. 단축키 <kbd>Ctrl</kbd> + <kbd>K</kbd></dd></div>
   <div><dt><span class="manual-index" aria-hidden="true">2</span>일정 추가</dt><dd>어느 화면에서든 새 일정 등록</dd></div>
   <div><dt><span class="manual-index" aria-hidden="true">3</span>로그인</dt><dd>학교 계정 연결</dd></div>
+  <div><dt>날씨</dt><dd>홈에서 위치 사용에 동의하거나 지역을 직접 선택하면 시군구 이름과 현재 기온, 시간대별 예보가 표시됩니다. 지역은 PC별로 저장됩니다.</dd></div>
 </dl>
 <p>다음 일정과 메인 학기 확인</p>
 <div class="manual-shots">
 <figure class="manual-shot">
-  <a href="screens/02-home.webp" aria-label="화면 2-1 홈의 검색, 일정 추가, 학교 로그인 확대" data-guide-image>
-    <img src="screens/02-home.webp" width="1440" height="960" alt="홈의 검색, 일정 추가, 학교 로그인" loading="lazy" decoding="async">
+  <a href="/calix/v2/screen/aurora-dawn-home.webp" aria-label="화면 2-1 홈의 날씨, 오늘의 공부 계획과 일정 확대" data-guide-image>
+    <img src="/calix/v2/screen/aurora-dawn-home.webp" width="1440" height="960" alt="홈의 날씨, 오늘의 공부 계획과 일정" loading="lazy" decoding="async">
     <span class="manual-zoom" aria-hidden="true">+</span>
   </a>
-  <figcaption><span>화면 2-1</span> 홈의 검색, 일정 추가, 학교 로그인</figcaption>
+  <figcaption><span>화면 2-1</span> 홈의 날씨, 오늘의 공부 계획과 일정</figcaption>
 </figure>
 <figure class="manual-shot">
   <a href="../assets/aurora-1910/exam.png" aria-label="화면 2-2 통합 검색에 초성 ㅅㅎ 입력 확대" data-guide-image>
@@ -220,8 +230,8 @@
 </dl>
 <div class="manual-shots">
 <figure class="manual-shot">
-  <a href="screens/03-calendar.webp" aria-label="화면 3-1 연도, 월과 일정 추가 버튼이 표시된 달력 확대" data-guide-image>
-    <img src="screens/03-calendar.webp" width="1440" height="960" alt="연도, 월과 일정 추가 버튼이 표시된 달력" loading="lazy" decoding="async">
+  <a href="/calix/v2/screen/aurora-calendar.webp" aria-label="화면 3-1 연도, 월과 일정 추가 버튼이 표시된 달력 확대" data-guide-image>
+    <img src="/calix/v2/screen/aurora-calendar.webp" width="1440" height="960" alt="연도, 월과 일정 추가 버튼이 표시된 달력" loading="lazy" decoding="async">
     <span class="manual-zoom" aria-hidden="true">+</span>
   </a>
   <figcaption><span>화면 3-1</span> 연도, 월과 일정 추가 버튼이 표시된 달력</figcaption>
@@ -264,8 +274,8 @@
 </dl>
 <div class="manual-shots">
 <figure class="manual-shot">
-  <a href="screens/04-deadlines.webp" aria-label="화면 4-1 마감 보드 목록 확대" data-guide-image>
-    <img src="screens/04-deadlines.webp" width="1440" height="960" alt="마감 보드 목록" loading="lazy" decoding="async">
+  <a href="/calix/v2/screen/aurora-deadlines.webp" aria-label="화면 4-1 마감 보드 목록 확대" data-guide-image>
+    <img src="/calix/v2/screen/aurora-deadlines.webp" width="1440" height="960" alt="마감 보드 목록" loading="lazy" decoding="async">
     <span class="manual-zoom" aria-hidden="true">+</span>
   </a>
   <figcaption><span>화면 4-1</span> 마감 보드 목록</figcaption>
@@ -356,11 +366,12 @@
   <div><dt>시간표 상단</dt><dd>다른 학기 미리 보기. 적용은 <b>메인 학기로 설정</b></dd></div>
   <div><dt><b>설정</b> <span class="manual-arrow" aria-hidden="true">›</span> <b>학기</b></dt><dd>학기 추가, 메인 학기 전환, Canvas 과목 옮기기</dd></div>
   <div><dt><b>홈</b> <span class="manual-arrow" aria-hidden="true">›</span> <b>메인 학기</b></dt><dd>과목, 과제, 영상과 출결 목록의 기준 학기</dd></div>
+  <div><dt>수강신청 계획표</dt><dd>학교 시간표 파일을 불러와 강의명이나 학과로 검색합니다. 수업을 끌어다 놓고 분반, 시간과 강의실을 확인한 후 등록합니다.</dd></div>
 </dl>
 <div class="manual-shots">
 <figure class="manual-shot">
-  <a href="screens/05-timetable.webp" aria-label="화면 6-1 수업이 배치된 시간표 확대" data-guide-image>
-    <img src="screens/05-timetable.webp" width="1440" height="960" alt="수업이 배치된 시간표" loading="lazy" decoding="async">
+  <a href="/calix/v2/screen/aurora-timetable.webp" aria-label="화면 6-1 수업이 배치된 시간표 확대" data-guide-image>
+    <img src="/calix/v2/screen/aurora-timetable.webp" width="1440" height="960" alt="수업이 배치된 시간표" loading="lazy" decoding="async">
     <span class="manual-zoom" aria-hidden="true">+</span>
   </a>
   <figcaption><span>화면 6-1</span> 수업이 배치된 시간표</figcaption>
@@ -518,11 +529,11 @@
 </dl>
 <div class="manual-shots">
 <figure class="manual-shot">
-  <a href="screens/10-timer.webp" aria-label="화면 8-3 실행 중인 개인 학습 타이머 확대" data-guide-image>
-    <img src="screens/10-timer.webp" width="1440" height="960" alt="실행 중인 개인 학습 타이머" loading="lazy" decoding="async">
+  <a href="/calix/v2/screen/aurora-study.webp" aria-label="화면 8-3 집중 타이머와 주간 목표 확대" data-guide-image>
+    <img src="/calix/v2/screen/aurora-study.webp" width="1440" height="960" alt="집중 타이머와 주간 목표" loading="lazy" decoding="async">
     <span class="manual-zoom" aria-hidden="true">+</span>
   </a>
-  <figcaption><span>화면 8-3</span> 실행 중인 개인 학습 타이머</figcaption>
+  <figcaption><span>화면 8-3</span> 집중 타이머와 주간 목표</figcaption>
 </figure>
 </div>
 </section>
@@ -584,8 +595,8 @@
   <div><dt>수령 내역</dt><dd><b>플래너 → Anki → 덱별 현황</b>에서 덱 이름 옆 선물 아이콘과 수량 확인</dd></div>
 </dl>
 <div class="manual-shots"><figure class="manual-shot">
-  <a href="../assets/aurora-199/planner.png" aria-label="화면 8-7 공부 계획 확대" data-guide-image>
-    <img src="../assets/aurora-199/planner.png" width="1536" height="1024" alt="공부 계획" loading="lazy" decoding="async">
+  <a href="/calix/v2/screen/aurora-dawn-planner.webp" aria-label="화면 8-7 공부 계획 확대" data-guide-image>
+    <img src="/calix/v2/screen/aurora-dawn-planner.webp" width="1440" height="960" alt="공부 계획" loading="lazy" decoding="async">
     <span class="manual-zoom" aria-hidden="true">+</span>
   </a>
   <figcaption><span>화면 8-7</span> 공부 계획</figcaption>
@@ -618,8 +629,8 @@
 <h3><span>바.</span> 실전 모의고사</h3>
 <dl class="manual-controls"><div><dt>실전 모의고사</dt><dd>시험명 검색 → 시험 양식 선택 → 교시별 시간 확인 → 시험 시작</dd></div><div><dt>직접 만들기</dt><dd>교시별 시험 시간, 준비 시간, 쉬는 시간 설정</dd></div><div><dt>소리</dt><dd>시험 시작 전 음량 확인 또는 음소거</dd></div><div><dt>학습 시간</dt><dd>실제 응시 시간만 학습 기록과 과수원에 반영. 준비 시간과 쉬는 시간 제외</dd></div><div><dt>응시 기록</dt><dd>응시일, 점수, 만족도 기록. 가채점은 지원하는 시험 양식에서 이용</dd></div></dl>
 <div class="manual-shots"><figure class="manual-shot">
-  <a href="../assets/aurora-198/exam.webp" aria-label="화면 8-12 실전 모의고사 확대" data-guide-image>
-    <img src="../assets/aurora-198/exam.webp" width="1440" height="960" alt="실전 모의고사" loading="lazy" decoding="async">
+  <a href="/calix/v2/screen/aurora-exam.webp" aria-label="화면 8-12 실전 모의고사 확대" data-guide-image>
+    <img src="/calix/v2/screen/aurora-exam.webp" width="1440" height="960" alt="실전 모의고사" loading="lazy" decoding="async">
     <span class="manual-zoom" aria-hidden="true">+</span>
   </a>
   <figcaption><span>화면 8-12</span> 실전 모의고사</figcaption>
@@ -628,8 +639,8 @@
 <h3><span>사.</span> 학습 통계</h3>
 <dl class="manual-controls"><div><dt>학습 통계</dt><dd>플래너 → 학습 통계 → 달력에서 날짜 선택</dd></div><div><dt>공부 사진</dt><dd>날짜별 사진 추가, 미리 보기</dd></div><div><dt>기록 카드</dt><dd>공유 버튼 → 기간과 테마 선택 → 이미지 저장</dd></div><div><dt>별빛 과수원</dt><dd>과수원 상단 공유 버튼 → 과일과 함께 학습 기록 저장</dd></div></dl>
 <div class="manual-shots"><figure class="manual-shot">
-  <a href="../assets/aurora-198/calendar.webp" aria-label="화면 8-13 학습 통계 확대" data-guide-image>
-    <img src="../assets/aurora-198/calendar.webp" width="1440" height="960" alt="학습 통계" loading="lazy" decoding="async">
+  <a href="/calix/v2/screen/aurora-stats.webp" aria-label="화면 8-13 학습 통계 확대" data-guide-image>
+    <img src="/calix/v2/screen/aurora-stats.webp" width="1440" height="960" alt="학습 통계" loading="lazy" decoding="async">
     <span class="manual-zoom" aria-hidden="true">+</span>
   </a>
   <figcaption><span>화면 8-13</span> 학습 통계</figcaption>
@@ -820,11 +831,11 @@
 <p class="manual-note"><b>레벨업</b> 목표 점수 도달 후 먹이 1개 주기</p>
 <div class="manual-shots">
 <figure class="manual-shot">
-  <a href="screens/15-orchard.webp" aria-label="화면 13-1 성장 카드, 일지, 어시스턴트 선택 번호 확대" data-guide-image>
-    <img src="screens/15-orchard.webp" width="1440" height="960" alt="성장 카드, 일지, 어시스턴트 선택 번호" loading="lazy" decoding="async">
+  <a href="/calix/v2/screen/aurora-dawn-orchard.webp" aria-label="화면 13-1 과일 성장 단계와 돌보기 확대" data-guide-image>
+    <img src="/calix/v2/screen/aurora-dawn-orchard.webp" width="1440" height="960" alt="과일 성장 단계와 돌보기" loading="lazy" decoding="async">
     <span class="manual-zoom" aria-hidden="true">+</span>
   </a>
-  <figcaption><span>화면 13-1</span> 성장 카드, 일지, 어시스턴트 선택 번호</figcaption>
+  <figcaption><span>화면 13-1</span> 과일 성장 단계와 돌보기</figcaption>
 </figure>
 <figure class="manual-shot">
   <a href="screens/15-expanded.webp" aria-label="화면 13-2 별빛 과수원 최대화 확대" data-guide-image>
@@ -927,11 +938,11 @@
   <figcaption><span>화면 14-1</span> 소꿉집 첫 이름 설정</figcaption>
 </figure>
 <figure class="manual-shot">
-  <a href="screens/16-room.webp" aria-label="화면 14-2 소꿉집의 지도와 꾸미기 번호 확대" data-guide-image>
-    <img src="screens/16-room.webp" width="1440" height="960" alt="소꿉집의 지도와 꾸미기 번호" loading="lazy" decoding="async">
+  <a href="/calix/v2/screen/aurora-room.webp" aria-label="화면 14-2 소꿉집의 조명과 가구 확대" data-guide-image>
+    <img src="/calix/v2/screen/aurora-room.webp" width="1440" height="960" alt="소꿉집의 조명과 가구" loading="lazy" decoding="async">
     <span class="manual-zoom" aria-hidden="true">+</span>
   </a>
-  <figcaption><span>화면 14-2</span> 소꿉집의 지도와 꾸미기 번호</figcaption>
+  <figcaption><span>화면 14-2</span> 소꿉집의 조명과 가구</figcaption>
 </figure>
 <figure class="manual-shot">
   <a href="screens/16-decorate.webp" aria-label="화면 14-3 방 꾸미기와 조명 확대" data-guide-image>
@@ -1047,8 +1058,8 @@
 </section>
 <section class="manual-item" id="aurora-themes-2">
 <h3><span>나.</span> 언어와 날짜 표시</h3>
-<p><b>설정</b> <span class="manual-arrow" aria-hidden="true">›</span> <b>일반 설정</b> → 언어와 날짜 형식 선택</p>
-<p>지원 언어는 한국어, 영어, 일본어, 중국어 간체 및 번체</p>
+<p><b>설정</b> <span class="manual-arrow" aria-hidden="true">›</span> <b>언어 및 달력</b> → 언어, 날짜 형식과 주 시작 요일 선택</p>
+<p>한국어, 영어, 일본어, 중국어 간체와 번체, 독일어, 스페인어, 프랑스어, 포르투갈어(브라질), 베트남어, 러시아어, 아랍어 지원</p>
 <div class="manual-shots">
 <figure class="manual-shot">
   <a href="screens/settings-general.webp" aria-label="화면 15-2 언어와 날짜 표기 확대" data-guide-image>
@@ -1431,11 +1442,11 @@
 <p class="manual-note"><b>서재 분석</b> 저자, 태그, 연구 과제를 바탕으로 관련 논문 표시. 실제 인용 관계와 구분</p>
 <div class="manual-shots">
 <figure class="manual-shot">
-<a href="../assets/aurora-1101/library.png" aria-label="화면 20-3 자주 보는 논문과 읽기 진도 확대" data-guide-image>
-<img src="../assets/aurora-1101/library.png" width="1440" height="960" alt="자주 보는 논문과 읽기 진도" loading="lazy" decoding="async">
+<a href="/calix/v2/screen/aurora-research.webp" aria-label="화면 20-3 연구실의 논문 서재 확대" data-guide-image>
+<img src="/calix/v2/screen/aurora-research.webp" width="1440" height="960" alt="연구실의 논문 서재" loading="lazy" decoding="async">
 <span class="manual-zoom" aria-hidden="true">+</span>
 </a>
-<figcaption><span>화면 20-3</span> 자주 보는 논문과 읽기 진도</figcaption>
+<figcaption><span>화면 20-3</span> 연구실의 논문 서재</figcaption>
 </figure>
 <figure class="manual-shot">
 <a href="../assets/aurora-1101/insights.png" aria-label="화면 20-4 서재 분석과 관련 논문 확대" data-guide-image>
@@ -1600,6 +1611,70 @@
   <figcaption><span>화면 20-16</span> 원본과 편집본 비교</figcaption>
 </figure>
 </div>
+</section>
+</section>
+<section id="memoria" class="manual-chapter">
+<h2><span>21.</span> Calix Memoria</h2>
+<section class="manual-item" id="memoria-start">
+<h3><span>가.</span> 기존 Anki 서재 열기</h3>
+<ol class="manual-steps">
+  <li>AnkiWeb을 쓴다면 공식 Anki에서 먼저 동기화한 뒤 Anki 종료</li>
+  <li>Aurora 오른쪽 아래에서 <b>Memoria</b> 선택 또는 <a href="https://github.com/luttechan/Calix/releases/download/v2.0.0-beta.5/Calix-Memoria-2.0.0-beta.5-Windows-x64.zip">단독 실행판</a> 실행</li>
+  <li>기존 서재와 프로필 선택. 새 컴퓨터에서는 <b>다른 PC에서 이어서 공부하기</b> 선택</li>
+</ol>
+<p class="manual-note"><b>서재 공유</b> 같은 서재에서 고친 카드와 서식은 Anki에도 반영됩니다. 이미지, 음성과 글꼴은 해당 프로필의 <code>collection.media</code>에서 읽습니다. 두 앱에서 같은 서재를 동시에 열 때는 동봉된 Memoria Link 확장 프로그램이 필요합니다.</p>
+<div class="manual-shots">
+<figure class="manual-shot">
+  <a href="/calix/v2/screen/memoria.png" aria-label="화면 21-1 Memoria의 오늘 학습 화면 확대" data-guide-image>
+    <img src="/calix/v2/screen/memoria.png" width="1176" height="800" alt="Memoria의 오늘 학습 화면" loading="lazy" decoding="async">
+    <span class="manual-zoom" aria-hidden="true">+</span>
+  </a>
+  <figcaption><span>화면 21-1</span> Memoria의 오늘 학습 화면</figcaption>
+</figure>
+</div>
+</section>
+<section class="manual-item" id="memoria-exam">
+<h3><span>나.</span> 시험 전에 다시 복습하기</h3>
+<dl class="manual-controls">
+  <div><dt>시험 모드</dt><dd><b>다시 복습</b> → <b>시험 모드</b>에서 오늘 본 카드, 최근 오답이나 모르는 단어를 선택해 반복합니다. 정규 복습일은 바뀌지 않습니다.</dd></div>
+  <div><dt>FSRS</dt><dd>목표 기억률에 따른 예상 복습량을 비교하고 복습 간격을 조정합니다.</dd></div>
+  <div><dt>아이리스</dt><dd>공개 덱을 받거나 Deck과 Deck Gana 설치기를 실행합니다.</dd></div>
+  <div><dt>AnkiWeb</dt><dd>Memoria에서 서재를 닫은 뒤 공식 Anki에서 동기화합니다. Anki 전용 확장 프로그램과 일부 사용자 스크립트는 Memoria에서 실행되지 않습니다. <a href="https://github.com/luttechan/Calix/blob/v2.0.0-beta.5/tools/calix-memoria/README.md">실행 안내</a></dd></div>
+</dl>
+</section>
+</section>
+<section id="ledger" class="manual-chapter">
+<h2><span>22.</span> 가계부와 근무</h2>
+<section class="manual-item" id="ledger-summary">
+<h3><span>가.</span> 한 달 생활비 확인하기</h3>
+<dl class="manual-controls">
+  <div><dt>거래 내역</dt><dd>수입, 지출, 이체와 카드 결제를 기록하고 월 예산과 비교합니다.</dd></div>
+  <div><dt>장학금</dt><dd>학기별 등록금, 장학금 신청 내역과 입금 대기액을 확인합니다.</dd></div>
+  <div><dt>계좌와 카드</dt><dd>계좌 잔액, 예적금 원금과 대출 잔액을 확인합니다.</dd></div>
+</dl>
+<div class="manual-shots">
+<figure class="manual-shot">
+  <a href="/calix/v2/screen/aurora-ledger.webp" aria-label="화면 22-1 월 수지와 예상 급여, 장학금 신청 내역 확대" data-guide-image>
+    <img src="/calix/v2/screen/aurora-ledger.webp" width="1440" height="960" alt="월 수지와 예상 급여, 장학금 신청 내역" loading="lazy" decoding="async">
+    <span class="manual-zoom" aria-hidden="true">+</span>
+  </a>
+  <figcaption><span>화면 22-1</span> 월 수지와 예상 급여, 장학금 신청 내역</figcaption>
+</figure>
+</div>
+</section>
+<section class="manual-item" id="ledger-work">
+<h3><span>나.</span> 아르바이트 급여 계산하기</h3>
+<ol class="manual-steps">
+  <li><b>가계부</b> → <b>아르바이트 도우미</b>에서 계약 기간, 급여 기준과 연도별 시급 입력</li>
+  <li>주휴수당과 공제 조건 설정 → 달력에서 근무일을 우클릭해 근무 추가 또는 변경</li>
+  <li>대타, 취소, 연장근무를 반영한 뒤 월별 또는 전체 근무 기간의 예상 실수령액 확인</li>
+</ol>
+<p>실제 지급액은 급여 명세서에서 확인하세요.</p>
+</section>
+<section class="manual-item" id="ledger-sync">
+<h3><span>다.</span> 가계부 동기화</h3>
+<p class="manual-note"><b>동기화 전 확인</b> 가계부가 포함된 클라우드 저장본은 이전 버전에서 열 수 없습니다. 먼저 사용하는 모든 PC를 Beta 5 이상으로 업데이트하세요.</p>
+<p>가계부 동기화는 기본으로 꺼져 있습니다. 각 PC에서 <b>가계부</b> → <b>CalixCloud</b> → <b>가계부와 근무 기록 동기화</b>를 켜세요.</p>
 </section>
 </section>
       </div>

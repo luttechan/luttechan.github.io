@@ -11,10 +11,12 @@
     const root = card.querySelector("h3 a").href;
     const source = card.querySelector("[data-source]");
     const license = card.querySelector("[data-license]");
+    const defaultLicense = license.firstChild.nodeValue;
     const update = () => {
       const option = select.selectedOptions[0];
       if (!option || !/^[a-f0-9]{40}$/.test(option.value)) return;
       const item = name + " " + option.textContent;
+      license.firstChild.nodeValue = option.dataset.licenseLabel || (card.dataset.repository === "Calix" ? "MIT License" : defaultLicense);
       source.href = root + "/tree/" + option.value;
       license.href = root + "/blob/" + option.value + "/" + license.dataset.license;
       source.setAttribute("aria-label", item + " 소스 코드");

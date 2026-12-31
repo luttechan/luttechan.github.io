@@ -1,73 +1,161 @@
-@font-face {
-  font-family: "Calix Credits";
-  src: url("credits-title.woff2") format("woff2");
-  font-weight: 700;
-  font-display: swap;
+.credit-cover {
+  overflow: hidden;
+  padding-top: 116px;
+  color: white;
+  background:
+    radial-gradient(ellipse at 84% 148%, #ff9bb5 0%, #ba89d9 20%, transparent 45%),
+    linear-gradient(117deg, #0c1d62, #173bab 66%, #3759cf);
 }
-.credits-night {
-  --line: #ecc9b533;
-  --dim: #ccbac7;
-  color: #fff1de;
-  background: radial-gradient(ellipse at 29% 38%, #3c263e 0, #211a32 29%, #141425 69%);
+.credit-cover .wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: clamp(315px, 25vw, 425px);
 }
-.credits-night .site-header { background: #151527; }
-.credits-room {
-  display: grid; grid-template-columns: minmax(0, .83fr) minmax(0, 1.17fr); align-items: center;
-  max-inline-size: 62rem; gap: clamp(1.35rem, 4vw, 2.8rem); padding-block: clamp(2.65rem, 7vw, 5.15rem) 1rem;
+.credit-type {
+  z-index: 1;
+  padding: 42px 0 64px;
 }
-.credits-heading { grid-column: 1 / -1; display: flex; align-items: center; justify-content: center; gap: clamp(.85rem, 4vw, 2.1rem); }
-.credits-heading::before, .credits-heading::after {
-  content: ""; inline-size: clamp(.85rem, 2.5vw, 1.6rem); aspect-ratio: 1;
-  clip-path: polygon(40% 0,60% 0,60% 40%,100% 40%,100% 60%,60% 60%,60% 100%,40% 100%,40% 60%,0 60%,0 40%,40% 40%);
-  background: #f6bc9a;
+.credit-type h1 {
+  margin: 21px 0 0 -.05em;
+  width: fit-content;
+  position: relative;
+  font-size: clamp(71px, 7.55vw, 120px);
+  letter-spacing: -.07em;
+  font-weight: 880;
+  line-height: 1.06;
 }
-.credits-stage {
-  position: relative; isolation: isolate; display: grid; align-items: end; justify-items: center;
-  min-block-size: 20rem; overflow: hidden;
-  border: 1px solid #b4778b75; border-radius: .75rem;
-  background: radial-gradient(ellipse at 56% 65%,#845067 0,#4b3053 32%,#221d36 78%);
-  color: #f3beaa;
-  box-shadow: inset 0 0 0 .38rem #21172a66;
+.credit-type i {
+  color: #ffc4d8;
+  letter-spacing: -.03em;
+  font-size: 1.12em;
 }
-.credits-stage::before {
-  content: ""; position: absolute; inset: 0; z-index: -1;
-  background: radial-gradient(circle, #ffdfc7 0 1px, transparent 1.5px) 12px 4px / 56px 52px,
-              radial-gradient(circle, #ffc6e398 0 1px, transparent 1.5px) 37px 31px / 97px 86px;
-  mask-image: linear-gradient(black 18%, transparent 86%);
+.credit-type h1 svg {
+  position: absolute;
+  width: 63%;
+  top: 39%;
+  right: -9%;
+  color: #fff0ad;
+  z-index: -1;
 }
-.credits-stage::after {
-  content: ""; position: absolute; z-index: -1; inset: 13% auto auto 16%;
-  inline-size: 2.25rem; block-size: 2.55rem; border-radius: 50%;
-  box-shadow: -.55rem .26rem #f8d3a9;
-  transform: rotate(-27deg);
+.flight {
+  position: absolute;
+  right: -1%;
+  bottom: 0;
+  width: 58%;
+  max-height: 100%;
+  overflow: visible;
 }
-.credits-stage .orchard-parade-stage { --fruit: clamp(30px, 9vw, 61px); --clone: clamp(80px, 15vw, 126px); --floor: #503650; inline-size: 100%; padding-block-end: 1.2rem; }
-.credits-stage .orchard-parade-stage::before { block-size: 26px; border-color: #c99fa675; }
-.credits-stage .orchard-parade-pause + label { color: #ffe3d4; }
-.credits-roll, .credits-production {
-  min-inline-size: 0; padding: clamp(1rem, 2.5vw, 1.55rem) clamp(.9rem, 2.8vw, 1.6rem);
-  border: 1px solid #d99bb450; border-radius: .8rem; align-self: stretch;
-  background: linear-gradient(160deg,#37263f,#241c34);
+.letter {filter: drop-shadow(2px 11px 16px #28145838)}
+@media (prefers-reduced-motion: no-preference) {
+  .letter {animation: paper-flight 5.5s ease-in-out infinite alternate}
+  .credit-type {animation: typeset .65s ease-out}
+  @keyframes paper-flight {from{translate:-3px 4px} to{translate:4px -5px}}
+  @keyframes typeset {from{translate:0 12px;opacity:0} to{translate:0 0;opacity:1}}
 }
-.credits-heading h1 {
-  margin: 0; color: #ffd1a8; font: 700 clamp(2.5rem, 10vw, 6rem)/1.1 "Calix Credits", ui-monospace, monospace;
-  text-shadow: 3px 3px #8b4b66, 6px 6px #25172e;
+.credits-room {margin-block: clamp(52px,6.2vw,96px) 0}
+.credits-room section {
+  display: grid;
+  grid-template-columns: 30% minmax(0,1fr);
+  align-items: start;
+  gap: 4%;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: clamp(36px, 4.2vw, 67px);
 }
-.credits-roll h2, .credits-production h2 { margin: .1rem 0 .74rem; color: #f1c4d5; font-size: 1.17rem; font-weight: 740; }
-.credits-list { margin: 0; }
+.credits-room h2 {
+  letter-spacing: -.045em;
+  font-size: clamp(25px,2.2vw,36px);
+  line-height: 1.23;
+  margin-top: .2em;
+  color: var(--ink);
+}
+.credits-room .credits-roll h2 {
+  margin: 0;
+  color: var(--blue);
+  font: italic clamp(43px,4.1vw,68px)/1.05 Instrument, Georgia, serif;
+  letter-spacing: -.027em;
+}
+.credits-list {margin: 0}
 .credits-list > div {
-  display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 1.3rem; align-items: center;
-  padding: .82rem .25rem; border-block-end: 1px solid #d99bb437;
+  display: grid;
+  grid-template-columns: 52% minmax(0, 1fr);
+  align-items: baseline;
+  gap: 12px;
+  padding: 21px 0;
 }
-.credits-list dt { color: #cdbdce; font-size: .91rem; line-height: 1.35; }
-.credits-list dd { margin: 0; color: #fff0db; font-weight: 730; text-align: end; }
-.credits-list > div:last-child { border-block-end: 0; }
-.credits-production { grid-column: 1 / -1; }
-.credits-production .credits-list { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); column-gap: 1.75rem; }
-.credits-production .credits-list > div { border: 0; }
-.credits-production a { text-decoration: underline; text-underline-offset: .2em; }
-@media (max-width: 40rem) {
-  .credits-room { grid-template-columns: minmax(0,1fr); gap: 1.3rem; }
-  .credits-stage { min-block-size: 13rem; }
-  .credits-production .credits-list { grid-template-columns: minmax(0,1fr); }
+.credits-list > div:first-child {padding-top: 9px}
+.credits-list > div + div {border-top: 1px solid var(--line)}
+.credits-list dt {font-size: 16px; font-weight: 570; color: var(--sub); letter-spacing: -.01em}
+.credits-list dt:lang(ja) {letter-spacing: .04em}
+.credits-list dd {margin: 0; font-size: clamp(17px, 1.27vw, 21px); font-weight: 700; line-height: 1.4}
+.credits-list dd a {font-weight: 630; font-size: 16px; color: var(--blue); text-underline-offset: 4px}
+.credits-list dd a:hover {text-decoration: underline}
+.credits-roll dd span {display:block;overflow-wrap:anywhere}
+.credits-roll dd span+span {margin-top:.28em}
+.credits-roll dd small {display:inline-block;color:var(--sub);font-weight:560;letter-spacing:0;font-size:14px;margin-left:.35em}
+.credits-room .credits-roll h2 {text-wrap:balance}
+.credits-roll[aria-labelledby="special-thanks"] dt {
+  position:absolute;
+  clip-path:inset(50%);
+  width:1px;
+  height:1px;
+  overflow:hidden;
+}
+.credits-roll[aria-labelledby="special-thanks"] dd {
+  grid-column:1/-1;
+  width:100%;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));
+  gap:14px 24px;
+}
+.credits-roll[aria-labelledby="special-thanks"] dd span {margin:0}
+.credits-roll .credits-list dd {font-size: clamp(21px,1.75vw,28px);font-weight: 780;letter-spacing:-.025em}
+.credits-room section+section {padding-top: clamp(39px, 5vw, 76px)}
+.publisher {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  flex-wrap: wrap;
+  padding-block: clamp(24px, 3vw, 46px);
+}
+.publisher a:first-child {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  font-size: clamp(21px, 2vw, 30px);
+  font-weight: 835;
+  letter-spacing: -.047em;
+}
+.publisher small {display:block;letter-spacing:0;color:var(--sub);font-size:13px;line-height:1.3;font-weight:570}
+.publisher img {width: 54px; height: 54px; object-fit: contain}
+@media (max-width:980px) {
+  .credit-cover {padding-top: 83px}
+  .credit-cover .wrap {min-height: 268px}
+  .credits-room section {grid-template-columns: minmax(0, 1fr); gap: 24px}
+  .credits-list>div {grid-template-columns: 48% minmax(0,1fr)}
+}
+@media (max-width:730px) {
+  .credit-cover .wrap {min-height: 254px}
+  .credit-cover {padding-top: 72px}
+  .credit-type {padding: 30px 0 45px}
+  .credit-type h1 {font-size: clamp(60px, 13vw, 81px); margin-top: 16px}
+  .credit-type h1 i {display:block; font-size:1.08em; line-height:.87}
+  .credit-type h1 svg {width: 126%; right:-21%; top: 75%}
+  .flight {width: 74%;bottom: 12%;right:-5%}
+  .credit-type .sky-kicker {gap:9px; letter-spacing:.055em; font-size:11px}
+  .credits-room {margin-top: 38px}
+  .credits-room section {gap: 17px}
+  .credits-room section h2 {margin:0}
+  .credits-list > div {display:flex;flex-direction:column;gap:5px;padding:16px 0}
+  .credits-list dt {font-size:14px;line-height:1.42}
+  .publisher small {font-size:11px}
+  .publisher img {width: 30px; height: 30px}
+  .publisher a:first-child {gap:7px}
+  .publisher .text-link {font-size:14px}
+}
+@media(max-width:374px) {
+  .credit-cover .wrap {min-height: 226px}
+  .flight {width:72%;bottom:14%;right:-8%}
+  .publisher a:first-child {font-size:18px}
 }
