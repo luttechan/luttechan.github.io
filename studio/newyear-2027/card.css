@@ -81,13 +81,16 @@
   display: inline-flex;
   align-items: center;
   gap: .5em;
+  width: max-content;
   min-height: 44px;
+  white-space: nowrap;
+  line-height: 1.35;
   font-size: .9rem;
   font-weight: 650;
   color: var(--ivory);
 }
 .new-year-action:hover { text-decoration: underline; text-underline-offset: .24em }
-.new-year-action span { font-size: 1.35em }
+.new-year-action span { flex: none; font-size: 1.35em; line-height: 1 }
 @media (prefers-reduced-motion: no-preference) {
   #new-year-2027:not([hidden]) .new-year-card { animation: card-arrive .35s ease-out }
   @keyframes card-arrive {
