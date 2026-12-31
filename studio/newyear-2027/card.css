@@ -1,0 +1,105 @@
+/* 학교안심 꼬꼬마 R, KERIS. See OFL.txt. */
+@font-face {
+  font-family: "Lutein Greeting 2027";
+  src: url("./greeting.woff2") format("woff2");
+  font-display: swap;
+}
+
+.new-year-stage {
+  position: relative;
+  min-width: 0;
+  aspect-ratio: 3 / 2;
+  width: 100%;
+}
+.new-year-card {
+  position: relative;
+  container-type: inline-size;
+  color: #442824;
+  background: #fff2dd;
+  border-radius: 10px;
+  box-shadow: 0 30px 68px -15px #62011e85, 0 3px 10px -3px #5006214d;
+}
+.new-year-card img {
+  width: 100%;
+  border-radius: inherit;
+}
+.new-year-card figcaption {
+  font-family: "Lutein Greeting 2027", sans-serif;
+  font-style: normal;
+  font-weight: 400;
+  font-synthesis: none;
+  line-height: 1;
+  white-space: nowrap;
+  letter-spacing: 0;
+  text-align: center;
+  -webkit-text-size-adjust: none;
+  text-size-adjust: none;
+}
+.year-numbers, .year-greeting {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+}
+.year-numbers {
+  top: 2.35%;
+  left: 49%;
+  font-size: 19.25cqw;
+  letter-spacing: .025em;
+  -webkit-text-stroke: .027em;
+}
+.year-numbers span { display: inline-block }
+.year-numbers span:nth-child(1) { color: #ec4074; transform: rotate(-6deg) translateY(.025em) }
+.year-numbers span:nth-child(2) { color: #3274ce; transform: rotate(5deg) }
+.year-numbers span:nth-child(3) { color: #e89009; transform: rotate(-4deg) translateY(.02em) }
+.year-numbers span:nth-child(4) { color: #16a57d; transform: rotate(5deg) }
+.year-greeting {
+  bottom: .35%;
+  font-size: 8.32cqw;
+  letter-spacing: .018em;
+  word-spacing: .05em;
+  -webkit-text-stroke: .01em;
+}
+.new-year-close {
+  position: absolute;
+  top: 1.4%;
+  right: 1%;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  color: #482f2c;
+  border-radius: 50%;
+}
+.new-year-close svg { transition: transform .2s ease }
+.new-year-close:hover { color: var(--crimson) }
+.new-year-close:hover svg { transform: rotate(9deg) }
+.hero .new-year-close:focus-visible { outline-color: var(--ink); outline-offset: -2px }
+.new-year-action {
+  position: absolute;
+  top: calc(100% + 4px);
+  right: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: .5em;
+  min-height: 44px;
+  font-size: .9rem;
+  font-weight: 650;
+  color: var(--ivory);
+}
+.new-year-action:hover { text-decoration: underline; text-underline-offset: .24em }
+.new-year-action span { font-size: 1.35em }
+@media (prefers-reduced-motion: no-preference) {
+  #new-year-2027:not([hidden]) .new-year-card { animation: card-arrive .35s ease-out }
+  @keyframes card-arrive {
+    from { opacity: .58; transform: translateY(4px) rotate(-1.2deg) }
+    to { opacity: 1; transform: none }
+  }
+}
+@media (max-width: 540px) {
+  .new-year-close { top: 0; right: 0 }
+  .new-year-close svg { width: 27px; height: 27px }
+  .new-year-action { font-size: .82rem }
+}
+@media (forced-colors: active) {
+  .new-year-card figcaption { forced-color-adjust: none }
+}

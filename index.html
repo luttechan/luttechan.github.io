@@ -26,6 +26,8 @@
 <link rel="preload" as="font" type="font/woff2" href="/studio/serif.woff2" crossorigin>
 <link rel="stylesheet" href="/studio/home.css?v=b3ffd01e93">
 <script src="/studio/home.js?v=c11f571833" defer></script>
+<link rel="stylesheet" href="/studio/newyear-2027/card.css">
+<script src="/studio/newyear-2027/card.js" defer></script>
 </head>
 <body class="home"><a class="skip" href="#main">본문 바로가기</a>
 <header class="mast"><div class="wrap top"><a class="brand" href="/" aria-label="Lutein Studio 홈"><span aria-hidden="true"></span>Lutein Studio</a>
@@ -34,7 +36,23 @@
 <main id="main" tabindex="-1"><section class="hero"><div class="wrap split">
     <div class="lead"><h1 lang="en">Lutein Studio</h1><span class="eyebrow" lang="en">SOFTWARE DEVELOPMENT &amp; CREATIVE PRODUCTION</span><p>Lutein Studio는 교육·생산성 소프트웨어와 오리지널 콘텐츠를 기획하고 개발하는 독립 스튜디오입니다.</p>
     <a class="button" href="#projects">프로젝트 둘러보기</a></div>
-    <a class="screen" href="/products/calix/" aria-label="Calix 제품 소개"><img class="" src="/calix/v2/screen/aurora-dawn-home.webp" alt="Calix Aurora 2.0 홈의 날씨, 하루 일정과 공부 계획" width="1440" height="960" fetchpriority="high" decoding="async"><span class="line fallback" hidden>Calix 제품 소개</span></a>
+    <div class="new-year-stage">
+      <a class="screen" href="/products/calix/" aria-label="Calix 제품 소개"><img class="" src="/calix/v2/screen/aurora-dawn-home.webp" alt="Calix Aurora 2.0 홈의 날씨, 하루 일정과 공부 계획" width="1440" height="960" fetchpriority="high" decoding="async"><span class="line fallback" hidden>Calix 제품 소개</span></a>
+      <div id="new-year-2027" hidden>
+        <figure class="new-year-card">
+          <img src="/studio/newyear-2027/clone-lisette.webp" alt="클로네가 분 종이 나팔에 볼이 쏙 들어간 리제트" width="1536" height="1024" loading="lazy" decoding="async">
+          <figcaption><span class="year-numbers"><span>2</span><span>0</span><span>2</span><span>7</span></span> <span class="year-greeting">새해 복 많이 받으세요!</span></figcaption>
+        </figure>
+        <button type="button" class="new-year-close" aria-label="새해 그림 닫기" title="새해 그림 닫기">
+          <svg aria-hidden="true" viewBox="0 0 32 32" width="32" height="32" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M16.4 2.4C23 2 29.1 7.4 29.2 15.2C29.6 23 23.7 29.8 15.1 29.4C7.9 29.1 2.3 22.7 2.7 15.3C2.7 8.3 8.3 2.6 16.4 2.4Z" fill="#fff9ed" stroke-width="1.7"/>
+            <path d="M10.6 10.2Q14.8 15.4 21.2 21.7M21.9 10.7Q16.1 15.4 10.5 21.5" stroke-width="2.5"/>
+          </svg>
+        </button>
+        <a class="new-year-action" href="/products/calix/">Calix 제품 소개 <span aria-hidden="true">→</span></a>
+      </div>
+      <button type="button" class="new-year-action new-year-reopen" aria-controls="new-year-2027" hidden>새해 그림 다시 보기</button>
+    </div>
     </div></section>
     <section id="projects" class="wrap portfolio"><div class="head"><span class="eyebrow" lang="en">Featured Projects</span><h2>주요 프로젝트</h2></div>
     <article class="feature"><a href="/products/calix/">
